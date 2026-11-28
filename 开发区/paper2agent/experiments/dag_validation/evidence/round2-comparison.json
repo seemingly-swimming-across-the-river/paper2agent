@@ -1,0 +1,158 @@
+{
+  "plan_sha256": "407f5b0ce6ed1c5890f4b5eefb06d5e1b0696d658a01e7fb1293189217c8e09e",
+  "run_count": 4,
+  "runs": [
+    {
+      "run_id": "timevae-data-diagnostic-A-s11-84504ece6b",
+      "condition": "A",
+      "seed": 11,
+      "status": "succeeded",
+      "reason": null,
+      "provenance": "real_training_data_diagnostic",
+      "paper_reproduction": false,
+      "official_paper_evaluation": false,
+      "metric": {
+        "mse": 0.251863261310088,
+        "mae": 0.4328402931733971,
+        "sample_count": 200,
+        "element_count": 4600,
+        "provenance": "real_training_data_diagnostic",
+        "official_paper_evaluation": false,
+        "candidate_lock_sha256": "4ed54a33e5f5bf7683c5b58d97f269d88515a1e948d16f6d29504a8c38809615",
+        "prediction_lock_sha256": "ae385453389284caf279e209a03784515ebfc66c984b3e59bac716749148b695"
+      },
+      "elapsed_seconds": 0.19824449999941862,
+      "repairs": 0,
+      "human_interventions_during_run": 0,
+      "human_authored_diagnostic": true,
+      "model_calls": 0,
+      "model_cost_usd": 0,
+      "external_judge_cost_usd": 0,
+      "performance_gap": null,
+      "performance_gap_reason": "different method and diagnostic split; no valid paper reference",
+      "config_sha256": "a798418981938e0b85dc0a28b7251b0f737c754ca104d8a2b5acf9debccb94b6",
+      "scalar_recomputed_metrics": {
+        "mse": 0.251863261310088,
+        "mae": 0.4328402931733971
+      }
+    },
+    {
+      "run_id": "timevae-data-diagnostic-A-s7-b420f691ba",
+      "condition": "A",
+      "seed": 7,
+      "status": "succeeded",
+      "reason": null,
+      "provenance": "real_training_data_diagnostic",
+      "paper_reproduction": false,
+      "official_paper_evaluation": false,
+      "metric": {
+        "mse": 0.24875138392047327,
+        "mae": 0.43128971217400297,
+        "sample_count": 200,
+        "element_count": 4600,
+        "provenance": "real_training_data_diagnostic",
+        "official_paper_evaluation": false,
+        "candidate_lock_sha256": "c9eae21af50f4b99bae6a81a7f289a82f26db10004524f0f7c255acbdbf1d18c",
+        "prediction_lock_sha256": "90a5a6a335781138847437c29f3b04ac3ff06f5277850f860bf60234d810b4d2"
+      },
+      "elapsed_seconds": 0.2173575440010609,
+      "repairs": 0,
+      "human_interventions_during_run": 0,
+      "human_authored_diagnostic": true,
+      "model_calls": 0,
+      "model_cost_usd": 0,
+      "external_judge_cost_usd": 0,
+      "performance_gap": null,
+      "performance_gap_reason": "different method and diagnostic split; no valid paper reference",
+      "config_sha256": "357285e566da888065d21cc19158780de96f074f3786453272555e6514e3bab8",
+      "scalar_recomputed_metrics": {
+        "mse": 0.24875138392047327,
+        "mae": 0.43128971217400297
+      }
+    },
+    {
+      "run_id": "timevae-data-diagnostic-B-s11-e5c4650972",
+      "condition": "B",
+      "seed": 11,
+      "status": "succeeded",
+      "reason": null,
+      "provenance": "real_training_data_diagnostic",
+      "paper_reproduction": false,
+      "official_paper_evaluation": false,
+      "metric": {
+        "mse": 0.251863261310088,
+        "mae": 0.4328402931733971,
+        "sample_count": 200,
+        "element_count": 4600,
+        "provenance": "real_training_data_diagnostic",
+        "official_paper_evaluation": false,
+        "candidate_lock_sha256": "7cc0ab869dcb97d93d8bdc227f56fe10e9c962bf7b4799c38b5d46c3946869f5",
+        "prediction_lock_sha256": "3c41164a3d611c6b0ccd43a7bff6eac2dcf91009bfe805ed8146e60d5c3e383d"
+      },
+      "elapsed_seconds": 0.2635395889992651,
+      "repairs": 0,
+      "human_interventions_during_run": 0,
+      "human_authored_diagnostic": true,
+      "model_calls": 0,
+      "model_cost_usd": 0,
+      "external_judge_cost_usd": 0,
+      "performance_gap": null,
+      "performance_gap_reason": "different method and diagnostic split; no valid paper reference",
+      "config_sha256": "fe44c9447d0c6b8cefcd82d6e195a881a1e5271b0dc856a8c9ae2890c7fda7eb",
+      "scalar_recomputed_metrics": {
+        "mse": 0.251863261310088,
+        "mae": 0.4328402931733971
+      }
+    },
+    {
+      "run_id": "timevae-data-diagnostic-B-s7-72ae07ea39",
+      "condition": "B",
+      "seed": 7,
+      "status": "succeeded",
+      "reason": null,
+      "provenance": "real_training_data_diagnostic",
+      "paper_reproduction": false,
+      "official_paper_evaluation": false,
+      "metric": {
+        "mse": 0.24875138392047327,
+        "mae": 0.43128971217400297,
+        "sample_count": 200,
+        "element_count": 4600,
+        "provenance": "real_training_data_diagnostic",
+        "official_paper_evaluation": false,
+        "candidate_lock_sha256": "037b3d9f3e67a2ea2982442db8158433fbe61d3ed6fea5a9918463f35a753b73",
+        "prediction_lock_sha256": "4a96e575903a9c8d3ead5e3ca9a3720a5bae43b97f5f8e7401eebc0e23249e15"
+      },
+      "elapsed_seconds": 0.26381014400067215,
+      "repairs": 0,
+      "human_interventions_during_run": 0,
+      "human_authored_diagnostic": true,
+      "model_calls": 0,
+      "model_cost_usd": 0,
+      "external_judge_cost_usd": 0,
+      "performance_gap": null,
+      "performance_gap_reason": "different method and diagnostic split; no valid paper reference",
+      "config_sha256": "f5e3fd62d6d9e0b674e607829f44dbc67108feb8d7a081c0f1fa63d9e5136980",
+      "scalar_recomputed_metrics": {
+        "mse": 0.24875138392047327,
+        "mae": 0.43128971217400297
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 7,
+      "both_completed": true,
+      "mse_equal": true,
+      "B_minus_A_seconds": 0.046452599999611266
+    },
+    {
+      "seed": 11,
+      "both_completed": true,
+      "mse_equal": true,
+      "B_minus_A_seconds": 0.06529508899984648
+    }
+  ],
+  "paper_reproductions": 0,
+  "claim": "engineering diagnostics only; no demonstrated scientific or execution-success improvement"
+}

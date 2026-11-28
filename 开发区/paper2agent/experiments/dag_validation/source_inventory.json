@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "inventory": {
     "archive": "/home/heli/文档/ChatGPT/科研论文智能体二次开发/开发区/reproducebench.tar.gz",
     "archive_bytes": 36706389952,
@@ -49,5 +49,18 @@
       "sha256": "b3c19b63c51bf122416c7e9809ec89c76e60b341946b3acd628e30941d869352"
     }
   ],
-  "note": "Member names and sizes verified; dataset content hashes and paper identities unverified. Source contents remain outside developer package."
+  "note": "Member names and sizes verified. TimeVAE training NPZ content audited in round 2; other data hashes and paper identities remain unverified.",
+  "timevae_training_data_audit": {
+    "shape": [
+      2000,
+      24,
+      5
+    ],
+    "dtype": "float64",
+    "finite": true,
+    "duplicate_sequences": 0,
+    "min": -0.9990716647184696,
+    "max": 1.99968727558168,
+    "data_sha256": "c22a76a4c28f6cf3456ec3ecc1bef806149b723b0336fe3e27025cc769054538"
+  }
 }

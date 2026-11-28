@@ -103,7 +103,7 @@ def run(config, condition, seed, budget, output, mode='fixture'):
     state, reasons, metric, repairs = 'failed', [], None, 0
     try:
         if mode == 'preflight':
-            reasons = config.get('blockers', []) + ['real_execution_adapter_not_implemented']
+            reasons = config.get('blockers', []) + ['paper_reproduction_adapter_not_implemented']
             step('intake', 'preflight', {'blockers': reasons})
             state = 'needs_input'
         else:
