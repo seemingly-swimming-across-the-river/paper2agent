@@ -1,6 +1,7 @@
 """Real HTTP + Temporal processes, two queues/databases, persisted audit evidence."""
 
 import argparse
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -102,7 +103,7 @@ def run(root):
         assert vb["status"] == "queued" and not vb["artifact_refs"]
         import sqlite3
 
-        with sqlite3.connect(b.root / "state.sqlite") as db:
+        with closing(sqlite3.connect(b.root / "state.sqlite")) as db:
             assert (
                 db.execute(
                     "SELECT count(*) FROM events WHERE task=?", (tb,)
