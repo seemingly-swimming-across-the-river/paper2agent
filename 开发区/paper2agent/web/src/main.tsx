@@ -12,6 +12,11 @@ import {
   type Event as StageEvent,
 } from "./types";
 import "./style.css";
+import { provenanceLabel } from "./result-labels";
+import { GapPanel, type GapDecision } from "./gaps/GapPanel";
+import { gapView } from "./gaps/adapter";
+import { useReview } from "./gaps/useReview";
+import { ReviewSummary } from "./gaps/ReviewSummary";
 const names = {
   intake: "论文理解",
   coding: "代码编写与实验运行",
@@ -34,6 +39,7 @@ const empty = {
   datasets: "",
   evaluation_request: "",
   budget: "300",
+  scenario: "none",
 };
 function App() {
   const [user, setUser] = useState<User | null>(null),
@@ -54,6 +60,8 @@ function App() {
     [nav, setNav] = useState(false),
     [connection, setConnection] = useState(""),
     [fields, setFields] = useState<Record<string, string>>({});
+  const reviewData = useReview(selected, user?.user_id || "");
+  const review = reviewData.review;
   const userRef = useRef(user);
   userRef.current = user;
   const accountEpoch = useRef(0);
@@ -62,6 +70,10 @@ function App() {
     createKey = useRef({ body: "", key: "" }),
     serial = useRef(0);
   const reset = () => {
+    if (userRef.current)
+      for (const key of Object.keys(sessionStorage))
+        if (key.startsWith("gap-draft:" + userRef.current.user_id + ":"))
+          sessionStorage.removeItem(key);
     accountEpoch.current++;
     epoch.current++;
     setUser(null);
@@ -266,6 +278,12 @@ function App() {
     const paper_ref = pdf ? await uploadOnce(pdf) : undefined;
     const code_refs = code ? [await uploadOnce(code)] : [];
     const input: Input = {
+      ...(draft.scenario === "traffic_date_conflict"
+        ? {
+            review_scenario: "traffic_date_conflict" as const,
+            requested_purpose: "formal_reproduction" as const,
+          }
+        : {}),
       title: draft.title,
       paper_text: draft.paper_text || undefined,
       paper_ref,
@@ -289,6 +307,41 @@ function App() {
     setCode(null);
     choose(result.task_id);
     void list();
+  }
+  async function resolveGap(decision: GapDecision, key: string) {
+    if (!task) return;
+    const generation = epoch.current;
+    if (
+      decision.choiceId !== "replace_data" &&
+      decision.choiceId !== "use_alternative"
+    )
+      throw new Error("此处理方式尚未支持，请刷新问题。");
+    if (decision.choiceId === "replace_data" && !decision.file)
+      throw new Error("请上传一份待校验的演示 CSV，文字说明不能代替文件。");
+    const refs = decision.file ? [await uploadOnce(decision.file)] : [];
+    if (generation !== epoch.current) return;
+    try {
+      await api.decide(
+        task.task_id,
+        {
+          revision: decision.revision,
+          gap_id: decision.gapId,
+          choice: decision.choiceId,
+          artifact_refs: refs,
+          note: decision.note,
+        },
+        key,
+      );
+    } catch (e) {
+      void reviewData.refresh().catch(() => {});
+      throw e;
+    }
+    const snapshot = await api.task(task.task_id);
+    if (generation === epoch.current) {
+      setTask(snapshot);
+      await reviewData.refresh();
+      void list();
+    }
   }
   async function file(id: string, preview = false) {
     const generation = epoch.current;
@@ -468,6 +521,28 @@ function App() {
               <h1>今天，复现什么？</h1>
               <p>提交研究材料，沿三个阶段查看执行过程与证据。</p>
             </section>
+            {!mockMode && (
+              <button
+                className="quiet"
+                onClick={() => {
+                  const sample = {
+                    ...empty,
+                    title: "Traffic 数据日期核对",
+                    paper_text:
+                      "论文描述2015–2016，当前CSV日期为2016–2018，数据等价性尚未确认。",
+                    experiment_request: "先核对数据身份，再恢复演示流程。",
+                    scenario: "traffic_date_conflict",
+                  };
+                  setDraft(sample);
+                  sessionStorage.setItem(
+                    "draft:" + user.user_id,
+                    JSON.stringify(sample),
+                  );
+                }}
+              >
+                使用 Traffic 补料示例
+              </button>
+            )}
             <form
               className="card composer"
               onSubmit={(e) => {
@@ -475,6 +550,12 @@ function App() {
                 void submit(create);
               }}
             >
+              {draft.scenario === "traffic_date_conflict" && (
+                <p className="notice">
+                  Traffic
+                  日期核对示例：请求正式复现前先确认数据身份。此处使用模拟建议与演示产物，不授予正式训练资格。
+                </p>
+              )}
               {field("title", "任务名称", false, true)}
               {field("experiment_request", "实验目标", true, true)}
               {field("paper_text", "论文文字 / 材料说明", true)}
@@ -548,7 +629,11 @@ function App() {
                       node?.status === "running" ||
                       node?.status === "failed" ||
                       task.status === "succeeded" ||
-                      (task.status === "needs_input" && s === "intake")
+                      (task.status === "needs_input" &&
+                        (review?.current_stage ||
+                          task.stages.find((n) => n.status === "running")
+                            ?.stage ||
+                          "intake") === s)
                     }
                   >
                     <summary>
@@ -576,6 +661,25 @@ function App() {
                           : "指标及来源以评估报告为准。"}
                       </p>
                     )}
+                    {review?.task_status === "needs_input" &&
+                      review.revision === task.revision &&
+                      task.status === "needs_input" &&
+                      review.gaps
+                        .filter((g) => g.status === "open" && g.stage === s)
+                        .map((g) => (
+                          <GapPanel
+                            key={user.user_id + task.task_id + g.gap_id}
+                            gap={gapView(
+                              g,
+                              review.revision,
+                              reviewData.evidence,
+                            )}
+                            draftKey={`gap-draft:${user.user_id}:${task.task_id}:${g.gap_id}`}
+                            onResolve={resolveGap}
+                            onRefresh={reviewData.refresh}
+                            onDownload={(id) => file(id)}
+                          />
+                        ))}
                     {node?.artifact_refs.map((a) => (
                       <button
                         className="quiet"
@@ -589,35 +693,70 @@ function App() {
                 );
               })}
             </div>
-            {task.status === "needs_input" && (
-              <form
-                className="card"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const text = String(
-                    new FormData(e.currentTarget).get("material"),
-                  );
-                  void submit(async () => {
-                    const generation = epoch.current;
-                    await api.supplement(task.task_id, task.revision, text);
-                    const snapshot = await api.task(task.task_id);
-                    if (generation === epoch.current) setTask(snapshot);
-                  });
-                }}
-              >
-                <h2>补充材料</h2>
-                {Object.entries(task.field_errors || {}).map(([k, v]) => (
-                  <p key={k}>{v}</p>
-                ))}
-                <label>
-                  论文文字与缺项说明
-                  <textarea name="material" required />
-                </label>
-                <button disabled={busy}>提交并继续当前任务</button>
-              </form>
+            {task.status === "needs_input" &&
+              (mockMode ||
+                reviewData.unsupported ||
+                (review?.task_status === "needs_input" &&
+                  review.gaps.length === 0)) && (
+                <form
+                  className="card"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const text = String(
+                      new FormData(e.currentTarget).get("material"),
+                    );
+                    void submit(async () => {
+                      const generation = epoch.current;
+                      await api.supplement(task.task_id, task.revision, text);
+                      const snapshot = await api.task(task.task_id);
+                      if (generation === epoch.current) setTask(snapshot);
+                    });
+                  }}
+                >
+                  <h2>补充材料</h2>
+                  {Object.entries(task.field_errors || {}).map(([k, v]) => (
+                    <p key={k}>{v}</p>
+                  ))}
+                  <label>
+                    论文文字与缺项说明
+                    <textarea name="material" required />
+                  </label>
+                  <button disabled={busy}>提交并继续当前任务</button>
+                </form>
+              )}
+            {reviewData.error && (
+              <p role="alert">
+                {reviewData.error}
+                <button
+                  className="quiet"
+                  onClick={() => void reviewData.refresh().catch(() => {})}
+                >
+                  刷新待补事项
+                </button>
+              </p>
+            )}
+            {!mockMode &&
+              task.status === "needs_input" &&
+              (!review || review.revision !== task.revision) &&
+              !reviewData.unsupported && <p role="status">正在同步待补事项…</p>}
+            {review && (
+              <ReviewSummary
+                review={review}
+                events={reviewData.events}
+                onDownload={(id) => submit(() => file(id))}
+              />
             )}
             <section className="card">
               <h2>结果与产物</h2>
+              {!evaluation && (
+                <p>
+                  {task.status === "needs_input"
+                    ? "等待补料，尚无评估指标。"
+                    : task.status === "failed"
+                      ? "执行失败，尚无可用评估指标。"
+                      : "当前阶段尚未提供评估指标。"}
+                </p>
+              )}
               {task.status === "failed" && (
                 <p role="alert">
                   失败阶段：
@@ -634,9 +773,7 @@ function App() {
                 <>
                   <p>
                     评估器：{evaluation.evaluator_version} ·{" "}
-                    {evaluation.provenance === "demo"
-                      ? "演示评估"
-                      : "来源见指标"}
+                    {provenanceLabel(evaluation.provenance)}
                   </p>
                   {evaluation.metrics.length ? (
                     <div className="table-scroll">

@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--api-port", type=int, default=8126)
     parser.add_argument("--temporal-port", type=int, default=7256)
     parser.add_argument("--web-port", type=int, default=5196)
+    parser.add_argument("--browser-test", default="real-api.spec.ts")
     args = parser.parse_args()
     web = Path(__file__).resolve().parents[1]
     backend = args.backend.resolve()
@@ -92,7 +93,7 @@ def main():
         # Readiness is separate from browser workflow acceptance.
         with urllib.request.urlopen(env["API_TARGET"] + "/health") as response:
             manifest["health"] = json.load(response)
-        command = ["npx", "playwright", "test", "real-api.spec.ts"]
+        command = ["npx", "playwright", "test", args.browser_test]
         manifest["commands"].append({"name": "browser", "argv": command, "cwd": str(web)})
         with (evidence / "browser.log").open("w") as log:
             result = subprocess.run(command, cwd=web, env=env, stdout=log, stderr=subprocess.STDOUT)

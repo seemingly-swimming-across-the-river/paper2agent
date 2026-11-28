@@ -1,8 +1,28 @@
 # D06 中文多用户工作台
 
-版本 v1.1.0 · 2026-11-29 · 开发者 2 号
+版本 v1.2.0 · 2026-11-29 · 开发者 2 号
 
-依据当前任务 v1.8.0、D06 v1.3.0、设计 00/04 v1.0.0 与 07 v1.1.1；共同接口 v1.0.0。工作区 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D06-workbench`，分支 `codex/D06-workbench`。原始基线 `5ff7343d3dd8bea0a777a4971a20bbf961d28f47`；本轮起点 `3bff36c482e6743dfd8364a14ee9207f85a6c970`。
+依据当前任务 v1.9.0、D06 v1.4.0、设计 00/04/09 v1.0.0 与 07 v1.1.1；兼容节点契约 v1.0.0，新增补料契约 v1.1.0。工作区 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D06-workbench`，分支 `codex/D06-workbench`。原始基线 `5ff7343d3dd8bea0a777a4971a20bbf961d28f47`；本轮起点 `263983d2f201aee89ca17cab190b8effd7aa653f`。
+
+## 本轮补料流程
+
+进入实际 API 模式后点击“使用 Traffic 补料示例”，创建的任务会在当前节点展示日期冲突、授权证据摘要、影响和处理选项。选择替代数据必须阅读影响并勾选确认；选择补传材料必须上传可校验的演示 CSV。文件仍走 raw upload，返回的完整 ArtifactRef 才进入决策请求。格式示例：
+
+```csv
+date,value
+2015-01-01,1
+2015-01-02,2
+```
+
+确认替代后，实验用途是 diagnostic，产物来源仍为 demo，科学结论 unavailable，正式训练不获准入。补传样例只证明该微型 CSV 的内容通过校验，不证明完整版 Traffic 身份。用途、产物来源、执行状态和科学结论分开显示。
+
+接口：`GET /tasks/{id}/review`、`GET /tasks/{id}/review/events?after=`、`POST /tasks/{id}/decisions`，均在 `/api/v1` 下使用同源会话和后端授权。review/events 为 JSON 增量接口，游标独立于原 SSE；等待期每 1.2 秒同步，任务终态停止轮询。切换账号/任务会中止旧请求并清理状态。证据通过授权 artifact API 读取，只预览有关日期和数据等价性的摘要，保留下载入口。
+
+决策携带当前 revision、gap_id、choice、artifact_refs、note 与 Idempotency-Key。同一次逻辑重试复用 key，409 后刷新问题、保留文字、清空选择和影响确认，用户重新核对后再提交。提交成功后暂禁重复操作，等待服务端恢复。刷新可恢复待补状态和文字草稿；本地文件需要重新选择。退出清除该账号补料草稿和上传引用缓存。
+
+D01 契约来源：`contracts/补料接入-v1.1.0.md`、`openapi-v1.1.0.json`、`schemas-v1.1.0.json`。本目录 `examples/traffic-review-v1.1.0.json` 是该候选发布的样例副本；手写前端类型与适配测试对照此样例。`examples/gap-preview.html` 只是开发期独立 UI 样例，页面明确标注，不代表真实 API 验收。
+
+新增浏览器验证：启动 Vite 后 `npx playwright test gap-panel.spec.ts`（2 项组件用例）；实际联调用下方脚本加 `--browser-test review-api.spec.ts`（2 项，覆盖替代、CSV 校验、409/422、幂等回执、重连、他人待补事项 404、费用及模拟故障归因）。保留 `real-api.spec.ts` 作为上一轮综合回归；可用 `--browser-test 'real-api.spec.ts|review-api.spec.ts'` 一并运行。
 
 ## 本地启动
 
@@ -30,7 +50,7 @@ Origin 必须与浏览器的协议、主机和端口完全相同。Vite 保留�
 ## 构建与回归
 
 - `npm run build`：TypeScript 与 Vite。
-- `npm test`：9 项回归，包括二进制上传、字段错误、具名事件、游标重连、终态停止、旧连接清理、账号切换迟到 401，以及 mock 任务流程。
+- `npm test`：13 项回归，包括二进制上传、字段错误、具名事件、游标重连、终态停止、旧连接清理、账号切换迟到 401，以及 mock 任务流程。
 - 开启 Vite 后：`BASE_URL=http://127.0.0.1:5176 npx playwright test workbench.spec.ts`。2 项 mock 浏览器用例。
 - 浏览器安装：`npx playwright install chromium`。本机 Ubuntu 26.04 使用 `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64` 下载兼容构建，浏览器缓存为 `/tmp/d06-browsers`。
 
@@ -41,7 +61,8 @@ PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 \
 PLAYWRIGHT_BROWSERS_PATH=/tmp/d06-browsers \
 python3 scripts/live_check.py \
   --backend /home/heli/文档/ChatGPT/paper2agent-workspaces/D01-backend \
-  --backend-sha ff177122cff05d634d6b3934bb9727d9ca1cdccb \
+  --backend-sha 30d43e6185e48c69456ca88cbc1c66b544f36259 \
+  --browser-test review-api.spec.ts \
   --evidence /home/heli/文档/ChatGPT/paper2agent-data/evidence/D06/new-check
 ```
 

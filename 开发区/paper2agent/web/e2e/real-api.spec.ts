@@ -106,7 +106,9 @@ test("real API: two accounts, raw upload, SSE replay, supplement, cancel and aut
   await expect(
     page.getByRole("cell", { name: "demo_score", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("演示评估", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("演示评估", { exact: false }).first(),
+  ).toBeVisible();
   const detail = await (await page.request.get(`/api/v1/tasks/${a1}`)).json();
   expect(detail.stages.map((s: { status: string }) => s.status)).toEqual([
     "succeeded",

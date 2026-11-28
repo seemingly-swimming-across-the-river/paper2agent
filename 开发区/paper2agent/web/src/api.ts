@@ -9,6 +9,12 @@ import type {
   Event as StageEvent,
 } from "./types";
 import { mockFetch } from "./mock";
+import type {
+  ReviewState,
+  ReviewEvent,
+  DecisionInput,
+  DecisionReceipt,
+} from "./gaps/review-types";
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -93,6 +99,19 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ revision, paper_text }),
     }),
+  review: (id: string, signal?: AbortSignal) =>
+    request<ReviewState>(`/tasks/${encodeURIComponent(id)}/review`, { signal }),
+  reviewEvents: (id: string, after = 0, signal?: AbortSignal) =>
+    request<{ items: ReviewEvent[]; next_cursor: number }>(
+      `/tasks/${encodeURIComponent(id)}/review/events?after=${after}`,
+      { signal },
+    ),
+  decide: (id: string, body: DecisionInput, key: string) =>
+    request<DecisionReceipt>(`/tasks/${encodeURIComponent(id)}/decisions`, {
+      method: "POST",
+      headers: { "Idempotency-Key": key },
+      body: JSON.stringify(body),
+    }),
   cancel: (id: string) => request(`/tasks/${id}/cancel`, { method: "POST" }),
   upload: async (file: File) => {
     if (file.size > 2 * 1024 * 1024)
@@ -105,10 +124,11 @@ export const api = {
       headers: { "Content-Type": "application/octet-stream" },
     });
   },
-  download: async (id: string) => {
+  download: async (id: string, signal?: AbortSignal) => {
     const epoch = sessionEpoch;
     const r = await transport("/api/v1/artifacts/" + encodeURIComponent(id), {
       credentials: "same-origin",
+      signal,
     });
     if (!r.ok) {
       if (r.status === 401 && epoch === sessionEpoch)

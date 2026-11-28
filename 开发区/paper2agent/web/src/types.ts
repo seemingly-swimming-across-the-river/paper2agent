@@ -16,6 +16,8 @@ export type Artifact = {
   media_type: string;
 };
 export type Input = {
+  review_scenario?: "none" | "traffic_date_conflict";
+  requested_purpose?: "demo" | "diagnostic" | "formal_reproduction";
   title: string;
   paper_text?: string;
   paper_ref?: Artifact;
