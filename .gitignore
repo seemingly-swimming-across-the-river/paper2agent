@@ -1,0 +1,26 @@
+# Baseline materials and generated experiment data
+/开发区/reproducebench.tar.gz
+/开发区/reproducebench/
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local dependencies, caches, and outputs
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+outputs/
+runs/
+logs/
+checkpoints/
