@@ -34,12 +34,16 @@ class DemoWorkflow:
                 snap = await call("snapshot", tid)
                 if snap["cancel"]:
                     return await change("cancel", stage)
-                await change("start", stage)
+                result = await change("start", stage)
+                if result["status"] in ("succeeded", "failed", "cancelled"):
+                    return result
                 await workflow.sleep(1)
                 snap = await call("snapshot", tid)
                 if snap["cancel"]:
                     return await change("cancel", stage)
-                await change("finish", stage)
+                result = await change("finish", stage)
+                if result["status"] in ("succeeded", "failed", "cancelled"):
+                    return result
         except Exception:
             await change("error", stage)
             raise

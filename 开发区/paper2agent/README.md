@@ -1,10 +1,41 @@
 # D01 后端智能体脚手架
 
-版本 v1.0.0 · 2026-11-28 · 开发者 1 号
+版本 v1.1.0 · 2026-11-29 · 开发者 1 号
 
 基于当前任务 v1.2.0、开发者 1 号任务单 v1.0.0 和设计 00、01–03、07 v1.0.0。基线 `5ff7343d3dd8bea0a777a4971a20bbf961d28f47`；分支 `codex/D01-backend`。本目录只包含 D01 后端、契约、测试和启动配置，未改前端、设计或任务单。
 
 当前默认路径是**确定性演示**：实际运行 FastAPI、SQLite、Temporal 服务、Worker 和三节点 Activity，产物为演示规格、示例代码、模拟运行清单、合成指标和报告。`succeeded` 在本演示中表示演示链路完成，不能解释为真实训练或论文复现成功。真实论文解析、OpenHands 正式任务集成、容器训练、科学评估分别留给 D03–D05。
+
+## 第二轮持久化联调入口（优先使用）
+
+依据当前开发任务 v1.8.0、D01 任务 v1.3.0、设计 07 v1.1.1；其余设计 00–03 与共同契约仍为 v1.0.0。正式工作区为 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D01-backend`，首轮临时路径只作历史记录。迁移后的虚拟环境已从锁文件重新安装，入口不再引用旧 worktree。
+
+```bash
+cd /home/heli/文档/ChatGPT/paper2agent-workspaces/D01-backend/开发区/paper2agent
+uv sync --frozen --python 3.12.16
+.venv/bin/python -m examples.local_stack \
+  --data-dir /home/heli/文档/ChatGPT/paper2agent-data/runs/D01-local \
+  --api-port 18201 --temporal-port 17241 \
+  --namespace p2a-d01-r2-a --queue p2a-d01-r2-a \
+  --origin http://localhost:5173
+```
+
+命令保持前台运行，Ctrl+C 依次关闭 API、Worker、Temporal，数据库及日志保留。API 为 `http://127.0.0.1:18201`；D06 在自己的 web 目录启动 `API_TARGET=http://127.0.0.1:18201 npm run dev -- --host localhost --port 5173 --strictPort`。代理保留 Origin，浏览器访问 `http://localhost:5173`；不要混用 localhost 与 127.0.0.1 的前端 origin。若换前端端口，同时调整 `--origin`。本地 HTTP Cookie 不设 Secure，生产仍按原说明使用 HTTPS + Secure。
+
+契约与 fixture 文件保持原 v1.0.0，没有接口变更。上传为 raw body；补料需当前 revision；SSE 终态发送后关闭；下载通过同源 Cookie 授权。三节点、失败、补料输入见原 API 说明。取消与终态在同一 SQLite 写事务内裁决：取消标记先提交则 cancelled，终态先提交则后续取消不改变终态。产物、快照和最终事件原子保存，重试不重复终态事件。
+
+完整回归与双环境实进程验证：
+
+```bash
+uv sync --frozen --extra openhands
+P2A_TEMPORAL_TEST=1 P2A_OPENHANDS_TEST=1 LITELLM_LOCAL_MODEL_COST_MAP=True .venv/bin/python -m pytest -q
+.venv/bin/python -m examples.verify_isolation \
+  --output /home/heli/文档/ChatGPT/paper2agent-data/evidence/D01-r2/new-validation
+```
+
+验证输出目录必须不存在；同时使用 API 18201/18202、Temporal 17241/17242，请先停止占用这些端口的联调服务。双环境测试先只启动 A Worker，断言 B 无事件且保持 queued，再启动 B Worker；验证各自任务、产物归属、HTTP 补料与实际 Worker 停启恢复。退出自动关闭服务，保存 SQLite、日志、下载产物、SSE、结果和 SHA256。它验证演示环境隔离，不表示真实训练容器或计算资源隔离已验收。
+
+第二轮交接见 `D01-交接-v1.1.0.md`。OpenHands 真实调用尚无本轮模型/预算授权，保持待验；所有本轮执行均为 model_calls=0。
 
 ## 安装与启动
 

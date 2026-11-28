@@ -33,8 +33,10 @@ class Activities:
             inp = json.loads(row["input"])
             if view["status"] in ("succeeded", "failed", "cancelled"):
                 return view
-            if action != "cancel" and row["cancel_requested"]:
-                return view
+            # The same BEGIN IMMEDIATE transaction serializes cancellation and
+            # completion. Never return a nonterminal snapshot for a committed cancel.
+            if row["cancel_requested"]:
+                action = "cancel"
             rev = view["revision"]
             env = {"task_id": tid, "revision": rev}
             stage = args.get("stage", "intake")
@@ -54,6 +56,7 @@ class Activities:
 
             if action == "cancel":
                 view["status"] = "cancelled"
+                view["field_errors"] = {}
                 for s in view["stages"]:
                     if s["status"] in ("pending", "running"):
                         s["status"] = "skipped"
