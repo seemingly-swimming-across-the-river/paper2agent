@@ -1,6 +1,6 @@
 # D08 运行记录索引
 
-版本 v1.2.0 · 2026-11-29 · 保留前两轮历史证据
+版本 v1.3.0 · 2026-11-29 · 保留前两轮历史证据
 
 下表是首轮历史记录：fixture 或 preflight，正式论文实验尝试 0。首轮耗时仅是本地控制流耗时，不能代表训练耗时。第二轮真实数据诊断见后表，两轮都不构成论文复现。
 
@@ -42,4 +42,8 @@ D01 提交 `9fd3da69b339e89f5141b4f6d181a257d2001a33` 的 Schema 校验：1 输�
 
 ## 第三轮：正式任务准入
 
-证据目录 `/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-admission-20261129`。revision 2 needs_input，正式运行 0；GPU 宿主可用，最小隔离 9 项通过。原产物 136+86 项哈希复核通过。数据审计与放行条件见 ADMISSION-v1.0.0.md，测试与契约记录见 evidence/current-validation.json。revision 1 导出仍保留在 admission/，当前导出为 admission-r2/。
+证据目录 `/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-admission-20261129`。revision 2 needs_input，正式运行 0；GPU 宿主可用，最小隔离 9 项通过。原产物 136+86 项哈希复核通过。数据审计与放行条件见 ADMISSION-v1.1.0.md，当轮测试与契约记录见原证据根 contract-check-r2.json。revision 1 导出仍保留在 admission/，当轮导出为 admission-r2/。
+
+## 第四轮：独立评分与真实 PyTorch GPU 环境
+
+证据目录 `/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129`。26测试通过；已知答案独立重算通过。gpu-r1 因解释器挂载路径缺失在启动前失败，修复后 gpu-r2 的两个独立目录 GPU 一步计算、只读输入、评价材料隔离和实际超时终止全部通过。该 run-A/run-B 仅为隔离探针名称，不是正式论文 A/B。正式复现0、付费模型调用0。9种共享验收轨迹仅材料自检，真实API/Temporal/浏览器待其他模块联调。

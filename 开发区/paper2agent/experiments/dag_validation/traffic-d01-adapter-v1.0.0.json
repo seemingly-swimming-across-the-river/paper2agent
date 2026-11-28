@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "d01_contract": "1.1.0",
+  "d01_base_commit": "c2e9f77576743974ee3b677a69015dbd4828d94f",
+  "d01_snapshot_status": "committed schema matches validated snapshot byte for byte",
+  "schema_sha256": "49ab6023046d8b04c44812f1e8b89e9d5c694fe26d48ea5a8b818fee064cf8f9",
+  "task_input": {
+    "title": "D08 Traffic 日期冲突替代实验流程验证",
+    "paper_text": "demo paper",
+    "experiment_request": "Resolve Traffic data identity before dependent execution",
+    "review_scenario": "traffic_date_conflict",
+    "requested_purpose": "diagnostic"
+  },
+  "decision_input": {
+    "revision": 1,
+    "gap_id": "traffic-date-identity",
+    "choice": "use_alternative",
+    "artifact_refs": [],
+    "note": "本轮流程测试选择替代数据；不确认与原论文等价。"
+  },
+  "mapping": {
+    "traffic_data_identity": "traffic-date-identity",
+    "confirm_substitute": "use_alternative",
+    "upload_verified_data": "replace_data"
+  },
+  "revision_rule": "Use revision and gap_id returned by real ReviewState; 1 is only the initial fixture value",
+  "expected_after_confirmation": {
+    "same_task": true,
+    "purpose": "diagnostic",
+    "artifact_provenance": "demo",
+    "scientific_conclusion": "unavailable",
+    "formal_training_allowed": false
+  },
+  "not_mapped": [
+    "training batch/checkpoint choices: DecisionInput supports only date-data choices",
+    "remaining formal admission gaps are outside demo completion"
+  ],
+  "api_executed": false,
+  "d01_commit": "30d43e6185e48c69456ca88cbc1c66b544f36259"
+}

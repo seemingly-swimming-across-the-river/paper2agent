@@ -1,8 +1,8 @@
 # 首项正式任务准入：iTransformer Traffic 96→96
 
-版本 v1.0.0 · 2026-11-29 · D08 v1.3.0 / 当前任务 v1.8.0
+版本 v1.1.0 · 2026-11-29 · D08 v1.4.0 / 当前任务 v1.9.0 / 设计09 v1.0.0
 
-结论：needs_input；规格草案 v1.0.0 revision 2，未冻结，正式运行 0。基础代码提交 cd4fe71，原始基线 5ff7343。本文件给出开发者 3 号的证据和解除条件，由方案设计者决定协议口径。
+结论：needs_input；规格草案 v1.1.0 revision 3，未冻结，正式运行 0。本轮基础代码提交 72d8b2d，原始基线 5ff7343。本文件给出开发者 3 号的证据和解除条件，由方案设计者决定协议口径。
 
 ## 已确认的材料
 
@@ -23,18 +23,22 @@ Traffic CSV：17544 行、862 变量，全部有限、小时连续；SHA256 cb06
 | 训练设置 | 论文 batch 32 与官方脚本 batch 16 二选一并写清依据；明确 10 epoch 与 early-stop patience 3 的关系及 checkpoint 选择 |
 | 测试泄露 | 官方训练每个 epoch 计算/打印 test_loss；A/B 都必须移除，测试输入和标签由宿主/独立评价器控制 |
 | 脚手架 | 发布编码 Agent 可见白名单；官方方法参考源码和私有分数不得默认暴露 |
-| 框架与隔离 | 安装锁定依赖后，在相同正式框架/GPU 挂载下重跑隔离及一步计算；最小 Python canary 不足以放行 |
+| 框架与隔离 | 已验证真实 PyTorch/GPU 合成一步计算；继续验证正式方法与实际数据分片挂载，以及进程树总预算 |
 | 预算 | 冻结时间、显存/内存、磁盘、修复次数与费用；落实整个进程树的资源上限 |
 | A/B 可比性 | 固定模型、提示、输入、种子、评估和预算，只改变预定检查步骤，再产生不可变规格 revision |
 
 草案暂列官方模型参数 e_layers=4、d_model=d_ff=512、heads=8、dropout=.1、Adam lr=.001；争议字段保持 null，不擅自选值。真实数据必须先拆分、只读挂载；不能把含测试段的完整 CSV 交给训练进程。
 
-## 本轮实际验证
+## 已有验证与本轮新增
 
-宿主 NVIDIA RTX 5070 Ti Laptop，12227 MiB；框架尚缺 torch/tensorflow。最小 bwrap canary 的 train_A、train_B、evaluation、memory/file/wall/CPU budget、源数据未改、输出目录分离共 9 项通过。训练不可写输入、不可读取未挂载评价目录及宿主路径符号链接；评价进程单独挂载合成评价材料。
+宿主 NVIDIA RTX 5070 Ti Laptop，12227 MiB；固定 PyTorch/CUDA 安装与隔离内一步计算已通过，见 HANDOFF-v1.0.0.md。最小 bwrap canary 的 train_A、train_B、evaluation、memory/file/wall/CPU budget、源数据未改、输出目录分离共 9 项通过。训练不可写输入、不可读取未挂载评价目录及宿主路径符号链接；评价进程单独挂载合成评价材料。
 
-限制：探针使用合成材料与系统 Python，不是正式数据/框架/GPU；RLIMIT 是单进程限制，不是 cgroup 总额度。请求了网络命名空间隔离，但未单独做联网验证。docker info 的失败是 Podman 模板字段不兼容，不能据此断言容器不可用。
+前轮最小探针限制：使用合成材料与系统 Python；本轮另已通过真实 PyTorch/GPU 合成一步计算，仍不是正式方法和数据；RLIMIT 是单进程限制，不是 cgroup 总额度。请求了网络命名空间隔离，但未单独做联网验证。docker info 的失败是 Podman 模板字段不兼容，不能据此断言容器不可用。
 
-证据根 `/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-admission-20261129`：traffic-audit.json、host-probes.json、python-environment.json、isolation/result.json、sources/official-code-index.json。admission-r2 为当前不可变导出；admission 是 revision 1 历史。源论文、CSV、官方代码哈希见 sources 索引。重跑准入与测试命令见 README；隔离探针参数见 `isolation_probe.py --help`，Traffic 审计见 `traffic_audit.py --help`。
+证据根 `/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-admission-20261129`：traffic-audit.json、host-probes.json、python-environment.json、isolation/result.json、sources/official-code-index.json。此旧证据根中的 admission-r2 和 admission 均为历史；本轮新证据根见 HANDOFF，当前导出 admission-r3。源论文、CSV、官方代码哈希见 sources 索引。重跑准入与测试命令见 README；隔离探针参数见 `isolation_probe.py --help`，Traffic 审计见 `traffic_audit.py --help`。
 
-D01 对接样例仅 Schema 验证，不是 HTTP/Temporal 调用；详见 INTEGRATION。下一步先由设计者处理上述协议决策，再开发正式方法与独立评分器，不重复运行四次回归诊断来充当论文进度。
+D01 对接样例仅 Schema 验证，不是 HTTP/Temporal 调用；详见 INTEGRATION。下一步落实正式方法、实际评分清单和运行预算；独立评分器已实现，不重复运行四次回归诊断来充当论文进度。
+
+## 本轮测试选择与新增证据
+
+用户授权测试者自行选择后，本轮采用现有 CSV 作替代实验、batch16、最多10epoch、patience3、验证最优；见 test-selection-v1.0.0.json。原论文等价性仍未确认，但不再阻止这条替代测试路线。独立评分器已通过已知答案与拒绝错误输入的验证；正式样本/scaler、方法实现、白名单及整体预算仍未冻结，因此没有正式 A/B。

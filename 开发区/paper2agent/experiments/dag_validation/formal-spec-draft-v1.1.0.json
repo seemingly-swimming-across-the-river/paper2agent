@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "task_id": "d08-itransformer-traffic-96-admission",
-  "revision": 2,
-  "document_version": "1.0.0",
+  "revision": 3,
+  "document_version": "1.1.0",
   "frozen": false,
   "paper": {
     "title": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting",
@@ -226,21 +226,21 @@
     },
     "evaluator_protocol": {
       "status": "pending",
-      "reason": "Metric reductions located, but independent scorer, canonical sample manifest and frozen scaler not implemented/validated",
-      "release_condition": "Implement hash-locked standardized-space MSE/MAE over all forecast windows/times/862 channels and independent recomputation",
+      "reason": "Independent hash-locked MSE/MAE scorer and known-answer checks passed; actual Traffic scaler/sample manifest and final protocol not frozen",
+      "release_condition": "Confirm and freeze actual Traffic scaler, sample IDs and scoring protocol; run independent score on locked candidate",
       "evidence_refs": [
         {
-          "artifact_id": "743a63a7d2661c994027bdbf5bffe8a2892e5ca381b9b319d5e0fb2715cf53ff",
-          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-utils__metrics.py",
-          "sha256": "743a63a7d2661c994027bdbf5bffe8a2892e5ca381b9b319d5e0fb2715cf53ff",
-          "size_bytes": 866,
+          "artifact_id": "19f9177da60f53c982d3c42a87f2b8d9659d5e02a65f987336edf5db91ff25ff",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/known-answer/independent-recalculation.json",
+          "sha256": "19f9177da60f53c982d3c42a87f2b8d9659d5e02a65f987336edf5db91ff25ff",
+          "size_bytes": 187,
           "media_type": "application/json"
         },
         {
-          "artifact_id": "650873cfd6fee1f0415d4e8fd69943ad736fd1bab6495b640aa27b1a769f59f9",
-          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-run.py",
-          "sha256": "650873cfd6fee1f0415d4e8fd69943ad736fd1bab6495b640aa27b1a769f59f9",
-          "size_bytes": 9153,
+          "artifact_id": "aac0d9fc8efc531a8f953723b40efbd481c985cb868b4be87aafa87caaffc16c",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/known-answer/result.json",
+          "sha256": "aac0d9fc8efc531a8f953723b40efbd481c985cb868b4be87aafa87caaffc16c",
+          "size_bytes": 630,
           "media_type": "application/json"
         }
       ]
@@ -260,36 +260,36 @@
       ]
     },
     "framework_runtime": {
-      "status": "pending",
-      "reason": "Host NVIDIA 5070 Ti 12227 MiB visible, but D08 has no verified PyTorch/CUDA execution environment",
+      "status": "passed",
+      "reason": "Pinned torch 2.7.1+cu128 completed isolated CUDA forward/backward/Adam on synthetic [2,96,862] data; not iTransformer training",
       "release_condition": "Pin framework/CUDA packages and test an applicable GPU train/predict step in the actual isolated runtime",
       "evidence_refs": [
         {
-          "artifact_id": "73c5255a8ce09f7fb65105f1ab6e3a4ae4c9d3bd94c641769b0740d79509237d",
-          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/host-probes.json",
-          "sha256": "73c5255a8ce09f7fb65105f1ab6e3a4ae4c9d3bd94c641769b0740d79509237d",
-          "size_bytes": 1204,
+          "artifact_id": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/gpu-r2/result.json",
+          "sha256": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "size_bytes": 10530,
           "media_type": "application/json"
         },
         {
-          "artifact_id": "a0683948899e7822a7db36d63f72b53e9ec5c58d2a45422f865803124dc719b1",
-          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/python-environment.json",
-          "sha256": "a0683948899e7822a7db36d63f72b53e9ec5c58d2a45422f865803124dc719b1",
-          "size_bytes": 339,
+          "artifact_id": "09263de355ab1f199a27a1bb319d4506b437b79206876187e9aa9c8d0a3f554c",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/environment-lock.txt",
+          "sha256": "09263de355ab1f199a27a1bb319d4506b437b79206876187e9aa9c8d0a3f554c",
+          "size_bytes": 726,
           "media_type": "application/json"
         }
       ]
     },
     "production_isolation": {
       "status": "pending",
-      "reason": "Canary read-only/evaluator separation/run isolation passed; actual framework/GPU/data split mounts not verified",
+      "reason": "PyTorch/GPU synthetic input read-only and evaluator exclusion passed, timeout stopped observed descendants; actual Traffic split bundles and aggregate limits still pending",
       "release_condition": "Repeat separation probes with actual runtime and split bundles; deny access to full CSV and reference source",
       "evidence_refs": [
         {
-          "artifact_id": "b7ccbda3b04266da1eb4777c2af5cac950109e0e98e89ba31f816ef8f4f04b38",
-          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/isolation/result.json",
-          "sha256": "b7ccbda3b04266da1eb4777c2af5cac950109e0e98e89ba31f816ef8f4f04b38",
-          "size_bytes": 11212,
+          "artifact_id": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/gpu-r2/result.json",
+          "sha256": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "size_bytes": 10530,
           "media_type": "application/json"
         }
       ]
@@ -317,10 +317,30 @@
   },
   "unresolved": [
     "data_identity",
-    "paper_vs_loader_split_counts",
     "batch_size_32_vs_16",
     "fixed_epochs_vs_early_stop",
     "scaffold_and_implementation_scope"
   ],
-  "official_results": null
+  "official_results": null,
+  "test_selection": {
+    "version": "1.0.0",
+    "purpose": "workflow_test_substitute_experiment",
+    "authorization": "用户允许测试者选择一种方案继续；生产系统仍由任务用户确认",
+    "decision_source": "developer_selected_under_user_authorization",
+    "data_choice": "confirm_substitute",
+    "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 3,
+    "checkpoint": "minimum_validation_loss",
+    "test_loss_during_training": false,
+    "paper_equivalence_confirmed": false,
+    "production_user_decision_simulated": true,
+    "formal_runs_started": 0,
+    "remaining": [
+      "freeze actual scaler and sample manifest",
+      "method implementation and whitelist",
+      "aggregate budget and production executor admission"
+    ]
+  }
 }
