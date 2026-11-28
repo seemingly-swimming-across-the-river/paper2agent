@@ -1,0 +1,27 @@
+{
+  "kind": "preflight",
+  "task_key": "itransformer-candidate",
+  "max_repairs": 1,
+  "blockers": [
+    "scaffold_whitelist_unassigned",
+    "independent_evaluation_environment_unassigned",
+    "model_and_prompt_unassigned",
+    "data_content_hash_and_split_not_frozen",
+    "container_runtime_not_verified",
+    "paper_identity_and_pages_unverified",
+    "training_reads_test_loss",
+    "cuda_unavailable",
+    "validation_selection_requires_adaptation"
+  ],
+  "data_version": null,
+  "protocol_frozen": false,
+  "planned_pair": {
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "seed": 7,
+    "budget_seconds": null,
+    "status": "awaiting_materials_and_protocol"
+  }
+}

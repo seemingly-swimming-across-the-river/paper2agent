@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "title": "D08 synthetic gate fixture",
+  "paper_text": "Synthetic workflow verification only; no paper reproduction claim.",
+  "experiment_request": "Exercise spec, smoke and candidate-lock gates using synthetic fixtures.",
+  "code_refs": [],
+  "datasets": [],
+  "evaluation_request": "synthetic MSE, locked fixture candidate only",
+  "budget_profile": {
+    "max_seconds": 30,
+    "max_attempts": 2
+  },
+  "demo_scenario": "success"
+}

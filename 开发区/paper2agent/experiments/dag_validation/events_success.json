@@ -1,0 +1,380 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 1,
+    "stage": "intake",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940409+00:00",
+    "attempt_id": "gap_resolution",
+    "message": "gap_resolution",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 2,
+    "stage": "intake",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.940494+00:00",
+    "attempt_id": "gap_resolution",
+    "message": "gap_resolution",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "gap_resolution.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/gap_resolution.json",
+        "sha256": "e5ada7af36e0961681cbb0f3dbd0c27cf11b0b2e5ebafc551cc194c9ecaad50d",
+        "size_bytes": 110,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 3,
+    "stage": "intake",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940535+00:00",
+    "attempt_id": "spec_gate",
+    "message": "spec_gate",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 4,
+    "stage": "intake",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.940609+00:00",
+    "attempt_id": "spec_gate",
+    "message": "spec_gate",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "spec_gate.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/spec_gate.json",
+        "sha256": "5205baf659752eda1d489155c494b931e2b627d879cc364d46d9b936df1562f1",
+        "size_bytes": 154,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 5,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940649+00:00",
+    "attempt_id": "smoke_0",
+    "message": "smoke_0",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 6,
+    "stage": "coding",
+    "status": "failed",
+    "timestamp": "2026-11-28T15:09:23.940721+00:00",
+    "attempt_id": "smoke_0",
+    "message": "smoke_0",
+    "error_code": "fixture_smoke_failure",
+    "artifact_refs": [
+      {
+        "artifact_id": "smoke_0.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/smoke_0.json",
+        "sha256": "bc1580a19cb40034492b59a5b5166ca4a2f4745110e8e86a8a5d387cce201294",
+        "size_bytes": 81,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 7,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940761+00:00",
+    "attempt_id": "repair_1",
+    "message": "repair_1",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 8,
+    "stage": "coding",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.940832+00:00",
+    "attempt_id": "repair_1",
+    "message": "repair_1",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "repair_1.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/repair_1.json",
+        "sha256": "b4f9aed3c2b65eefc5e6e0ff0b1d63628af76a455d80f1cb4dfcc81656a54b7b",
+        "size_bytes": 49,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 9,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940878+00:00",
+    "attempt_id": "smoke_1",
+    "message": "smoke_1",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 10,
+    "stage": "coding",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.940950+00:00",
+    "attempt_id": "smoke_1",
+    "message": "smoke_1",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "smoke_1.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/smoke_1.json",
+        "sha256": "2643b7ea5b905e69c9e56b68590818a1e6ef14a278ec48807496f01dbf0f938b",
+        "size_bytes": 61,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 11,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.940989+00:00",
+    "attempt_id": "train",
+    "message": "train",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 12,
+    "stage": "coding",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.941061+00:00",
+    "attempt_id": "train",
+    "message": "train",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "train.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/train.json",
+        "sha256": "356aa6a3d5606b2fee6f17305c556aa3cb0b5f724178e487dc3194ce136643dc",
+        "size_bytes": 40,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 13,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.941099+00:00",
+    "attempt_id": "validation",
+    "message": "validation",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 14,
+    "stage": "coding",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.941172+00:00",
+    "attempt_id": "validation",
+    "message": "validation",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "validation.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/validation.json",
+        "sha256": "c9d0f6373be25f56d56eeb45a8b20bfb8d4e43b721b70ecbf27d3661d901d84a",
+        "size_bytes": 52,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 15,
+    "stage": "coding",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.941306+00:00",
+    "attempt_id": "candidate_lock",
+    "message": "candidate_lock",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 16,
+    "stage": "coding",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.941383+00:00",
+    "attempt_id": "candidate_lock",
+    "message": "candidate_lock",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "candidate_lock.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/candidate_lock.json",
+        "sha256": "5b60361db57b56028acae36df759c316de22bddb874c4d13d8612f72c95cdedf",
+        "size_bytes": 337,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 17,
+    "stage": "evaluation",
+    "status": "running",
+    "timestamp": "2026-11-28T15:09:23.941506+00:00",
+    "attempt_id": "score",
+    "message": "score",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "frozen_config.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/frozen_config.json",
+        "sha256": "5f0bd27b0f42fd1e14468245ce78e8c12f03e413277efc4f555636cd758e30cf",
+        "size_bytes": 266,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "fixture-repair",
+    "revision": 1,
+    "event_id": 18,
+    "stage": "evaluation",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T15:09:23.941587+00:00",
+    "attempt_id": "score",
+    "message": "score",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "score.json",
+        "uri": "file:///tmp/d08-evidence/runs/fixture-repair-B-2b4322d25cb5/score.json",
+        "sha256": "765cc74ac80c0adcb2099a07d6185715bcca4fa9c5153cede0eafe995f04275e",
+        "size_bytes": 63,
+        "media_type": "application/json"
+      }
+    ]
+  }
+]

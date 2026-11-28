@@ -1,0 +1,6 @@
+{
+  "kind": "fixture",
+  "task_key": "fixture-exhausted",
+  "max_repairs": 1,
+  "smoke_failures": 2
+}
