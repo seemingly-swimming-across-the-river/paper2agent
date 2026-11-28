@@ -20,13 +20,13 @@ export type Input = {
   paper_text?: string;
   paper_ref?: Artifact;
   experiment_request: string;
-  datasets: { ref: string; version: string; schema: string }[];
+  datasets: { ref: string; version: string; schema: Record<string, unknown> }[];
   code_refs: Artifact[];
   evaluation_request: string;
   budget_profile: Record<string, unknown>;
 };
 export type Event = {
-  event_id: string;
+  event_id: number;
   task_id: string;
   stage: Stage;
   status: string;
@@ -35,12 +35,24 @@ export type Event = {
   revision: number;
   schema_version: string;
 };
+export type TaskItem = {
+  task_id: string;
+  title: string;
+  status: Status;
+  updated_at: string;
+};
+export type Created = { task_id: string; revision: number; status: Status };
+export type Evaluation = {
+  evaluator_version: string;
+  provenance?: string;
+  metrics: { name: string; value: number; unit?: string; source?: string }[];
+  reason_codes?: string[];
+};
 export type Task = {
   task_id: string;
   title: string;
   status: Status;
   revision: number;
-  updated_at: string;
   stages: {
     stage: Stage;
     status: string;
@@ -50,4 +62,4 @@ export type Task = {
   artifact_refs: Artifact[];
   field_errors?: Record<string, string>;
 };
-export type Page = { items: Task[]; next_cursor: string | null };
+export type Page = { items: TaskItem[]; next_cursor: string | null };

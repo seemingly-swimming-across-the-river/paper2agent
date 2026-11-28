@@ -1,31 +1,67 @@
 # D06 中文多用户工作台
 
-版本 v1.0.0 · 设计 00 / 04 / 07 v1.0.0 · 共同接口 v1.0.0。
+版本 v1.1.0 · 2026-11-29 · 开发者 2 号
 
-任务：D06；角色：开发者 2 号。基线 `5ff7343`（baseline-v0.1.0）。独立分支 `codex/D06-workbench`。仅修改本 web 目录。
+依据当前任务 v1.8.0、D06 v1.3.0、设计 00/04 v1.0.0 与 07 v1.1.1；共同接口 v1.0.0。工作区 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D06-workbench`，分支 `codex/D06-workbench`。原始基线 `5ff7343d3dd8bea0a777a4971a20bbf961d28f47`；本轮起点 `3bff36c482e6743dfd8364a14ee9207f85a6c970`。
 
-## 启动
+## 本地启动
 
-Node 22，执行 `npm ci`、`npm run dev`，访问 http://127.0.0.1:5176 。独立端口 5176。
+要求 Node 22。在本目录运行 `npm ci`、`npm run dev`，默认地址 http://127.0.0.1:5176 。mock 使用虚构邮箱与至少 12 位密码，演示账号和任务保存在 localStorage；清除 `p2a-d06-mock-v1` 可重置。目标包含 `[fail]` 可触发本地失败场景，论文留空可演示补料。mock 不解析 PDF。
 
-默认是浏览器本地 mock，账号使用虚构邮箱和密码；数据（包括演示密码）存入 localStorage，仅为交互 fixture，不具备服务端安全性。不得输入真实密码。清除浏览器 `p2a-d06-mock-v1` 可重置。mock 会按时间推进三个阶段，目标包含 `[fail]` 可演示执行失败；论文留空可演示补料。
+实际后端使用相同页面和 API client，通过 `?mode=api` 切换：
 
-真实后端：`API_TARGET=http://127.0.0.1:8011 npm run dev`，访问 `http://127.0.0.1:5176/?mode=api`。页面与 API client 相同，替换 transport。使用同源代理和 Cookie 会话；生产部署请反代 `/api/v1`，真实模式必须携带 `mode=api`。前端从 `/auth/me` 恢复账号，不提交 owner。
+```bash
+API_TARGET=http://127.0.0.1:18201 npm run dev -- --host localhost --port 5173 --strictPort
+# 浏览器：http://localhost:5173/?mode=api
+```
 
-## 校验
+对应 D01 启动入口（在 D01 的 `开发区/paper2agent` 中执行）：
 
-- `npm run build`：TypeScript + Vite。
-- `npm test`：mock 账户隔离、幂等冲突、补料 revision、游标补发、失败部分产物及取消。
-- 启动 dev 后执行 `PLAYWRIGHT_BROWSERS_PATH=/tmp/d06-browsers npx playwright test`。首次安装浏览器：`npx playwright install chromium`。当前 Ubuntu 26.04 不受此 Playwright 版本识别，本机安装使用 `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`；兼容构建不等于官方系统支持。
-- 浏览器用例及截图输出至 `test-results/`，不入 Git。
+```bash
+.venv/bin/python -m examples.local_stack \
+  --data-dir /home/heli/文档/ChatGPT/paper2agent-data/runs/D01-local \
+  --api-port 18201 --temporal-port 17241 \
+  --namespace p2a-d01-r2-a --queue p2a-d01-r2-a \
+  --origin http://localhost:5173
+```
 
-## 待 D01 冻结 / 联调
+Origin 必须与浏览器的协议、主机和端口完全相同。Vite 保留浏览器 Origin，Cookie 同源发送，后端校验写请求 Origin。生产环境反代 `/api/v1`，由后端负责 Cookie/会话和访问授权。
 
-1. 共同接口尚未给出完整 JSON Schema。补料暂用 `{revision,paper_text}`，预算暂用 `{max_seconds}`，数据暂用 `{ref,version,schema}`，版本和 schema 为空表示待补充；上传暂用 multipart 字段 `file` 返回完整 ArtifactRef。需要对照 D01 OpenAPI 修订，不能声称已匹配完整契约。
-2. 服务端若采用 CSRF token，需冻结获取与请求头方式；当前凭借同源 Cookie 和服务端 Origin 校验的约定，尚未真实验证。
-3. 实际规格、证据页码、修复次数、资源成本、结构化指标需后端提供授权产物或明确摘要字段。页面不虚构数值，演示 MAE 明确标注。
-4. mock 的 SSE 路由以轮询返回事件数组；真实模式用 EventSource、after 游标重连及快照同步。真实 SSE 断网、Last-Event-ID、401/404、跨账户产物访问需要 D01 联调。
-5. Mock 文件只适用于演示文本，PDF 不解析，sha256 留空；它不证明文件校验、模型调用、实验运行或论文复现。
-6. 事件展示最近 50 条；未提供历史日志分页 API。完整日志可通过授权产物下载。
+## 构建与回归
 
-报告使用 react-markdown 默认 URL 过滤且禁用原始 HTML；任务切换关闭旧连接，异步快照以 generation 和请求序号防止覆盖。
+- `npm run build`：TypeScript 与 Vite。
+- `npm test`：9 项回归，包括二进制上传、字段错误、具名事件、游标重连、终态停止、旧连接清理、账号切换迟到 401，以及 mock 任务流程。
+- 开启 Vite 后：`BASE_URL=http://127.0.0.1:5176 npx playwright test workbench.spec.ts`。2 项 mock 浏览器用例。
+- 浏览器安装：`npx playwright install chromium`。本机 Ubuntu 26.04 使用 `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64` 下载兼容构建，浏览器缓存为 `/tmp/d06-browsers`。
+
+固定后端候选的一键真实 API 验收：
+
+```bash
+PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 \
+PLAYWRIGHT_BROWSERS_PATH=/tmp/d06-browsers \
+python3 scripts/live_check.py \
+  --backend /home/heli/文档/ChatGPT/paper2agent-workspaces/D01-backend \
+  --backend-sha ff177122cff05d634d6b3934bb9727d9ca1cdccb \
+  --evidence /home/heli/文档/ChatGPT/paper2agent-data/evidence/D06/new-check
+```
+
+需要 Python 3.12+，D01 已按 `uv.lock` 在 `.venv` 安装依赖；证据路径必须全新。脚本从指定 SHA 导出后端源码，启动独立 Temporal 7256、API 8126、前端 5196，使用独立 SQLite 和 namespace/queue `p2a-d06-browser`。端口可通过参数调整；占用时明确失败。脚本结束关闭自己创建的进程，保留运行配置、源码快照、数据库、组件日志、JSON 浏览器报告和五张截图。配置记录两端 SHA 和前端是否有未提交修改。所有数据库与证据不纳入源码仓库。
+
+单独使用已启动环境：
+
+```bash
+REAL_API=1 BASE_URL=http://127.0.0.1:5196 \
+EVIDENCE_DIR=/path/to/persistent/evidence \
+BACKEND_SHA=<完整后端SHA> FRONTEND_SHA=<完整前端SHA> \
+npx playwright test real-api.spec.ts
+```
+
+真实浏览器用例验证 A 两条/B 一条、原始字节上传和下载哈希、刷新恢复、注销、三节点、评估指标来源、代码/报告下载、补料 revision、离线重连游标、事件去重、终态停止重连、取消与服务端一致、跨账户任务/事件/产物 404、390px 无溢出。测试账号自动生成，每次保留独立记录。
+
+## 当前契约和结果边界
+
+上传使用原始 `application/octet-stream`，单文件上限 2 MiB；使用后端完整 ArtifactRef。数据引用的 `schema` 是对象。补料提交 `{revision,paper_text}`，响应只作确认，随后重新读取完整快照。事件监听 `stage`，ID 为整数，按 `after` 重连。详情与列表分别建模，详情没有 `updated_at`，不覆盖列表时间字段。指标从授权 EvaluationResult JSON 读取，标注评估器、provenance、单位与来源；缺指标时显示 reason_codes。
+
+报告采用 react-markdown 默认 URL 过滤并禁用原始 HTML。切换任务关闭旧连接，快照按任务代次和请求序号防止迟到覆盖；退出清空缓存，旧会话的迟到 401 不会注销新账号。
+
+本轮实际运行 HTTP、Cookie 会话、Temporal 和 Worker，但后端的规格、代码、清单、指标与报告都是明确标记的演示产物。上传 fixture 的 PDF 仅验证字节传输，没有科学解析；没有模型调用、正式训练或论文复现。真实页码、修复次数、成本及正式指标等待相应后端模块。事件展示最近 50 条；完整日志通过授权产物下载。科学结果与 D07 集成验收不在本轮通过结论内。

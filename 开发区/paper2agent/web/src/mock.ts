@@ -1,6 +1,7 @@
 import {
   stages,
   type Task,
+  type TaskItem,
   type Input,
   type User,
   type Event,
@@ -13,7 +14,7 @@ type DB = {
     string,
     {
       owner: string;
-      task: Task;
+      task: Task & TaskItem;
       input: Input;
       created: number;
       events: Event[];
@@ -95,7 +96,7 @@ export async function mockFetch(
     return ref;
   };
   if (path === "/artifacts" && method === "POST") {
-    const file = (init.body as FormData).get("file") as File;
+    const file = init.body as File;
     const ref = addFile(await file.text(), file.type);
     save(db);
     return reply(ref, 201);
@@ -113,7 +114,7 @@ export async function mockFetch(
         ? reply(db.tasks[db.keys[k].id].task, 201)
         : failure(409, "创建内容已变更，请重新提交");
     const task_id = crypto.randomUUID();
-    const task: Task = {
+    const task: Task & TaskItem = {
       task_id,
       title: body.title,
       status: "queued",
@@ -217,7 +218,7 @@ export async function mockFetch(
     const signature = t.status + ":" + t.stages.map((s) => s.status).join(":");
     if (row.events.at(-1)?.message !== signature) {
       row.events.push({
-        event_id: String(row.events.length + 1),
+        event_id: row.events.length + 1,
         task_id: id,
         revision: t.revision,
         schema_version: "1.0.0",

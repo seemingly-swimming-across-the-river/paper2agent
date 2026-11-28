@@ -6,6 +6,8 @@ import {
   stages,
   type User,
   type Task,
+  type TaskItem,
+  type Evaluation,
   type Input,
   type Event as StageEvent,
 } from "./types";
@@ -39,7 +41,7 @@ function App() {
     [register, setRegister] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [items, setItems] = useState<Task[]>([]),
+    [items, setItems] = useState<TaskItem[]>([]),
     [cursor, setCursor] = useState<string | null>(null),
     [selected, setSelected] = useState(location.hash.slice(1)),
     [task, setTask] = useState<Task | null>(null),
@@ -47,10 +49,13 @@ function App() {
     [draft, setDraft] = useState(empty),
     [pdf, setPdf] = useState<File | null>(null),
     [code, setCode] = useState<File | null>(null),
+    [evaluation, setEvaluation] = useState<Evaluation | null>(null),
     [report, setReport] = useState(""),
     [nav, setNav] = useState(false),
     [connection, setConnection] = useState(""),
     [fields, setFields] = useState<Record<string, string>>({});
+  const userRef = useRef(user);
+  userRef.current = user;
   const accountEpoch = useRef(0);
   const epoch = useRef(0),
     lock = useRef(false),
@@ -60,10 +65,13 @@ function App() {
     accountEpoch.current++;
     epoch.current++;
     setUser(null);
+    setRegister(false);
+    setNav(false);
     setItems([]);
     setTask(null);
     setEvents([]);
     setReport("");
+    setEvaluation(null);
     setSelected("");
     location.hash = "";
     setDraft(empty);
@@ -71,6 +79,8 @@ function App() {
     setCode(null);
     setCursor(null);
     createKey.current = { body: "", key: "" };
+    uploads.current = new WeakMap();
+    setFields({});
   };
   const fail = (e: unknown) => {
     setError(
@@ -80,10 +90,17 @@ function App() {
           ? e.message
           : "请求失败，请重试",
     );
-    if (e instanceof ApiError) setFields(e.detail.field_errors || {});
+    if (e instanceof ApiError) {
+      const errors = { ...e.detail.field_errors };
+      if (errors["budget_profile.max_seconds"])
+        errors.budget = errors["budget_profile.max_seconds"];
+      setFields(errors);
+    }
   };
   useEffect(() => {
     const expired = () => {
+      if (userRef.current)
+        sessionStorage.removeItem("draft:" + userRef.current.user_id);
       reset();
       setError("会话已过期，请重新登录");
     };
@@ -134,6 +151,7 @@ function App() {
     setTask(null);
     setEvents([]);
     setReport("");
+    setEvaluation(null);
     setError("");
     if (!user || !selected) return;
     let active = true;
@@ -144,12 +162,22 @@ function App() {
         if (active && generation === epoch.current && n === serial.current) {
           setTask(snapshot);
           setItems((old) =>
-            old.map((t) => (t.task_id === snapshot.task_id ? snapshot : t)),
+            old.map((t) =>
+              t.task_id === snapshot.task_id
+                ? { ...t, title: snapshot.title, status: snapshot.status }
+                : t,
+            ),
           );
           setConnection("已同步");
+          return snapshot.status;
         }
       } catch (e) {
-        if (active && generation === epoch.current) fail(e);
+        if (active && generation === epoch.current) {
+          if (e instanceof TypeError) setConnection("连接中断，正在重连…");
+          else fail(e);
+          if (e instanceof ApiError && e.status === 404)
+            return "failed" as const;
+        }
       }
     }
     void sync();
@@ -161,7 +189,7 @@ function App() {
             old.some((x) => x.event_id === e.event_id) ? old : [...old, e],
           );
       },
-      () => void sync(),
+      () => sync(),
       () => {
         if (active) setConnection("连接中断，正在重连…");
       },
@@ -171,6 +199,37 @@ function App() {
       stop();
     };
   }, [selected, user]);
+  const evaluationIds =
+    task?.stages
+      .find((s) => s.stage === "evaluation")
+      ?.artifact_refs.filter((a) => a.media_type === "application/json")
+      .map((a) => a.artifact_id)
+      .join(",") || "";
+  useEffect(() => {
+    let active = true;
+    setEvaluation(null);
+    if (!evaluationIds) return;
+    const generation = epoch.current;
+    void (async () => {
+      for (const id of evaluationIds.split(",")) {
+        try {
+          const value = JSON.parse(await (await api.download(id)).text());
+          if (
+            active &&
+            generation === epoch.current &&
+            typeof value.evaluator_version === "string" &&
+            Array.isArray(value.metrics)
+          )
+            setEvaluation(value);
+        } catch {
+          /* Downloads retain their own retry action in the artifact list. */
+        }
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [evaluationIds, selected]);
   async function submit(action: () => Promise<void>) {
     if (lock.current) return;
     lock.current = true;
@@ -214,7 +273,7 @@ function App() {
       datasets: draft.datasets
         .split("\n")
         .filter(Boolean)
-        .map((ref) => ({ ref, version: "", schema: "" })),
+        .map((ref) => ({ ref, version: "", schema: {} })),
       code_refs,
       evaluation_request: draft.evaluation_request,
       budget_profile: { max_seconds: Number(draft.budget) },
@@ -272,6 +331,8 @@ function App() {
           required={required}
           type={name === "budget" ? "number" : "text"}
           min={name === "budget" ? 1 : undefined}
+          max={name === "budget" ? 3600 : undefined}
+          maxLength={name === "title" ? 200 : undefined}
           value={draft[name]}
           onChange={(e) => updateDraft(name, e.target.value)}
         />
@@ -308,16 +369,18 @@ function App() {
           <label>
             邮箱
             <input name="email" type="email" autoComplete="email" required />
+            {fields.email && <span role="alert">{fields.email}</span>}
           </label>
           <label>
             密码
             <input
               name="password"
               type="password"
-              minLength={8}
+              minLength={12}
               autoComplete={register ? "new-password" : "current-password"}
               required
             />
+            {fields.password && <span role="alert">{fields.password}</span>}
           </label>
           <button disabled={busy}>
             {busy ? "正在提交…" : register ? "注册并登录" : "登录"}
@@ -536,12 +599,9 @@ function App() {
                   );
                   void submit(async () => {
                     const generation = epoch.current;
-                    const updated = await api.supplement(
-                      task.task_id,
-                      task.revision,
-                      text,
-                    );
-                    if (generation === epoch.current) setTask(updated);
+                    await api.supplement(task.task_id, task.revision, text);
+                    const snapshot = await api.task(task.task_id);
+                    if (generation === epoch.current) setTask(snapshot);
                   });
                 }}
               >
@@ -570,11 +630,63 @@ function App() {
                   。已有文件保留如下。
                 </p>
               )}
+              {evaluation && (
+                <>
+                  <p>
+                    评估器：{evaluation.evaluator_version} ·{" "}
+                    {evaluation.provenance === "demo"
+                      ? "演示评估"
+                      : "来源见指标"}
+                  </p>
+                  {evaluation.metrics.length ? (
+                    <div className="table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>指标</th>
+                            <th>值</th>
+                            <th>单位</th>
+                            <th>来源</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {evaluation.metrics.map((m, i) => (
+                            <tr key={i}>
+                              <td>{m.name}</td>
+                              <td>{String(m.value)}</td>
+                              <td>{m.unit || "—"}</td>
+                              <td>{m.source || "未提供"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p>
+                      指标缺失：
+                      {evaluation.reason_codes?.join("、") || "后端未提供原因"}
+                    </p>
+                  )}
+                </>
+              )}
               {!task.artifact_refs.length && <p>尚无可下载产物。</p>}
               {task.artifact_refs.map((a) => (
-                <div className="artifact" key={a.artifact_id}>
+                <div
+                  className="artifact"
+                  key={a.artifact_id}
+                  data-artifact-id={a.artifact_id}
+                >
                   <span>
-                    {a.media_type} · {a.size_bytes} 字节
+                    {
+                      names[
+                        task.stages.find((s) =>
+                          s.artifact_refs.some(
+                            (ref) => ref.artifact_id === a.artifact_id,
+                          ),
+                        )?.stage || "evaluation"
+                      ]
+                    }{" "}
+                    · {a.media_type} · {a.size_bytes} 字节
                   </span>
                   <button
                     className="quiet"
@@ -604,7 +716,7 @@ function App() {
               <summary>事件与日志摘要（{events.length}）</summary>
               <ol>
                 {events.slice(-50).map((e) => (
-                  <li key={e.event_id}>
+                  <li key={e.event_id} data-event-id={e.event_id}>
                     <time>{new Date(e.timestamp).toLocaleTimeString()}</time> ·{" "}
                     {names[e.stage]}：{e.message}
                   </li>

@@ -5,7 +5,7 @@ test("register, create once, restore, complete, report, mobile and account switc
   await page.goto("/");
   await page.getByText("没有账号？注册").click();
   await page.getByLabel("邮箱", { exact: true }).fill("a@test.local");
-  await page.getByLabel("密码", { exact: true }).fill("testpass1");
+  await page.getByLabel("密码", { exact: true }).fill("testpassword1");
   await page.getByRole("button", { name: "注册并登录", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "今天，复现什么？" }),
@@ -55,7 +55,7 @@ test("register, create once, restore, complete, report, mobile and account switc
   ).toBeVisible();
   await page.getByText("没有账号？注册").click();
   await page.getByLabel("邮箱", { exact: true }).fill("b@test.local");
-  await page.getByLabel("密码", { exact: true }).fill("testpass2");
+  await page.getByLabel("密码", { exact: true }).fill("testpassword2");
   await page.getByRole("button", { name: "注册并登录", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "今天，复现什么？" }),
@@ -69,7 +69,7 @@ test("supplement, partial failure download, cancellation and unavailable task", 
   await page.goto("/");
   await page.getByText("没有账号？注册").click();
   await page.getByLabel("邮箱", { exact: true }).fill("states@test.local");
-  await page.getByLabel("密码", { exact: true }).fill("testpass1");
+  await page.getByLabel("密码", { exact: true }).fill("testpassword1");
   await page.getByRole("button", { name: "注册并登录", exact: true }).click();
   await page.getByLabel("任务名称").fill("待补料失败场景");
   await page.getByLabel("实验目标").fill("[fail]");

@@ -256,3 +256,17 @@ li {
     font-size: 12px;
   }
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #dce3dc;
+}

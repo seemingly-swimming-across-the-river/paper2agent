@@ -1,5 +1,7 @@
 import type {
   User,
+  Created,
+  Status,
   Input,
   Task,
   Page,
@@ -22,10 +24,12 @@ export class ApiError extends Error {
 export const mockMode =
   new URLSearchParams(location.search).get("mode") !== "api";
 const transport = mockMode ? mockFetch : fetch;
+let sessionEpoch = 0;
 export async function request<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<T> {
+  const epoch = sessionEpoch;
   const response = await transport("/api/v1" + path, {
     credentials: "same-origin",
     ...init,
@@ -40,51 +44,75 @@ export async function request<T>(
     const detail = await response
       .json()
       .catch(() => ({ message: "请求失败，请重试" }));
-    if (response.status === 401)
+    if (
+      response.status === 401 &&
+      epoch === sessionEpoch &&
+      !path.startsWith("/auth/")
+    )
       window.dispatchEvent(new Event("session-expired"));
+    detail.field_errors = Object.fromEntries(
+      Object.entries(detail.field_errors || {}).map(([key, value]) => [
+        key.replace(/^body\./, ""),
+        value,
+      ]),
+    );
     throw new ApiError(response.status, detail);
   }
   return response.status === 204 ? (undefined as T) : await response.json();
 }
 export const api = {
   me: () => request<User>("/auth/me"),
-  login: (email: string, password: string) =>
-    request<User>("/auth/login", {
+  login: async (email: string, password: string) => {
+    const user = await request<User>("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
-    }),
+    });
+    sessionEpoch++;
+    return user;
+  },
   register: (email: string, password: string) =>
     request("/auth/register", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
-  logout: () => request("/auth/logout", { method: "POST" }),
+  logout: async () => {
+    await request("/auth/logout", { method: "POST" });
+    sessionEpoch++;
+  },
   list: (cursor = "") =>
     request<Page>("/tasks?limit=12&cursor=" + encodeURIComponent(cursor)),
   task: (id: string) => request<Task>("/tasks/" + encodeURIComponent(id)),
   create: (input: Input, key: string) =>
-    request<{ task_id: string }>("/tasks", {
+    request<Created>("/tasks", {
       method: "POST",
       headers: { "Idempotency-Key": key },
       body: JSON.stringify(input),
     }),
   supplement: (id: string, revision: number, paper_text: string) =>
-    request<Task>(`/tasks/${id}/inputs`, {
+    request<Created>(`/tasks/${id}/inputs`, {
       method: "POST",
       body: JSON.stringify({ revision, paper_text }),
     }),
   cancel: (id: string) => request(`/tasks/${id}/cancel`, { method: "POST" }),
   upload: async (file: File) => {
-    const body = new FormData();
-    body.append("file", file);
-    return request<Artifact>("/artifacts", { method: "POST", body });
+    if (file.size > 2 * 1024 * 1024)
+      throw new ApiError(413, {
+        message: "文件超过 2 MiB，请使用预配的数据引用",
+      });
+    return request<Artifact>("/artifacts", {
+      method: "POST",
+      body: file,
+      headers: { "Content-Type": "application/octet-stream" },
+    });
   },
   download: async (id: string) => {
+    const epoch = sessionEpoch;
     const r = await transport("/api/v1/artifacts/" + encodeURIComponent(id), {
       credentials: "same-origin",
     });
     if (!r.ok) {
-      if (r.status === 401) window.dispatchEvent(new Event("session-expired"));
+      if (r.status === 401 && epoch === sessionEpoch)
+        window.dispatchEvent(new Event("session-expired"));
       throw new ApiError(r.status, { message: "文件不可用或会话已过期" });
     }
     return r.blob();
@@ -93,60 +121,105 @@ export const api = {
 export function subscribe(
   id: string,
   onEvent: (e: StageEvent) => void,
-  onSync: () => void,
+  onSync: () => Promise<Status | undefined>,
   onError: () => void,
 ) {
   let closed = false,
-    cursor = "",
-    timer: ReturnType<typeof setTimeout>,
-    source: EventSource | undefined;
-  const seen = new Set<string>();
+    offline = false,
+    cursor = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let source: EventSource | undefined;
+  const seen = new Set<number>();
+  const terminal = (status: Status | undefined) =>
+    !!status && ["succeeded", "failed", "cancelled"].includes(status);
+  const stop = () => {
+    closed = true;
+    clearTimeout(timer);
+    source?.close();
+    window.removeEventListener("offline", disconnected);
+    window.removeEventListener("online", reconnected);
+  };
   const accept = (e: StageEvent) => {
-    if (!closed && !seen.has(e.event_id)) {
-      seen.add(e.event_id);
-      cursor = e.event_id;
-      onEvent(e);
-    }
+    const eventId = Number(e.event_id);
+    if (
+      closed ||
+      e.task_id !== id ||
+      !Number.isSafeInteger(eventId) ||
+      eventId <= 0 ||
+      seen.has(eventId)
+    )
+      return;
+    seen.add(eventId);
+    cursor = Math.max(cursor, eventId);
+    onEvent({ ...e, event_id: eventId });
   };
   const connect = async () => {
-    if (closed) return;
+    if (closed || offline) return;
     if (mockMode) {
       try {
         const events = await request<StageEvent[]>(
-          `/tasks/${id}/events?after=${cursor}`,
+          `/tasks/${encodeURIComponent(id)}/events?after=${cursor}`,
         );
         events.forEach(accept);
-        if (!closed) onSync();
+        if (!closed && terminal(await onSync())) {
+          stop();
+          return;
+        }
       } catch {
-        onError();
+        if (!closed) onError();
       }
       if (!closed) timer = setTimeout(connect, 1200);
       return;
     }
-    source = new EventSource(
-      `/api/v1/tasks/${id}/events?after=${encodeURIComponent(cursor)}`,
+    const current = new EventSource(
+      `/api/v1/tasks/${encodeURIComponent(id)}/events?after=${cursor}`,
       { withCredentials: true },
     );
-    source.onmessage = (m) => {
+    source = current;
+    current.addEventListener("stage", (message) => {
+      if (closed || source !== current) return;
       try {
-        accept(JSON.parse(m.data));
-        onSync();
+        accept(JSON.parse((message as MessageEvent).data));
+        void onSync();
       } catch {
         onError();
       }
+    });
+    current.onopen = () => {
+      if (!closed) void onSync();
     };
-    source.onopen = () => onSync();
-    source.onerror = () => {
-      if (!closed) onSync();
-      source?.close();
+    current.onerror = async () => {
+      current.close();
+      if (closed || source !== current) return;
+      // A closed terminal stream is normal. The snapshot also exposes 401/404.
+      const status = await onSync();
+      if (closed || source !== current || offline) return;
+      if (terminal(status)) {
+        stop();
+        return;
+      }
       onError();
-      if (!closed) timer = setTimeout(connect, 1500);
+      timer = setTimeout(connect, 1500);
     };
   };
-  void connect();
-  return () => {
-    closed = true;
+  const disconnected = () => {
+    if (closed) return;
+    offline = true;
     clearTimeout(timer);
     source?.close();
+    source = undefined;
+    onError();
   };
+  const reconnected = () => {
+    if (closed) return;
+    offline = false;
+    clearTimeout(timer);
+    source?.close();
+    source = undefined;
+    void connect();
+  };
+  window.addEventListener("offline", disconnected);
+  window.addEventListener("online", reconnected);
+  void connect();
+  return stop;
 }
