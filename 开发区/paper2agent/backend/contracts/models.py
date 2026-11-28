@@ -65,6 +65,9 @@ class TaskInput(Model):
     datasets: list[Dataset] = Field(default_factory=list)
     evaluation_request: str | None = None
     budget_profile: Budget = Field(default_factory=Budget)
+    review_scenario: Literal["none", "traffic_date_conflict"] = "none"
+    requested_purpose: Literal["demo", "diagnostic", "formal_reproduction"] = "demo"
+    fault_scenario: Literal["none", "tool_timeout", "environment_missing"] = "none"
     demo_scenario: Literal["success", "coding_failure", "budget_exhausted"] = "success"
 
 

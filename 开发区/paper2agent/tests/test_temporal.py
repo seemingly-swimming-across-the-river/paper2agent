@@ -221,3 +221,94 @@ async def test_final_activity_cancel_race(tmp_path, cancel_first):
             {"task_id": tid, "action": "finish", "stage": "evaluation"}
         )
         assert store.events(tid, 5) == events
+
+
+async def test_traffic_review_survives_worker_restart(tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.api.app import create_app
+    from backend.config import Settings
+
+    app = create_app(
+        Settings(
+            database=str(tmp_path / "api.sqlite"),
+            origin="http://testserver",
+            secure_cookie=False,
+            dispatch=False,
+        )
+    )
+    client = TestClient(app, headers={"Origin": "http://testserver"})
+    credentials = {"email": "traffic@example.org", "password": "traffic-password-123"}
+    client.post("/api/v1/auth/register", json=credentials)
+    client.post("/api/v1/auth/login", json=credentials)
+    tid = client.post(
+        "/api/v1/tasks",
+        headers={"Idempotency-Key": "traffic"},
+        json={
+            "title": "Traffic",
+            "paper_text": "demo",
+            "experiment_request": "demo",
+            "review_scenario": "traffic_date_conflict",
+            "requested_purpose": "formal_reproduction",
+        },
+    ).json()["task_id"]
+    acts = Activities(app.state.store)
+    async with await WorkflowEnvironment.start_local(
+        dev_server_download_version="v1.10.1",
+        dev_server_database_filename=str(tmp_path / "temporal.sqlite"),
+    ) as env:
+        queue = "review-" + uuid4().hex
+
+        def worker():
+            return Worker(
+                env.client,
+                task_queue=queue,
+                workflows=[DemoWorkflow],
+                activities=[acts.snapshot, acts.transition],
+            )
+
+        handle = await env.client.start_workflow(
+            DemoWorkflow.run, tid, id=tid, task_queue=queue
+        )
+        async with worker():
+            await until(app.state.store, tid, "needs_input")
+        # Worker restart with no answer must preserve exact gap, revision and no coding.
+        before = client.get(f"/api/v1/tasks/{tid}/review").json()
+        async with worker():
+            await asyncio.sleep(1.2)
+            assert client.get(f"/api/v1/tasks/{tid}/review").json() == before
+            assert all(e["stage"] == "intake" for e in app.state.store.events(tid, 0))
+        body = {
+            "revision": 1,
+            "gap_id": "traffic-date-identity",
+            "choice": "use_alternative",
+        }
+        headers = {"Idempotency-Key": "confirm"}
+        response = client.post(
+            f"/api/v1/tasks/{tid}/decisions", json=body, headers=headers
+        )
+        assert response.status_code == 200
+        assert (
+            client.post(
+                f"/api/v1/tasks/{tid}/decisions", json=body, headers=headers
+            ).json()
+            == response.json()
+        )
+        async with worker():
+            await asyncio.wait_for(handle.result(), 30)
+        review = client.get(f"/api/v1/tasks/{tid}/review").json()
+        assert review["task_status"] == "succeeded" and review["locked_revision"] == 2
+        assert (
+            review["purpose"] == "diagnostic" and not review["formal_training_allowed"]
+        )
+        assert len(review["decisions"]) == 1
+        events = app.state.store.events(tid, 0)
+        assert (
+            len(
+                [
+                    e
+                    for e in events
+                    if e["stage"] == "coding" and e["status"] == "succeeded"
+                ]
+            )
+            == 1
+        )

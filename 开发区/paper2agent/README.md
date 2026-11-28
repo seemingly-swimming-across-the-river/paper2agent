@@ -1,12 +1,25 @@
 # D01 后端智能体脚手架
 
-版本 v1.1.0 · 2026-11-29 · 开发者 1 号
+版本 v1.2.0 · 2026-11-29 · 开发者 1 号
 
 基于当前任务 v1.2.0、开发者 1 号任务单 v1.0.0 和设计 00、01–03、07 v1.0.0。基线 `5ff7343d3dd8bea0a777a4971a20bbf961d28f47`；分支 `codex/D01-backend`。本目录只包含 D01 后端、契约、测试和启动配置，未改前端、设计或任务单。
 
 当前默认路径是**确定性演示**：实际运行 FastAPI、SQLite、Temporal 服务、Worker 和三节点 Activity，产物为演示规格、示例代码、模拟运行清单、合成指标和报告。`succeeded` 在本演示中表示演示链路完成，不能解释为真实训练或论文复现成功。真实论文解析、OpenHands 正式任务集成、容器训练、科学评估分别留给 D03–D05。
 
-## 第二轮持久化联调入口（优先使用）
+## 第三轮补料与恢复（当前）
+
+依据当前任务 v1.9.0、D01 v1.4.0、设计09 v1.0.0。当前 API 为 v1.1.0；新增接口与兼容策略见 [补料接入契约](contracts/补料接入-v1.1.0.md)。新建 Traffic 样例见 `examples/traffic-review-input.json`。账号隔离、Cookie/Origin、原 SSE、下载和第二轮联调启动命令保持可用。原 v1.0 契约文件保留，前端新功能接 `contracts/openapi-v1.1.0.json`、`schemas-v1.1.0.json`、`traffic-review-fixtures-v1.1.0.json`。
+
+后端在原任务等待决策，持久化缺口、输入版本、用户来源及规格引用；确认后 revision 更新，从 intake 重算并锁定新规格后恢复。此轮全部是模拟模型与演示产物，formal_training_allowed 始终 false。微型 CSV 校验不等于正式 Traffic 数据准入。
+
+```bash
+.venv/bin/python -m examples.verify_review \
+  --output /home/heli/文档/ChatGPT/paper2agent-data/evidence/D01-r3/new-validation
+```
+
+输出目录必须全新；脚本启动独立 API 18301、Temporal 17341、namespace/queue p2a-d01-r3，验证两种选择、无回答时重启仍等待、revision 冲突和幂等、恢复及两类模拟故障，结束关闭服务并保存哈希。重建和运行完整测试仍按下文命令。真实 DeepSeek V4 调用未获本轮模型与费用授权，未执行；不将 OpenHands 无调用构造测试计作付费验收。
+
+## 第二轮持久化联调入口
 
 依据当前开发任务 v1.8.0、D01 任务 v1.3.0、设计 07 v1.1.1；其余设计 00–03 与共同契约仍为 v1.0.0。正式工作区为 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D01-backend`，首轮临时路径只作历史记录。迁移后的虚拟环境已从锁文件重新安装，入口不再引用旧 worktree。
 

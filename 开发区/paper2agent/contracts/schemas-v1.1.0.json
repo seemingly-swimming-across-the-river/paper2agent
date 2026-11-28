@@ -1,0 +1,2550 @@
+{
+  "Envelope": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision"
+    ],
+    "title": "Envelope",
+    "type": "object"
+  },
+  "ArtifactRef": {
+    "additionalProperties": false,
+    "properties": {
+      "artifact_id": {
+        "title": "Artifact Id",
+        "type": "string"
+      },
+      "uri": {
+        "title": "Uri",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      },
+      "size_bytes": {
+        "minimum": 0,
+        "title": "Size Bytes",
+        "type": "integer"
+      },
+      "media_type": {
+        "title": "Media Type",
+        "type": "string"
+      }
+    },
+    "required": [
+      "artifact_id",
+      "uri",
+      "sha256",
+      "size_bytes",
+      "media_type"
+    ],
+    "title": "ArtifactRef",
+    "type": "object"
+  },
+  "Dataset": {
+    "additionalProperties": false,
+    "properties": {
+      "ref": {
+        "title": "Ref",
+        "type": "string"
+      },
+      "version": {
+        "title": "Version",
+        "type": "string"
+      },
+      "schema": {
+        "additionalProperties": true,
+        "title": "Schema",
+        "type": "object"
+      }
+    },
+    "required": [
+      "ref",
+      "version"
+    ],
+    "title": "Dataset",
+    "type": "object"
+  },
+  "Budget": {
+    "additionalProperties": false,
+    "properties": {
+      "max_seconds": {
+        "default": 300,
+        "maximum": 3600,
+        "minimum": 1,
+        "title": "Max Seconds",
+        "type": "integer"
+      },
+      "max_attempts": {
+        "default": 1,
+        "maximum": 3,
+        "minimum": 1,
+        "title": "Max Attempts",
+        "type": "integer"
+      }
+    },
+    "title": "Budget",
+    "type": "object"
+  },
+  "TaskInput": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "max_seconds": {
+            "default": 300,
+            "maximum": 3600,
+            "minimum": 1,
+            "title": "Max Seconds",
+            "type": "integer"
+          },
+          "max_attempts": {
+            "default": 1,
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Max Attempts",
+            "type": "integer"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      },
+      "Dataset": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          }
+        },
+        "required": [
+          "ref",
+          "version"
+        ],
+        "title": "Dataset",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "paper_ref": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "paper_text": {
+        "anyOf": [
+          {
+            "maxLength": 100000,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Paper Text"
+      },
+      "experiment_request": {
+        "maxLength": 10000,
+        "minLength": 1,
+        "title": "Experiment Request",
+        "type": "string"
+      },
+      "code_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Code Refs",
+        "type": "array"
+      },
+      "datasets": {
+        "items": {
+          "$ref": "#/$defs/Dataset"
+        },
+        "title": "Datasets",
+        "type": "array"
+      },
+      "evaluation_request": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evaluation Request"
+      },
+      "budget_profile": {
+        "$ref": "#/$defs/Budget"
+      },
+      "review_scenario": {
+        "default": "none",
+        "enum": [
+          "none",
+          "traffic_date_conflict"
+        ],
+        "title": "Review Scenario",
+        "type": "string"
+      },
+      "requested_purpose": {
+        "default": "demo",
+        "enum": [
+          "demo",
+          "diagnostic",
+          "formal_reproduction"
+        ],
+        "title": "Requested Purpose",
+        "type": "string"
+      },
+      "fault_scenario": {
+        "default": "none",
+        "enum": [
+          "none",
+          "tool_timeout",
+          "environment_missing"
+        ],
+        "title": "Fault Scenario",
+        "type": "string"
+      },
+      "demo_scenario": {
+        "default": "success",
+        "enum": [
+          "success",
+          "coding_failure",
+          "budget_exhausted"
+        ],
+        "title": "Demo Scenario",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "experiment_request"
+    ],
+    "title": "TaskInput",
+    "type": "object"
+  },
+  "InputPatch": {
+    "additionalProperties": false,
+    "properties": {
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "paper_text": {
+        "anyOf": [
+          {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Paper Text"
+      },
+      "evaluation_request": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evaluation Request"
+      }
+    },
+    "required": [
+      "revision"
+    ],
+    "title": "InputPatch",
+    "type": "object"
+  },
+  "ExperimentSpec": {
+    "$defs": {
+      "Budget": {
+        "additionalProperties": false,
+        "properties": {
+          "max_seconds": {
+            "default": 300,
+            "maximum": 3600,
+            "minimum": 1,
+            "title": "Max Seconds",
+            "type": "integer"
+          },
+          "max_attempts": {
+            "default": 1,
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Max Attempts",
+            "type": "integer"
+          }
+        },
+        "title": "Budget",
+        "type": "object"
+      },
+      "Dataset": {
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "title": "Schema",
+            "type": "object"
+          }
+        },
+        "required": [
+          "ref",
+          "version"
+        ],
+        "title": "Dataset",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "input_revision": {
+        "title": "Input Revision",
+        "type": "integer"
+      },
+      "methods": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Methods",
+        "type": "array"
+      },
+      "baselines": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Baselines",
+        "type": "array"
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Claims",
+        "type": "array"
+      },
+      "data": {
+        "items": {
+          "$ref": "#/$defs/Dataset"
+        },
+        "title": "Data",
+        "type": "array"
+      },
+      "parameters": {
+        "additionalProperties": true,
+        "title": "Parameters",
+        "type": "object"
+      },
+      "metrics": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Metrics",
+        "type": "array"
+      },
+      "entrypoints": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Entrypoints",
+        "type": "object"
+      },
+      "acceptance": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Acceptance",
+        "type": "array"
+      },
+      "unresolved": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unresolved",
+        "type": "array"
+      },
+      "budget": {
+        "$ref": "#/$defs/Budget"
+      },
+      "provenance": {
+        "const": "demo",
+        "default": "demo",
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "input_revision",
+      "methods",
+      "baselines",
+      "claims",
+      "data",
+      "parameters",
+      "metrics",
+      "entrypoints",
+      "acceptance",
+      "unresolved",
+      "budget"
+    ],
+    "title": "ExperimentSpec",
+    "type": "object"
+  },
+  "RunManifest": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "trial_id": {
+        "title": "Trial Id",
+        "type": "string"
+      },
+      "spec_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "code_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "configuration": {
+        "additionalProperties": true,
+        "title": "Configuration",
+        "type": "object"
+      },
+      "dependency_lock": {
+        "title": "Dependency Lock",
+        "type": "string"
+      },
+      "commands": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Commands",
+        "type": "array"
+      },
+      "seeds": {
+        "items": {
+          "type": "integer"
+        },
+        "title": "Seeds",
+        "type": "array"
+      },
+      "data_versions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Data Versions",
+        "type": "array"
+      },
+      "attempts": {
+        "title": "Attempts",
+        "type": "integer"
+      },
+      "exit_status": {
+        "title": "Exit Status",
+        "type": "integer"
+      },
+      "elapsed_seconds": {
+        "title": "Elapsed Seconds",
+        "type": "number"
+      },
+      "resources": {
+        "additionalProperties": true,
+        "title": "Resources",
+        "type": "object"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      },
+      "provenance": {
+        "const": "demo",
+        "default": "demo",
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "trial_id",
+      "spec_ref",
+      "code_ref",
+      "configuration",
+      "dependency_lock",
+      "commands",
+      "seeds",
+      "data_versions",
+      "attempts",
+      "exit_status",
+      "elapsed_seconds",
+      "resources",
+      "artifact_refs"
+    ],
+    "title": "RunManifest",
+    "type": "object"
+  },
+  "EvaluationResult": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "trial_id": {
+        "title": "Trial Id",
+        "type": "string"
+      },
+      "manifest_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "evaluator_version": {
+        "title": "Evaluator Version",
+        "type": "string"
+      },
+      "checks": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Checks",
+        "type": "array"
+      },
+      "metrics": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Metrics",
+        "type": "array"
+      },
+      "benchmark_scores": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Benchmark Scores",
+        "type": "array"
+      },
+      "reason_codes": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Reason Codes",
+        "type": "array"
+      },
+      "provenance": {
+        "const": "demo",
+        "default": "demo",
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "trial_id",
+      "manifest_ref",
+      "evaluator_version",
+      "checks",
+      "metrics",
+      "reason_codes"
+    ],
+    "title": "EvaluationResult",
+    "type": "object"
+  },
+  "ExperimentReport": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "evaluation_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "markdown_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "evidence_index": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Evidence Index",
+        "type": "array"
+      },
+      "downloads": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Downloads",
+        "type": "array"
+      },
+      "provenance": {
+        "const": "demo",
+        "default": "demo",
+        "title": "Provenance",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "evaluation_ref",
+      "markdown_ref",
+      "evidence_index",
+      "downloads"
+    ],
+    "title": "ExperimentReport",
+    "type": "object"
+  },
+  "StageEvent": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "StageStatus": {
+        "enum": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed",
+          "skipped"
+        ],
+        "title": "StageStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "event_id": {
+        "title": "Event Id",
+        "type": "integer"
+      },
+      "stage": {
+        "$ref": "#/$defs/Stage"
+      },
+      "status": {
+        "$ref": "#/$defs/StageStatus"
+      },
+      "timestamp": {
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "attempt_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Attempt Id"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      },
+      "error_code": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Error Code"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "event_id",
+      "stage",
+      "status",
+      "timestamp",
+      "message"
+    ],
+    "title": "StageEvent",
+    "type": "object"
+  },
+  "StageView": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "StageStatus": {
+        "enum": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed",
+          "skipped"
+        ],
+        "title": "StageStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "stage": {
+        "$ref": "#/$defs/Stage"
+      },
+      "status": {
+        "$ref": "#/$defs/StageStatus",
+        "default": "pending"
+      },
+      "summary": {
+        "default": "",
+        "title": "Summary",
+        "type": "string"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "stage"
+    ],
+    "title": "StageView",
+    "type": "object"
+  },
+  "TaskView": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "StageStatus": {
+        "enum": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed",
+          "skipped"
+        ],
+        "title": "StageStatus",
+        "type": "string"
+      },
+      "StageView": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "$ref": "#/$defs/Stage"
+          },
+          "status": {
+            "$ref": "#/$defs/StageStatus",
+            "default": "pending"
+          },
+          "summary": {
+            "default": "",
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifact_refs": {
+            "items": {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            "title": "Artifact Refs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stage"
+        ],
+        "title": "StageView",
+        "type": "object"
+      },
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/TaskStatus"
+      },
+      "stages": {
+        "items": {
+          "$ref": "#/$defs/StageView"
+        },
+        "title": "Stages",
+        "type": "array"
+      },
+      "field_errors": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Field Errors",
+        "type": "object"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "title",
+      "status",
+      "stages"
+    ],
+    "title": "TaskView",
+    "type": "object"
+  },
+  "Created": {
+    "$defs": {
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "status": {
+        "$ref": "#/$defs/TaskStatus"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "status"
+    ],
+    "title": "Created",
+    "type": "object"
+  },
+  "TaskItem": {
+    "$defs": {
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/TaskStatus"
+      },
+      "updated_at": {
+        "title": "Updated At",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id",
+      "title",
+      "status",
+      "updated_at"
+    ],
+    "title": "TaskItem",
+    "type": "object"
+  },
+  "TaskList": {
+    "$defs": {
+      "TaskItem": {
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/TaskStatus"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "title",
+          "status",
+          "updated_at"
+        ],
+        "title": "TaskItem",
+        "type": "object"
+      },
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/TaskItem"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Next Cursor"
+      }
+    },
+    "required": [
+      "items",
+      "next_cursor"
+    ],
+    "title": "TaskList",
+    "type": "object"
+  },
+  "Credentials": {
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "maxLength": 254,
+        "minLength": 3,
+        "title": "Email",
+        "type": "string"
+      },
+      "password": {
+        "maxLength": 256,
+        "minLength": 12,
+        "title": "Password",
+        "type": "string"
+      }
+    },
+    "required": [
+      "email",
+      "password"
+    ],
+    "title": "Credentials",
+    "type": "object"
+  },
+  "Identity": {
+    "additionalProperties": false,
+    "properties": {
+      "user_id": {
+        "title": "User Id",
+        "type": "string"
+      },
+      "account_id": {
+        "title": "Account Id",
+        "type": "string"
+      },
+      "email": {
+        "title": "Email",
+        "type": "string"
+      }
+    },
+    "required": [
+      "user_id",
+      "account_id",
+      "email"
+    ],
+    "title": "Identity",
+    "type": "object"
+  },
+  "Error": {
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "title": "Code",
+        "type": "string"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      },
+      "field_errors": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Field Errors",
+        "type": "object"
+      },
+      "request_id": {
+        "title": "Request Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "code",
+      "message",
+      "request_id"
+    ],
+    "title": "Error",
+    "type": "object"
+  },
+  "Gap": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "gap_id": {
+        "title": "Gap Id",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "stage": {
+        "$ref": "#/$defs/Stage",
+        "default": "intake"
+      },
+      "question": {
+        "title": "Question",
+        "type": "string"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "impact": {
+        "title": "Impact",
+        "type": "string"
+      },
+      "options": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Options",
+        "type": "array"
+      },
+      "status": {
+        "default": "open",
+        "enum": [
+          "open",
+          "resolved"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "source": {
+        "default": "mock_driver",
+        "enum": [
+          "deterministic_check",
+          "mock_driver"
+        ],
+        "title": "Source",
+        "type": "string"
+      }
+    },
+    "required": [
+      "gap_id",
+      "revision",
+      "question",
+      "evidence_refs",
+      "impact",
+      "options"
+    ],
+    "title": "Gap",
+    "type": "object"
+  },
+  "DecisionInput": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "revision": {
+        "minimum": 1,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "gap_id": {
+        "title": "Gap Id",
+        "type": "string"
+      },
+      "choice": {
+        "enum": [
+          "use_alternative",
+          "replace_data"
+        ],
+        "title": "Choice",
+        "type": "string"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      },
+      "note": {
+        "default": "",
+        "maxLength": 2000,
+        "title": "Note",
+        "type": "string"
+      }
+    },
+    "required": [
+      "revision",
+      "gap_id",
+      "choice"
+    ],
+    "title": "DecisionInput",
+    "type": "object"
+  },
+  "Decision": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "decision_id": {
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "gap_id": {
+        "title": "Gap Id",
+        "type": "string"
+      },
+      "from_revision": {
+        "title": "From Revision",
+        "type": "integer"
+      },
+      "to_revision": {
+        "title": "To Revision",
+        "type": "integer"
+      },
+      "choice": {
+        "title": "Choice",
+        "type": "string"
+      },
+      "actor_user_id": {
+        "title": "Actor User Id",
+        "type": "string"
+      },
+      "source": {
+        "const": "authenticated_user",
+        "default": "authenticated_user",
+        "title": "Source",
+        "type": "string"
+      },
+      "timestamp": {
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Artifact Refs",
+        "type": "array"
+      },
+      "note": {
+        "title": "Note",
+        "type": "string"
+      },
+      "validation_scope": {
+        "title": "Validation Scope",
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision_id",
+      "gap_id",
+      "from_revision",
+      "to_revision",
+      "choice",
+      "actor_user_id",
+      "timestamp",
+      "artifact_refs",
+      "note",
+      "validation_scope"
+    ],
+    "title": "Decision",
+    "type": "object"
+  },
+  "FailureRecord": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "failure_id": {
+        "title": "Failure Id",
+        "type": "string"
+      },
+      "first_failed_step": {
+        "title": "First Failed Step",
+        "type": "string"
+      },
+      "category": {
+        "enum": [
+          "input",
+          "environment",
+          "tool",
+          "driver_model",
+          "implementation",
+          "evaluation",
+          "undetermined"
+        ],
+        "title": "Category",
+        "type": "string"
+      },
+      "code": {
+        "title": "Code",
+        "type": "string"
+      },
+      "evidence_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Evidence Refs",
+        "type": "array"
+      },
+      "action": {
+        "title": "Action",
+        "type": "string"
+      },
+      "recheck": {
+        "title": "Recheck",
+        "type": "string"
+      },
+      "cost": {
+        "default": 0,
+        "title": "Cost",
+        "type": "number"
+      },
+      "cost_unit": {
+        "const": "USD",
+        "default": "USD",
+        "title": "Cost Unit",
+        "type": "string"
+      },
+      "timestamp": {
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "summary": {
+        "title": "Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "failure_id",
+      "first_failed_step",
+      "category",
+      "code",
+      "action",
+      "recheck",
+      "timestamp",
+      "summary"
+    ],
+    "title": "FailureRecord",
+    "type": "object"
+  },
+  "SpecVersion": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "spec_ref": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "valid": {
+        "default": true,
+        "title": "Valid",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "revision",
+      "spec_ref"
+    ],
+    "title": "SpecVersion",
+    "type": "object"
+  },
+  "ReviewState": {
+    "$defs": {
+      "ArtifactRef": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "title": "Artifact Id",
+            "type": "string"
+          },
+          "uri": {
+            "title": "Uri",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "minimum": 0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactRef",
+        "type": "object"
+      },
+      "Decision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": {
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "gap_id": {
+            "title": "Gap Id",
+            "type": "string"
+          },
+          "from_revision": {
+            "title": "From Revision",
+            "type": "integer"
+          },
+          "to_revision": {
+            "title": "To Revision",
+            "type": "integer"
+          },
+          "choice": {
+            "title": "Choice",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "source": {
+            "const": "authenticated_user",
+            "default": "authenticated_user",
+            "title": "Source",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "artifact_refs": {
+            "items": {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            "title": "Artifact Refs",
+            "type": "array"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "validation_scope": {
+            "title": "Validation Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision_id",
+          "gap_id",
+          "from_revision",
+          "to_revision",
+          "choice",
+          "actor_user_id",
+          "timestamp",
+          "artifact_refs",
+          "note",
+          "validation_scope"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
+      "FailureRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "failure_id": {
+            "title": "Failure Id",
+            "type": "string"
+          },
+          "first_failed_step": {
+            "title": "First Failed Step",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "input",
+              "environment",
+              "tool",
+              "driver_model",
+              "implementation",
+              "evaluation",
+              "undetermined"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "recheck": {
+            "title": "Recheck",
+            "type": "string"
+          },
+          "cost": {
+            "default": 0,
+            "title": "Cost",
+            "type": "number"
+          },
+          "cost_unit": {
+            "const": "USD",
+            "default": "USD",
+            "title": "Cost Unit",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "failure_id",
+          "first_failed_step",
+          "category",
+          "code",
+          "action",
+          "recheck",
+          "timestamp",
+          "summary"
+        ],
+        "title": "FailureRecord",
+        "type": "object"
+      },
+      "Gap": {
+        "additionalProperties": false,
+        "properties": {
+          "gap_id": {
+            "title": "Gap Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "stage": {
+            "$ref": "#/$defs/Stage",
+            "default": "intake"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "evidence_refs": {
+            "items": {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "impact": {
+            "title": "Impact",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "status": {
+            "default": "open",
+            "enum": [
+              "open",
+              "resolved"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "source": {
+            "default": "mock_driver",
+            "enum": [
+              "deterministic_check",
+              "mock_driver"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "gap_id",
+          "revision",
+          "question",
+          "evidence_refs",
+          "impact",
+          "options"
+        ],
+        "title": "Gap",
+        "type": "object"
+      },
+      "SpecVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "spec_ref": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "valid": {
+            "default": true,
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revision",
+          "spec_ref"
+        ],
+        "title": "SpecVersion",
+        "type": "object"
+      },
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.1.0",
+        "default": "1.1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "task_status": {
+        "$ref": "#/$defs/TaskStatus"
+      },
+      "current_stage": {
+        "$ref": "#/$defs/Stage",
+        "default": "intake"
+      },
+      "purpose": {
+        "default": "demo",
+        "enum": [
+          "demo",
+          "diagnostic",
+          "formal_reproduction"
+        ],
+        "title": "Purpose",
+        "type": "string"
+      },
+      "artifact_provenance": {
+        "const": "demo",
+        "default": "demo",
+        "title": "Artifact Provenance",
+        "type": "string"
+      },
+      "scientific_conclusion": {
+        "const": "unavailable",
+        "default": "unavailable",
+        "title": "Scientific Conclusion",
+        "type": "string"
+      },
+      "formal_training_allowed": {
+        "const": false,
+        "default": false,
+        "title": "Formal Training Allowed",
+        "type": "boolean"
+      },
+      "locked_revision": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Locked Revision"
+      },
+      "resume_from": {
+        "$ref": "#/$defs/Stage",
+        "default": "intake"
+      },
+      "spec_versions": {
+        "items": {
+          "$ref": "#/$defs/SpecVersion"
+        },
+        "title": "Spec Versions",
+        "type": "array"
+      },
+      "gaps": {
+        "items": {
+          "$ref": "#/$defs/Gap"
+        },
+        "title": "Gaps",
+        "type": "array"
+      },
+      "decisions": {
+        "items": {
+          "$ref": "#/$defs/Decision"
+        },
+        "title": "Decisions",
+        "type": "array"
+      },
+      "failures": {
+        "items": {
+          "$ref": "#/$defs/FailureRecord"
+        },
+        "title": "Failures",
+        "type": "array"
+      },
+      "invalidated_artifact_refs": {
+        "items": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "title": "Invalidated Artifact Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "task_id",
+      "revision",
+      "task_status"
+    ],
+    "title": "ReviewState",
+    "type": "object"
+  },
+  "DecisionReceipt": {
+    "$defs": {
+      "Stage": {
+        "enum": [
+          "intake",
+          "coding",
+          "evaluation"
+        ],
+        "title": "Stage",
+        "type": "string"
+      },
+      "TaskStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "needs_input",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TaskStatus",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.1.0",
+        "default": "1.1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "decision_id": {
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "status": {
+        "$ref": "#/$defs/TaskStatus"
+      },
+      "resume_from": {
+        "$ref": "#/$defs/Stage"
+      }
+    },
+    "required": [
+      "task_id",
+      "decision_id",
+      "revision",
+      "status",
+      "resume_from"
+    ],
+    "title": "DecisionReceipt",
+    "type": "object"
+  },
+  "ReviewEvent": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.1.0",
+        "default": "1.1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "event_id": {
+        "title": "Event Id",
+        "type": "integer"
+      },
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "integer"
+      },
+      "kind": {
+        "enum": [
+          "gap_opened",
+          "decision_accepted",
+          "spec_locked",
+          "failure_recorded"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "timestamp": {
+        "title": "Timestamp",
+        "type": "string"
+      },
+      "summary": {
+        "title": "Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "event_id",
+      "task_id",
+      "revision",
+      "kind",
+      "timestamp",
+      "summary"
+    ],
+    "title": "ReviewEvent",
+    "type": "object"
+  },
+  "ReviewEvents": {
+    "$defs": {
+      "ReviewEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "1.1.0",
+            "default": "1.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "gap_opened",
+              "decision_accepted",
+              "spec_locked",
+              "failure_recorded"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "task_id",
+          "revision",
+          "kind",
+          "timestamp",
+          "summary"
+        ],
+        "title": "ReviewEvent",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/ReviewEvent"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "next_cursor": {
+        "title": "Next Cursor",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "items",
+      "next_cursor"
+    ],
+    "title": "ReviewEvents",
+    "type": "object"
+  }
+}

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1] / "contracts"
 
 def test_frozen_contracts(tmp_path):
     app = create_app(Settings(database=str(tmp_path / "db.sqlite"), dispatch=False))
-    assert json.loads((ROOT / "openapi-v1.0.0.json").read_text()) == app.openapi()
+    assert json.loads((ROOT / "openapi-v1.1.0.json").read_text()) == app.openapi()
     fixture = json.loads((ROOT / "fixtures-v1.0.0.json").read_text())
     schemas = json.loads((ROOT / "schemas-v1.0.0.json").read_text())
     for name in ("running", "needs_input", "success", "failure"):
@@ -49,3 +49,19 @@ def test_frozen_contracts(tmp_path):
         )
         cls.model_validate(value)
         jsonschema.validate(value, schemas[cls.__name__])
+
+
+def test_review_contracts():
+    from backend.contracts.review import ReviewState, DecisionReceipt, ReviewEvents
+
+    fixtures = json.loads((ROOT / "traffic-review-fixtures-v1.1.0.json").read_text())
+    schemas = json.loads((ROOT / "schemas-v1.1.0.json").read_text())
+    for item in fixtures["purposes"].values():
+        ReviewState.model_validate(item["waiting"])
+        jsonschema.validate(item["waiting"], schemas["ReviewState"])
+    ReviewState.model_validate(fixtures["resumed"])
+    DecisionReceipt.model_validate(fixtures["decision_receipt"])
+    ReviewEvents.model_validate(fixtures["events"])
+    assert fixtures["resumed"]["purpose"] == "diagnostic"
+    assert fixtures["resumed"]["artifact_provenance"] == "demo"
+    assert not fixtures["resumed"]["formal_training_allowed"]

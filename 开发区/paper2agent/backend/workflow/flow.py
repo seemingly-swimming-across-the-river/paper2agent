@@ -26,7 +26,9 @@ class DemoWorkflow:
                 snap = await call("snapshot", tid)
                 if snap["cancel"]:
                     return await change("cancel", stage)
-                if snap["input"].get("paper_text") or snap["input"].get("paper_ref"):
+                if (
+                    snap["input"].get("paper_text") or snap["input"].get("paper_ref")
+                ) and not snap.get("review_pending", False):
                     break
                 await change("needs_input", "intake")
                 await workflow.sleep(1)
@@ -44,6 +46,21 @@ class DemoWorkflow:
                 result = await change("finish", stage)
                 if result["status"] in ("succeeded", "failed", "cancelled"):
                     return result
-        except Exception:
-            await change("error", stage)
+        except Exception as exc:
+            from temporalio.exceptions import TimeoutError
+
+            cause = getattr(exc, "cause", None)
+            code = (
+                "tool_timeout" if isinstance(cause, TimeoutError) else "activity_failed"
+            )
+            await call(
+                "transition",
+                {
+                    "task_id": tid,
+                    "action": "error",
+                    "stage": stage,
+                    "error_code": code,
+                    "category": "tool" if code == "tool_timeout" else "undetermined",
+                },
+            )
             raise

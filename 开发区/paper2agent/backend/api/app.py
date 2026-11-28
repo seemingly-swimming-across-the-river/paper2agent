@@ -13,6 +13,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.exceptions import HTTPException
 from backend.config import Settings
+from backend import review as reviews
+from backend.contracts.review import (
+    ReviewState,
+    DecisionInput,
+    DecisionReceipt,
+    ReviewEvents,
+)
 from backend.contracts.models import (
     ArtifactRef,
     Created,
@@ -89,7 +96,7 @@ def create_app(settings=None):
 
     app = FastAPI(
         title="Paper2Agent D01",
-        version="1.0.0",
+        version="1.1.0",
         lifespan=lifespan,
         responses={
             status: {"model": Error} for status in (401, 403, 404, 409, 413, 422, 500)
@@ -126,6 +133,10 @@ def create_app(settings=None):
     @app.exception_handler(ApiError)
     async def api_error(request, e):
         return error(request, e.status, e.code, e.message, e.fields)
+
+    @app.exception_handler(reviews.ReviewRejected)
+    async def review_error(request, e):
+        return error(request, 422, e.code, e.message)
 
     @app.exception_handler(Missing)
     async def missing(request, e):
@@ -258,9 +269,15 @@ def create_app(settings=None):
         owner = identity(request).account_id
         with store.tx() as c:
             validate_refs(c, owner, body)
-        view = store.create(
-            owner, body.model_dump(mode="json", by_alias=True), idempotency_key
-        )
+        payload = body.model_dump(mode="json", by_alias=True)
+        for field, default in (
+            ("review_scenario", "none"),
+            ("requested_purpose", "demo"),
+            ("fault_scenario", "none"),
+        ):
+            if payload[field] == default:
+                payload.pop(field)
+        view = store.create(owner, payload, idempotency_key)
         return {k: view[k] for k in ("task_id", "revision", "status")}
 
     @app.get("/api/v1/tasks", response_model=TaskList)
@@ -313,6 +330,42 @@ def create_app(settings=None):
     def detail(tid: str, request: Request):
         return json.loads(owned(request, tid)["view"])
 
+    @app.get("/api/v1/tasks/{tid}/review", response_model=ReviewState)
+    def review_state(tid: str, request: Request):
+        owner = identity(request).account_id
+        with store.tx() as c:
+            row = store.get(tid, owner, c)
+            return reviews.state(c, row)
+
+    @app.get("/api/v1/tasks/{tid}/review/events", response_model=ReviewEvents)
+    def review_events(tid: str, request: Request, after: int = Query(0, ge=0)):
+        owner = identity(request).account_id
+        with store.tx() as c:
+            store.get(tid, owner, c)
+            items = [
+                json.loads(r[0])
+                for r in c.execute(
+                    "SELECT body FROM review_events WHERE task=? AND seq>? ORDER BY seq LIMIT 100",
+                    (tid, after),
+                )
+            ]
+        return {
+            "items": items,
+            "next_cursor": items[-1]["event_id"] if items else after,
+        }
+
+    @app.post("/api/v1/tasks/{tid}/decisions", response_model=DecisionReceipt)
+    def decision(
+        tid: str,
+        body: DecisionInput,
+        request: Request,
+        idempotency_key: str = Header(min_length=1, max_length=200),
+    ):
+        actor = identity(request)
+        return reviews.submit(
+            store, tid, actor.account_id, actor.user_id, body, idempotency_key
+        )
+
     @app.post("/api/v1/tasks/{tid}/inputs", response_model=Created)
     def inputs(tid: str, body: InputPatch, request: Request):
         owner = identity(request).account_id
@@ -325,6 +378,8 @@ def create_app(settings=None):
                 or row["cancel_requested"]
             ):
                 raise Conflict("仅待补料且 revision 匹配时可更新")
+            if reviews.pending(c, row):
+                raise Conflict("请通过 decisions 接口确认当前实验缺口")
             data = json.loads(row["input"])
             data.update(body.model_dump(exclude={"revision"}, exclude_none=True))
             if not data.get("paper_text") and not data.get("paper_ref"):
@@ -335,7 +390,15 @@ def create_app(settings=None):
                     {"paper_text": "请补充论文文字"},
                 )
             TaskInput.model_validate(data)
+            c.execute(
+                "INSERT OR IGNORE INTO input_revisions VALUES(?,?,?)",
+                (tid, view["revision"], row["input"]),
+            )
             view["revision"] += 1
+            c.execute(
+                "INSERT INTO input_revisions VALUES(?,?,?)",
+                (tid, view["revision"], dumps(data)),
+            )
             c.execute(
                 "UPDATE tasks SET input=?,view=?,updated=? WHERE id=?",
                 (dumps(data), dumps(view), now(), tid),

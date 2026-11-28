@@ -35,6 +35,10 @@ class Store:
         with self.tx() as c:
             c.executescript("""
             PRAGMA journal_mode=WAL;
+            CREATE TABLE IF NOT EXISTS input_revisions(task TEXT, revision INTEGER, payload TEXT, PRIMARY KEY(task,revision));
+            CREATE TABLE IF NOT EXISTS reviews(task TEXT PRIMARY KEY, body TEXT);
+            CREATE TABLE IF NOT EXISTS decisions(task TEXT, idem TEXT, digest TEXT, response TEXT, PRIMARY KEY(task,idem));
+            CREATE TABLE IF NOT EXISTS review_events(task TEXT, seq INTEGER, key TEXT, body TEXT, PRIMARY KEY(task,seq), UNIQUE(task,key));
             CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, account TEXT UNIQUE, email TEXT UNIQUE, password TEXT);
             CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user TEXT, expires REAL);
             CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY, owner TEXT, input TEXT, view TEXT, updated TEXT, idem TEXT, digest TEXT, submitted INTEGER DEFAULT 0, cancel_requested INTEGER DEFAULT 0, UNIQUE(owner,idem));
@@ -88,6 +92,7 @@ class Store:
                 "INSERT INTO tasks(id,owner,input,view,updated,idem,digest) VALUES(?,?,?,?,?,?,?)",
                 (tid, owner, raw, dumps(view), now(), key, digest),
             )
+            c.execute("INSERT INTO input_revisions VALUES(?,?,?)", (tid, 1, raw))
             return view
 
     def artifact(self, c, row, key, data, media):
