@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "title": "iTransformer Traffic 96→96 正式任务准入",
+  "paper_ref": {
+    "artifact_id": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+    "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-iclr2024.pdf",
+    "sha256": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+    "size_bytes": 6180839,
+    "media_type": "application/pdf"
+  },
+  "experiment_request": "准备 Traffic lookback=96 horizon=96 的论文复现；先解决准入报告的未决项，不启动正式训练。",
+  "code_refs": [],
+  "datasets": [],
+  "evaluation_request": "正式评估协议未冻结；此样例仅用于准入摘要对接，不构成真实执行请求。",
+  "budget_profile": {
+    "max_seconds": 30,
+    "max_attempts": 1
+  },
+  "demo_scenario": "success"
+}

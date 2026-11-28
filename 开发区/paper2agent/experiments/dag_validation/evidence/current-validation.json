@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "task": "D08",
+  "revision": 2,
+  "tests_exit_code": 0,
+  "tests_count": 20,
+  "current_inputs": 1,
+  "current_task_views": 1,
+  "current_events": 3,
+  "artifact_references_verified": 8,
+  "historical_contracts": {
+    "schema_sha256": "f9ce8711b712670e963bf7f21d68b7326336d031fe699ea12858cf837534cbb0",
+    "valid_inputs": 1,
+    "valid_events": 28,
+    "artifact_refs_validated": true,
+    "negative_checks": [
+      "task_status_is_not_stage_status",
+      "extra_field_rejected"
+    ],
+    "run_manifest_provenance": {
+      "const": "demo",
+      "default": "demo",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "live_api_tested": false,
+    "temporal_tested": false,
+    "remaining_mapping_blocker": "real diagnostic must not be relabeled demo; shared contract revision needed"
+  },
+  "admission_status": "needs_input",
+  "formal_runs_started": 0,
+  "api_tested": false,
+  "temporal_tested": false
+}

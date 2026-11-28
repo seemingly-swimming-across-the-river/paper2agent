@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "d08-itransformer-traffic-96-admission",
+  "revision": 2,
+  "title": "iTransformer Traffic 96→96 正式任务准入",
+  "status": "needs_input",
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "failed",
+      "summary": "准入未通过，等待协议与运行条件",
+      "artifact_refs": [
+        {
+          "artifact_id": "4ef020417f3b91abb2625e9ce9b99990524f38b026c080c86e1382e063acb3b3",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-workspaces/D08-dag-validation/%E5%BC%80%E5%8F%91%E5%8C%BA/paper2agent/experiments/dag_validation/formal-spec-draft-v1.0.0.json",
+          "sha256": "4ef020417f3b91abb2625e9ce9b99990524f38b026c080c86e1382e063acb3b3",
+          "size_bytes": 14404,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/admission-r2/admission-result.json",
+          "sha256": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+          "size_bytes": 4194,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    {
+      "stage": "coding",
+      "status": "skipped",
+      "summary": "未启动正式训练",
+      "artifact_refs": []
+    },
+    {
+      "stage": "evaluation",
+      "status": "succeeded",
+      "summary": "仅生成准入阻塞摘要，无正式指标",
+      "artifact_refs": [
+        {
+          "artifact_id": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/admission-r2/admission-result.json",
+          "sha256": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+          "size_bytes": 4194,
+          "media_type": "application/json"
+        }
+      ]
+    }
+  ],
+  "field_errors": {
+    "data_identity": "Archive CSV timestamps 2016-07 to 2018-07 differ from paper dataset description 2015-01 to 2016-12; content hash verified, identity equivalence not established",
+    "split_protocol": "Paper Table 4 matches lookback-only window counts exactly, not raw rows or full 96/96 forecast windows. Operational sample manifest still requires explicit versioned confirmation.",
+    "training_protocol": "Paper batch=32 vs official Traffic script batch=16; paper 10 epochs vs official patience=3 early stop; both archive and official loop expose test loss",
+    "evaluator_protocol": "Metric reductions located, but independent scorer, canonical sample manifest and frozen scaler not implemented/validated",
+    "scaffold_scope": "Reference sources only audited; no scaffold whitelist or implementation provenance assigned",
+    "framework_runtime": "Host NVIDIA 5070 Ti 12227 MiB visible, but D08 has no verified PyTorch/CUDA execution environment",
+    "production_isolation": "Canary read-only/evaluator separation/run isolation passed; actual framework/GPU/data split mounts not verified",
+    "resource_budget": "CPU/memory/file/wall canary limits passed; actual training wall/memory/GPU budget unassigned and no production aggregate enforcement",
+    "paired_freeze": "No formal A/B has started; model and prompt provenance/seed/budget frozen only for previous diagnostics",
+    "unresolved_protocol": "['data_identity', 'paper_vs_loader_split_counts', 'batch_size_32_vs_16', 'fixed_epochs_vs_early_stop', 'scaffold_and_implementation_scope']",
+    "spec_not_frozen": "draft specification"
+  },
+  "artifact_refs": [
+    {
+      "artifact_id": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+      "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/admission-r2/admission-result.json",
+      "sha256": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+      "size_bytes": 4194,
+      "media_type": "application/json"
+    }
+  ]
+}

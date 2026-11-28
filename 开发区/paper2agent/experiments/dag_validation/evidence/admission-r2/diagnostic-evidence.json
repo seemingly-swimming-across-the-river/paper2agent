@@ -1,0 +1,17 @@
+{
+  "evidence_kind": "real_training_data_diagnostic",
+  "run_id": "timevae-data-diagnostic-A-s7-b420f691ba",
+  "status": "succeeded",
+  "paper_reproduction": false,
+  "metrics": {
+    "mse": 0.24875138392047327,
+    "mae": 0.43128971217400297
+  },
+  "source_ref": {
+    "artifact_id": "556e5831c372ab82cafbfcb0d465be85145dbe7bde93c73bd512a0a251bd028d",
+    "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/migration-20261128/D08/d08-round2/runs/timevae-data-diagnostic-A-s7-b420f691ba/result.json",
+    "sha256": "556e5831c372ab82cafbfcb0d465be85145dbe7bde93c73bd512a0a251bd028d",
+    "size_bytes": 1089,
+    "media_type": "application/json"
+  }
+}

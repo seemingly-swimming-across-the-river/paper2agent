@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "d08-itransformer-traffic-96-admission",
+  "revision": 2,
+  "evidence_kind": "admission_audit",
+  "status": "needs_input",
+  "formal_runs_started": 0,
+  "metrics": [],
+  "blockers": [
+    {
+      "check": "data_identity",
+      "status": "needs_input",
+      "reason": "Archive CSV timestamps 2016-07 to 2018-07 differ from paper dataset description 2015-01 to 2016-12; content hash verified, identity equivalence not established",
+      "release_condition": "Provide authorized canonical dataset/version mapping or explicitly version accepted dataset substitution"
+    },
+    {
+      "check": "split_protocol",
+      "status": "needs_input",
+      "reason": "Paper Table 4 matches lookback-only window counts exactly, not raw rows or full 96/96 forecast windows. Operational sample manifest still requires explicit versioned confirmation.",
+      "release_condition": "Confirm pinned-loader operational split or resolve paper count semantics; freeze exact sample IDs/ranges"
+    },
+    {
+      "check": "training_protocol",
+      "status": "needs_input",
+      "reason": "Paper batch=32 vs official Traffic script batch=16; paper 10 epochs vs official patience=3 early stop; both archive and official loop expose test loss",
+      "release_condition": "Design owner chooses versioned protocol; train adapter must remove test loading/scoring for both A/B and lock validation-selected checkpoint"
+    },
+    {
+      "check": "evaluator_protocol",
+      "status": "pending",
+      "reason": "Metric reductions located, but independent scorer, canonical sample manifest and frozen scaler not implemented/validated",
+      "release_condition": "Implement hash-locked standardized-space MSE/MAE over all forecast windows/times/862 channels and independent recomputation"
+    },
+    {
+      "check": "scaffold_scope",
+      "status": "needs_input",
+      "reason": "Reference sources only audited; no scaffold whitelist or implementation provenance assigned",
+      "release_condition": "Publish explicit whitelist or confirm clean implementation with empty code inputs; reference code remains evaluator/host-only"
+    },
+    {
+      "check": "framework_runtime",
+      "status": "pending",
+      "reason": "Host NVIDIA 5070 Ti 12227 MiB visible, but D08 has no verified PyTorch/CUDA execution environment",
+      "release_condition": "Pin framework/CUDA packages and test an applicable GPU train/predict step in the actual isolated runtime"
+    },
+    {
+      "check": "production_isolation",
+      "status": "pending",
+      "reason": "Canary read-only/evaluator separation/run isolation passed; actual framework/GPU/data split mounts not verified",
+      "release_condition": "Repeat separation probes with actual runtime and split bundles; deny access to full CSV and reference source"
+    },
+    {
+      "check": "resource_budget",
+      "status": "pending",
+      "reason": "CPU/memory/file/wall canary limits passed; actual training wall/memory/GPU budget unassigned and no production aggregate enforcement",
+      "release_condition": "Freeze per-condition total budget, GPU allocation and memory/resource controls after protocol choice"
+    },
+    {
+      "check": "paired_freeze",
+      "status": "pending",
+      "reason": "No formal A/B has started; model and prompt provenance/seed/budget frozen only for previous diagnostics",
+      "release_condition": "Freeze immutable A/B configs with common inputs and evaluation, differing only in B gates"
+    },
+    {
+      "check": "unresolved_protocol",
+      "status": "needs_input",
+      "reason": [
+        "data_identity",
+        "paper_vs_loader_split_counts",
+        "batch_size_32_vs_16",
+        "fixed_epochs_vs_early_stop",
+        "scaffold_and_implementation_scope"
+      ],
+      "release_condition": "resolve and version the protocol before freezing"
+    },
+    {
+      "check": "spec_not_frozen",
+      "status": "needs_input",
+      "reason": "draft specification",
+      "release_condition": "freeze a new revision only after resolving all checks"
+    }
+  ],
+  "note": "admission is a prerequisite, never evidence of completed execution; check assertions remain host-reviewed"
+}

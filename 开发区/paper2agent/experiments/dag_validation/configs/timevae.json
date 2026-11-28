@@ -7,8 +7,6 @@
     "independent_evaluation_environment_unassigned",
     "model_and_prompt_unassigned",
     "official_paper_split_not_frozen",
-    "container_runtime_not_verified",
-    "paper_not_present_in_candidate_directory",
     "metric_protocol_unconfirmed",
     "held_out_test_not_defined",
     "timevae_full_training_runtime_not_measured"
