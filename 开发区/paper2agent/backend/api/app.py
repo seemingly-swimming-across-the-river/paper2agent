@@ -107,6 +107,32 @@ class ApiError(Exception):
 def create_app(settings=None):
     s = settings or Settings()
     store = Store(s.database)
+    # An outbox entry is created only after a machine-local, single-use grant.
+    with store.tx() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS paid3_runs(owner TEXT NOT NULL, run_id TEXT PRIMARY KEY, submitted INTEGER NOT NULL DEFAULT 0)")
+
+    async def dispatch_paid3_once(client):
+        from backend.api.paid3_gate import config, claimed
+        from backend.paid3.flow import Paid3Workflow
+        from temporalio.common import WorkflowIDReusePolicy
+        from temporalio.exceptions import WorkflowAlreadyStartedError
+        grant = config(s)
+        if not grant or not claimed(grant):
+            return
+        with store.tx() as db:
+            row = db.execute("SELECT owner,run_id FROM paid3_runs WHERE submitted=0 AND owner=? AND run_id=?", (grant["account_id"], grant["run_id"])).fetchone()
+        if row is None:
+            return
+        try:
+            try:
+                await client.start_workflow(Paid3Workflow.run, {"account_id": row["owner"], "run_id": row["run_id"]}, id="p2a-paid3-" + row["run_id"], task_queue=s.queue, id_reuse_policy=WorkflowIDReusePolicy.REJECT_DUPLICATE)
+            except WorkflowAlreadyStartedError:
+                pass
+            with store.tx() as db:
+                db.execute("UPDATE paid3_runs SET submitted=1 WHERE owner=? AND run_id=?", (row["owner"], row["run_id"]))
+        except Exception:
+            # The fixed Temporal ID prevents a second workflow after uncertain dispatch.
+            return
 
     async def dispatch_d10_once(client):
         from temporalio.common import WorkflowIDReusePolicy
@@ -167,6 +193,7 @@ def create_app(settings=None):
                     with store.tx() as c:
                         c.execute("UPDATE tasks SET submitted=1 WHERE id=?", (tid,))
                 await dispatch_d10_once(client)
+                await dispatch_paid3_once(client)
             except Exception as e:
                 logging.getLogger(__name__).warning(
                     "Temporal dispatch unavailable: %s", type(e).__name__
@@ -192,6 +219,7 @@ def create_app(settings=None):
     )
     app.state.store = store
     app.state.dispatch_d10_once = dispatch_d10_once
+    app.state.dispatch_paid3_once = dispatch_paid3_once
 
     @app.middleware("http")
     async def guard(request, call_next):
@@ -372,6 +400,80 @@ def create_app(settings=None):
             raise Missing()
         except (OSError, ValueError, TypeError, sqlite3.Error):
             raise ApiError(500, "d10_state_error", "运行状态不可用")
+
+    def paid3_grant(request):
+        from backend.api.paid3_gate import config
+        grant = config(s, request)
+        actor = identity(request)
+        if not grant or grant["account_id"] != actor.account_id:
+            raise Missing()
+        return grant
+
+    def paid3_state(grant):
+        from backend.paid3.synthetic import _state, run_root
+        ids = {"account_id": grant["account_id"], "run_id": grant["run_id"]}
+        state = _state(run_root(ids, s.database), ids)
+        # Only project public progress: never return logs, paths, prompts or private scores.
+        stages = state.get("stages", [])
+        if len(stages) != 3 or [v.get("stage") for v in stages] != ["intake", "coding", "evaluation"]:
+            raise ValueError("invalid state")
+        if state.get("status") not in ("queued", "running", "completed", "failed", "blocked"):
+            raise ValueError("invalid state")
+        for stage in stages:
+            if stage.get("status") not in ("pending", "running", "succeeded", "failed", "blocked"):
+                raise ValueError("invalid state")
+        return {"run_id": ids["run_id"], "status": state["status"], "driver_source": "deepseek_paid_api", "model_calls": state.get("model_calls", 0), "attempted_model_calls": state.get("attempted_model_calls", 0), "actual_cost_yuan": None, "stages": [{"stage": v["stage"], "status": v["status"]} for v in stages]}
+
+    @app.get("/api/v1/paid3/current", include_in_schema=False)
+    def paid3_current(request: Request):
+        from backend.api.paid3_gate import claimed, used
+        grant = paid3_grant(request)
+        try:
+            with store.tx() as db:
+                row = db.execute("SELECT 1 FROM paid3_runs WHERE owner=? AND run_id=?", (grant["account_id"], grant["run_id"])).fetchone()
+            if row is None:
+                return {"available": not used(grant), "state": None}
+            if not claimed(grant):
+                raise ApiError(409, "paid3_uncertain", "授权状态不明确，需要人工核对")
+            return {"available": False, "state": paid3_state(grant)}
+        except ApiError:
+            raise
+        except (OSError, ValueError, TypeError, sqlite3.Error):
+            raise ApiError(500, "paid3_state_error", "运行状态不可用")
+
+    @app.post("/api/v1/paid3/current", status_code=201, include_in_schema=False)
+    def paid3_start(request: Request, body: D10Create):
+        from backend.api.paid3_gate import claim, claimed
+        from backend.paid3.synthetic import init_run
+        grant = paid3_grant(request)
+        ids = {"account_id": grant["account_id"], "run_id": grant["run_id"]}
+        try:
+            with store.tx() as db:
+                row = db.execute("SELECT 1 FROM paid3_runs WHERE owner=? AND run_id=?", (ids["account_id"], ids["run_id"])).fetchone()
+                if row:
+                    if not claimed(grant):
+                        raise ApiError(409, "paid3_uncertain", "授权状态不明确，需要人工核对")
+                    return paid3_state(grant)
+                # A failed or interrupted creation consumes the grant and blocks re-creation.
+                if not claim(grant):
+                    raise ApiError(409, "paid3_uncertain", "授权已消耗或状态不明确，需要人工核对")
+                base = Path(s.database).absolute().parent / "paid3-runs"
+                account = base / ids["account_id"]
+                for path in (base, account):
+                    if path.is_symlink():
+                        raise ValueError("invalid path")
+                    path.mkdir(mode=0o700, exist_ok=True)
+                    if not path.is_dir() or path.resolve() != path:
+                        raise ValueError("invalid path")
+                root = account / ids["run_id"]
+                root.mkdir(mode=0o700)
+                init_run(root, ids)
+                db.execute("INSERT INTO paid3_runs(owner,run_id) VALUES(?,?)", (ids["account_id"], ids["run_id"]))
+            return paid3_state(grant)
+        except ApiError:
+            raise
+        except (OSError, ValueError, TypeError, sqlite3.Error):
+            raise ApiError(500, "paid3_creation_error", "创建失败，授权状态需要人工核对")
 
     @app.post("/api/v1/auth/register", status_code=201, response_model=Identity)
     def register(body: Credentials):
