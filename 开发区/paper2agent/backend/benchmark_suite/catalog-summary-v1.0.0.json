@@ -1,0 +1,374 @@
+{
+  "version": "1.0.0",
+  "source_catalog_sha256": "df0c34a12a6bdb6bda046cba4f4ed142fa02298b4b95e03c2b8d5a51e3e02c41",
+  "task_count": 14,
+  "distinct_paper_count": null,
+  "complete_archive_scan": true,
+  "formal_runs_passed": 0,
+  "tasks": [
+    {
+      "task_id": "humanmac",
+      "member_count": 10,
+      "regular_bytes": 196809560,
+      "imports": [
+        "argparse",
+        "copy",
+        "csv",
+        "logging",
+        "math",
+        "numpy",
+        "os",
+        "pandas",
+        "scipy",
+        "sys",
+        "time",
+        "torch",
+        "tqdm"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "WBDM",
+      "member_count": 1009,
+      "regular_bytes": 348103691,
+      "imports": [
+        "PIL",
+        "argparse",
+        "math",
+        "numpy",
+        "os",
+        "pytorch_msssim",
+        "re",
+        "time",
+        "torch",
+        "torchvision"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "dkd",
+      "member_count": 14,
+      "regular_bytes": 779272117,
+      "imports": [
+        "collections",
+        "numpy",
+        "os",
+        "tensorboardX",
+        "time",
+        "torch",
+        "torchvision",
+        "tqdm",
+        "yacs"
+      ],
+      "empty_python_files": [
+        "dataloader.py"
+      ],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "dat",
+      "member_count": 7132,
+      "regular_bytes": 19825193166,
+      "imports": [
+        "abc",
+        "argparse",
+        "collections",
+        "copy",
+        "cv2",
+        "datetime",
+        "einops",
+        "functools",
+        "math",
+        "numpy",
+        "os",
+        "random",
+        "time",
+        "timm",
+        "torch",
+        "torchvision",
+        "tqdm"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "nbfnet",
+      "member_count": 9,
+      "regular_bytes": 353848,
+      "imports": [
+        "collections",
+        "csv",
+        "logging",
+        "math",
+        "os",
+        "time",
+        "torch",
+        "torch_scatter",
+        "torchdrug",
+        "tqdm",
+        "yacs"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "tdgnn",
+      "member_count": 49,
+      "regular_bytes": 218703036,
+      "imports": [
+        "argparse",
+        "networkx",
+        "numpy",
+        "os",
+        "torch",
+        "torch_geometric",
+        "torch_scatter",
+        "tqdm"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "simvp",
+      "member_count": 6,
+      "regular_bytes": 829137611,
+      "imports": [
+        "argparse",
+        "gzip",
+        "json",
+        "logging",
+        "numpy",
+        "os",
+        "pickle",
+        "random",
+        "torch",
+        "tqdm",
+        "warnings"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "itransformer",
+      "member_count": 6,
+      "regular_bytes": 136703417,
+      "imports": [
+        "argparse",
+        "math",
+        "numpy",
+        "os",
+        "pandas",
+        "sklearn",
+        "time",
+        "torch",
+        "typing",
+        "warnings"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "iebins",
+      "member_count": 74410,
+      "regular_bytes": 6708883282,
+      "imports": [
+        "PIL",
+        "argparse",
+        "copy",
+        "datetime",
+        "math",
+        "mmcv",
+        "numpy",
+        "os",
+        "random",
+        "sys",
+        "time",
+        "timm",
+        "torch",
+        "torchvision",
+        "tqdm",
+        "warnings"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "lsm",
+      "member_count": 7,
+      "regular_bytes": 3391604643,
+      "imports": [
+        "argparse",
+        "math",
+        "numpy",
+        "os",
+        "scipy",
+        "timeit",
+        "torch"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "timevae",
+      "member_count": 5,
+      "regular_bytes": 1863807,
+      "imports": [
+        "abc",
+        "argparse",
+        "joblib",
+        "numpy",
+        "os",
+        "pickle",
+        "random",
+        "sklearn",
+        "tensorflow",
+        "warnings"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "bspm",
+      "member_count": 12,
+      "regular_bytes": 17760509,
+      "imports": [
+        "multiprocessing",
+        "numpy",
+        "scipy",
+        "time",
+        "torch",
+        "torchdiffeq"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "sfnet",
+      "member_count": 15950,
+      "regular_bytes": 4733979297,
+      "imports": [
+        "PIL",
+        "argparse",
+        "einops",
+        "os",
+        "random",
+        "skimage",
+        "time",
+        "torch",
+        "torchvision"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    },
+    {
+      "task_id": "swinunet",
+      "member_count": 2236,
+      "regular_bytes": 6807593142,
+      "imports": [
+        "argparse",
+        "copy",
+        "einops",
+        "h5py",
+        "logging",
+        "medpy",
+        "numpy",
+        "os",
+        "random",
+        "scipy",
+        "sys",
+        "timm",
+        "torch",
+        "torchvision",
+        "tqdm"
+      ],
+      "empty_python_files": [],
+      "status": "not_admitted",
+      "blockers": [
+        "paper_target_and_protocol_not_frozen",
+        "method_adapter_not_validated",
+        "environment_and_resource_budget_not_admitted",
+        "independent_evaluator_not_validated"
+      ]
+    }
+  ]
+}
