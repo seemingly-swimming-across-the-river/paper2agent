@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "title": "三节点演示",
+  "paper_text": "这是一段用于测试流程的示例文字，没有真实论文证据。",
+  "experiment_request": "运行演示并导出合成报告",
+  "demo_scenario": "success"
+}

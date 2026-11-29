@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.0.0",
+  "provenance": "demo",
+  "identities": {
+    "A": {
+      "user_id": "40f31bd373d041049bb47d20ad3ee59f",
+      "account_id": "4b9224b5b7f347e289a61939669b9a35",
+      "email": "a@example.org"
+    },
+    "B": {
+      "user_id": "aa56fe83725f4ded9b475bd91edc4a5d",
+      "account_id": "24fa0d6d515444808976f41cd5970509",
+      "email": "b@example.org"
+    }
+  },
+  "lists": {
+    "A": {
+      "items": [
+        {
+          "task_id": "bb6ffdb9451a42bc8611cacc0360d5fb",
+          "title": "待补料",
+          "status": "needs_input",
+          "updated_at": "2026-11-28T15:14:21.532643+00:00"
+        },
+        {
+          "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+          "title": "成功报告",
+          "status": "succeeded",
+          "updated_at": "2026-11-28T15:14:21.529068+00:00"
+        }
+      ],
+      "next_cursor": null
+    },
+    "B": {
+      "items": [
+        {
+          "task_id": "44bc26d95eb246fbb82988bcc3aeda98",
+          "title": "失败留存",
+          "status": "failed",
+          "updated_at": "2026-11-28T15:14:21.536238+00:00"
+        }
+      ],
+      "next_cursor": null
+    }
+  },
+  "running": {
+    "schema_version": "1.0.0",
+    "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+    "revision": 1,
+    "title": "成功报告",
+    "status": "running",
+    "stages": [
+      {
+        "stage": "intake",
+        "status": "running",
+        "summary": "演示处理中",
+        "artifact_refs": []
+      },
+      {
+        "stage": "coding",
+        "status": "pending",
+        "summary": "",
+        "artifact_refs": []
+      },
+      {
+        "stage": "evaluation",
+        "status": "pending",
+        "summary": "",
+        "artifact_refs": []
+      }
+    ],
+    "field_errors": {},
+    "artifact_refs": []
+  },
+  "needs_input": {
+    "schema_version": "1.0.0",
+    "task_id": "bb6ffdb9451a42bc8611cacc0360d5fb",
+    "revision": 1,
+    "title": "待补料",
+    "status": "needs_input",
+    "stages": [
+      {
+        "stage": "intake",
+        "status": "running",
+        "summary": "等待材料",
+        "artifact_refs": []
+      },
+      {
+        "stage": "coding",
+        "status": "pending",
+        "summary": "",
+        "artifact_refs": []
+      },
+      {
+        "stage": "evaluation",
+        "status": "pending",
+        "summary": "",
+        "artifact_refs": []
+      }
+    ],
+    "field_errors": {
+      "paper_text": "请补充论文文字或已上传的论文引用"
+    },
+    "artifact_refs": []
+  },
+  "success": {
+    "schema_version": "1.0.0",
+    "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+    "revision": 1,
+    "title": "成功报告",
+    "status": "succeeded",
+    "stages": [
+      {
+        "stage": "intake",
+        "status": "succeeded",
+        "summary": "演示规格已生成；页码无真实提取",
+        "artifact_refs": [
+          {
+            "artifact_id": "06aff7a246c14a0398b73acdbafe5f24",
+            "uri": "/api/v1/artifacts/06aff7a246c14a0398b73acdbafe5f24",
+            "sha256": "0e15ac35fd3f391a167e518dee6f2d9b18c677621b38b56189144eaaa19a7c13",
+            "size_bytes": 571,
+            "media_type": "application/json"
+          },
+          {
+            "artifact_id": "f6670083c4a448fda6d6db71c448e620",
+            "uri": "/api/v1/artifacts/f6670083c4a448fda6d6db71c448e620",
+            "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+            "size_bytes": 112,
+            "media_type": "text/markdown"
+          }
+        ]
+      },
+      {
+        "stage": "coding",
+        "status": "succeeded",
+        "summary": "演示：代码及清单已生成",
+        "artifact_refs": [
+          {
+            "artifact_id": "3ce999647a2442778db898c4384474d1",
+            "uri": "/api/v1/artifacts/3ce999647a2442778db898c4384474d1",
+            "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+            "size_bytes": 45,
+            "media_type": "text/x-python"
+          },
+          {
+            "artifact_id": "ae2e9a54494f49af91fdc5b70ac22e4a",
+            "uri": "/api/v1/artifacts/ae2e9a54494f49af91fdc5b70ac22e4a",
+            "sha256": "d68b1627654129679c22641922a8525a730cfa7516375e6e6ed752818769e3a7",
+            "size_bytes": 51,
+            "media_type": "text/plain"
+          },
+          {
+            "artifact_id": "9d17d2bff2474d45b62e02b5a07696c6",
+            "uri": "/api/v1/artifacts/9d17d2bff2474d45b62e02b5a07696c6",
+            "sha256": "962b1dc03d7a5cabf29a5e02a53c37a61da864e0c7499b05ffa5ff75ca0e6c57",
+            "size_bytes": 1130,
+            "media_type": "application/json"
+          }
+        ]
+      },
+      {
+        "stage": "evaluation",
+        "status": "succeeded",
+        "summary": "演示报告已生成",
+        "artifact_refs": [
+          {
+            "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+            "uri": "/api/v1/artifacts/b40a497179d049bda96efe9a02f3f56f",
+            "sha256": "cd2db3da665d505ddc6409b5c357066b4fbb2c929930171009597ed7f7054649",
+            "size_bytes": 621,
+            "media_type": "application/json"
+          },
+          {
+            "artifact_id": "769128eea0324534a71523b5f05e0ff2",
+            "uri": "/api/v1/artifacts/769128eea0324534a71523b5f05e0ff2",
+            "sha256": "77bb7645e7333f9b788dfe59369818c602860a02975c38621440d76f16c01145",
+            "size_bytes": 125,
+            "media_type": "text/markdown"
+          },
+          {
+            "artifact_id": "7b9f9a7dafa147259917c15d3610d1e6",
+            "uri": "/api/v1/artifacts/7b9f9a7dafa147259917c15d3610d1e6",
+            "sha256": "44a7ae3c8d7d04f86d20456aea44ff3039fb1aec2416a52280d09ef1074f239f",
+            "size_bytes": 2363,
+            "media_type": "application/json"
+          }
+        ]
+      }
+    ],
+    "field_errors": {},
+    "artifact_refs": [
+      {
+        "artifact_id": "06aff7a246c14a0398b73acdbafe5f24",
+        "uri": "/api/v1/artifacts/06aff7a246c14a0398b73acdbafe5f24",
+        "sha256": "0e15ac35fd3f391a167e518dee6f2d9b18c677621b38b56189144eaaa19a7c13",
+        "size_bytes": 571,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "f6670083c4a448fda6d6db71c448e620",
+        "uri": "/api/v1/artifacts/f6670083c4a448fda6d6db71c448e620",
+        "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+        "size_bytes": 112,
+        "media_type": "text/markdown"
+      },
+      {
+        "artifact_id": "3ce999647a2442778db898c4384474d1",
+        "uri": "/api/v1/artifacts/3ce999647a2442778db898c4384474d1",
+        "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+        "size_bytes": 45,
+        "media_type": "text/x-python"
+      },
+      {
+        "artifact_id": "ae2e9a54494f49af91fdc5b70ac22e4a",
+        "uri": "/api/v1/artifacts/ae2e9a54494f49af91fdc5b70ac22e4a",
+        "sha256": "d68b1627654129679c22641922a8525a730cfa7516375e6e6ed752818769e3a7",
+        "size_bytes": 51,
+        "media_type": "text/plain"
+      },
+      {
+        "artifact_id": "9d17d2bff2474d45b62e02b5a07696c6",
+        "uri": "/api/v1/artifacts/9d17d2bff2474d45b62e02b5a07696c6",
+        "sha256": "962b1dc03d7a5cabf29a5e02a53c37a61da864e0c7499b05ffa5ff75ca0e6c57",
+        "size_bytes": 1130,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+        "uri": "/api/v1/artifacts/b40a497179d049bda96efe9a02f3f56f",
+        "sha256": "cd2db3da665d505ddc6409b5c357066b4fbb2c929930171009597ed7f7054649",
+        "size_bytes": 621,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "769128eea0324534a71523b5f05e0ff2",
+        "uri": "/api/v1/artifacts/769128eea0324534a71523b5f05e0ff2",
+        "sha256": "77bb7645e7333f9b788dfe59369818c602860a02975c38621440d76f16c01145",
+        "size_bytes": 125,
+        "media_type": "text/markdown"
+      },
+      {
+        "artifact_id": "7b9f9a7dafa147259917c15d3610d1e6",
+        "uri": "/api/v1/artifacts/7b9f9a7dafa147259917c15d3610d1e6",
+        "sha256": "44a7ae3c8d7d04f86d20456aea44ff3039fb1aec2416a52280d09ef1074f239f",
+        "size_bytes": 2363,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  "failure": {
+    "schema_version": "1.0.0",
+    "task_id": "44bc26d95eb246fbb82988bcc3aeda98",
+    "revision": 1,
+    "title": "失败留存",
+    "status": "failed",
+    "stages": [
+      {
+        "stage": "intake",
+        "status": "succeeded",
+        "summary": "演示规格已生成；页码无真实提取",
+        "artifact_refs": [
+          {
+            "artifact_id": "5a3668522ff54f529d298fa75000b14f",
+            "uri": "/api/v1/artifacts/5a3668522ff54f529d298fa75000b14f",
+            "sha256": "2699c5adf5ccd7d16910795aac2f1fc7ee8fe267b1dcac0e434185f580721190",
+            "size_bytes": 571,
+            "media_type": "application/json"
+          },
+          {
+            "artifact_id": "775dfe42c3d44fa4a305a4ba5c2a1621",
+            "uri": "/api/v1/artifacts/775dfe42c3d44fa4a305a4ba5c2a1621",
+            "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+            "size_bytes": 112,
+            "media_type": "text/markdown"
+          }
+        ]
+      },
+      {
+        "stage": "coding",
+        "status": "failed",
+        "summary": "演示：coding_failure",
+        "artifact_refs": [
+          {
+            "artifact_id": "0d3264d3f4844d67bcd36cb85fd004d4",
+            "uri": "/api/v1/artifacts/0d3264d3f4844d67bcd36cb85fd004d4",
+            "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+            "size_bytes": 45,
+            "media_type": "text/x-python"
+          },
+          {
+            "artifact_id": "b8d8a5efb2fb4617bb227c4fe1ad5823",
+            "uri": "/api/v1/artifacts/b8d8a5efb2fb4617bb227c4fe1ad5823",
+            "sha256": "0f3af8311415e5d4e92ef8fa199371f03403907cf0380191a5a884d15b4ddd31",
+            "size_bytes": 51,
+            "media_type": "text/plain"
+          },
+          {
+            "artifact_id": "a4fc30d92cbc495bbe51d3b61dde9300",
+            "uri": "/api/v1/artifacts/a4fc30d92cbc495bbe51d3b61dde9300",
+            "sha256": "37fb3c0c6b8df77aa0240d8acd99a0b20063df241ee6bc2ec28419e6f4c98735",
+            "size_bytes": 1130,
+            "media_type": "application/json"
+          }
+        ]
+      },
+      {
+        "stage": "evaluation",
+        "status": "succeeded",
+        "summary": "演示失败摘要已生成",
+        "artifact_refs": [
+          {
+            "artifact_id": "4b621894c95b48edaacca9de7a11b17a",
+            "uri": "/api/v1/artifacts/4b621894c95b48edaacca9de7a11b17a",
+            "sha256": "ddafe197ec2236b29ad16dbbf81d3e39d529337363d2c99409f904fd3b7295e3",
+            "size_bytes": 562,
+            "media_type": "application/json"
+          },
+          {
+            "artifact_id": "5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+            "uri": "/api/v1/artifacts/5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+            "sha256": "b1cb984f50aa080d84be63df0a87e3479bb10153626f867eedbd51be5ba84c58",
+            "size_bytes": 131,
+            "media_type": "text/markdown"
+          },
+          {
+            "artifact_id": "97825f37fea043d390c59b03aff680b0",
+            "uri": "/api/v1/artifacts/97825f37fea043d390c59b03aff680b0",
+            "sha256": "54be49d8d03197d2d7dc0c54d00fce5a72dbb6e8038cf292d1e54f46d764f322",
+            "size_bytes": 2363,
+            "media_type": "application/json"
+          }
+        ]
+      }
+    ],
+    "field_errors": {},
+    "artifact_refs": [
+      {
+        "artifact_id": "5a3668522ff54f529d298fa75000b14f",
+        "uri": "/api/v1/artifacts/5a3668522ff54f529d298fa75000b14f",
+        "sha256": "2699c5adf5ccd7d16910795aac2f1fc7ee8fe267b1dcac0e434185f580721190",
+        "size_bytes": 571,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "775dfe42c3d44fa4a305a4ba5c2a1621",
+        "uri": "/api/v1/artifacts/775dfe42c3d44fa4a305a4ba5c2a1621",
+        "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+        "size_bytes": 112,
+        "media_type": "text/markdown"
+      },
+      {
+        "artifact_id": "0d3264d3f4844d67bcd36cb85fd004d4",
+        "uri": "/api/v1/artifacts/0d3264d3f4844d67bcd36cb85fd004d4",
+        "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+        "size_bytes": 45,
+        "media_type": "text/x-python"
+      },
+      {
+        "artifact_id": "b8d8a5efb2fb4617bb227c4fe1ad5823",
+        "uri": "/api/v1/artifacts/b8d8a5efb2fb4617bb227c4fe1ad5823",
+        "sha256": "0f3af8311415e5d4e92ef8fa199371f03403907cf0380191a5a884d15b4ddd31",
+        "size_bytes": 51,
+        "media_type": "text/plain"
+      },
+      {
+        "artifact_id": "a4fc30d92cbc495bbe51d3b61dde9300",
+        "uri": "/api/v1/artifacts/a4fc30d92cbc495bbe51d3b61dde9300",
+        "sha256": "37fb3c0c6b8df77aa0240d8acd99a0b20063df241ee6bc2ec28419e6f4c98735",
+        "size_bytes": 1130,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "4b621894c95b48edaacca9de7a11b17a",
+        "uri": "/api/v1/artifacts/4b621894c95b48edaacca9de7a11b17a",
+        "sha256": "ddafe197ec2236b29ad16dbbf81d3e39d529337363d2c99409f904fd3b7295e3",
+        "size_bytes": 562,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+        "uri": "/api/v1/artifacts/5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+        "sha256": "b1cb984f50aa080d84be63df0a87e3479bb10153626f867eedbd51be5ba84c58",
+        "size_bytes": 131,
+        "media_type": "text/markdown"
+      },
+      {
+        "artifact_id": "97825f37fea043d390c59b03aff680b0",
+        "uri": "/api/v1/artifacts/97825f37fea043d390c59b03aff680b0",
+        "sha256": "54be49d8d03197d2d7dc0c54d00fce5a72dbb6e8038cf292d1e54f46d764f322",
+        "size_bytes": 2363,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  "reconnect_after_4": [
+    {
+      "artifact_refs": [],
+      "attempt_id": null,
+      "error_code": null,
+      "event_id": 5,
+      "message": "演示处理中",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "stage": "evaluation",
+      "status": "running",
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+      "timestamp": "2026-11-28T15:14:21.528521+00:00"
+    },
+    {
+      "artifact_refs": [
+        {
+          "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+          "media_type": "application/json",
+          "sha256": "cd2db3da665d505ddc6409b5c357066b4fbb2c929930171009597ed7f7054649",
+          "size_bytes": 621,
+          "uri": "/api/v1/artifacts/b40a497179d049bda96efe9a02f3f56f"
+        },
+        {
+          "artifact_id": "769128eea0324534a71523b5f05e0ff2",
+          "media_type": "text/markdown",
+          "sha256": "77bb7645e7333f9b788dfe59369818c602860a02975c38621440d76f16c01145",
+          "size_bytes": 125,
+          "uri": "/api/v1/artifacts/769128eea0324534a71523b5f05e0ff2"
+        },
+        {
+          "artifact_id": "7b9f9a7dafa147259917c15d3610d1e6",
+          "media_type": "application/json",
+          "sha256": "44a7ae3c8d7d04f86d20456aea44ff3039fb1aec2416a52280d09ef1074f239f",
+          "size_bytes": 2363,
+          "uri": "/api/v1/artifacts/7b9f9a7dafa147259917c15d3610d1e6"
+        }
+      ],
+      "attempt_id": null,
+      "error_code": null,
+      "event_id": 6,
+      "message": "演示报告已生成",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "stage": "evaluation",
+      "status": "succeeded",
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+      "timestamp": "2026-11-28T15:14:21.529003+00:00"
+    }
+  ],
+  "artifact_bodies": {
+    "06aff7a246c14a0398b73acdbafe5f24": {
+      "acceptance": [
+        "演示三节点完成"
+      ],
+      "baselines": [
+        "演示基线"
+      ],
+      "budget": {
+        "max_attempts": 1,
+        "max_seconds": 300
+      },
+      "claims": [
+        {
+          "claim_id": "demo-1",
+          "page": null,
+          "source": "user_input",
+          "text": "仅用于链路测试，不证明论文结论"
+        }
+      ],
+      "data": [],
+      "entrypoints": {
+        "demo": "python demo.py"
+      },
+      "input_revision": 1,
+      "methods": [
+        "演示方法"
+      ],
+      "metrics": [
+        {
+          "direction": "higher",
+          "name": "demo_score",
+          "tolerance": 0
+        }
+      ],
+      "parameters": {
+        "seed": {
+          "source": "demo",
+          "value": 0
+        }
+      },
+      "provenance": "demo",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+      "unresolved": []
+    },
+    "f6670083c4a448fda6d6db71c448e620": "# 演示规格\n\n仅用于链路测试，不证明论文结论。\n\nseed: 0；demo_score: higher；tolerance: 0。",
+    "3ce999647a2442778db898c4384474d1": "# Demonstration only\nprint('demo_score=1.0')\n",
+    "ae2e9a54494f49af91fdc5b70ac22e4a": "演示作业；未执行真实训练。模拟完成",
+    "9d17d2bff2474d45b62e02b5a07696c6": {
+      "artifact_refs": [
+        {
+          "artifact_id": "ae2e9a54494f49af91fdc5b70ac22e4a",
+          "media_type": "text/plain",
+          "sha256": "d68b1627654129679c22641922a8525a730cfa7516375e6e6ed752818769e3a7",
+          "size_bytes": 51,
+          "uri": "/api/v1/artifacts/ae2e9a54494f49af91fdc5b70ac22e4a"
+        }
+      ],
+      "attempts": 1,
+      "code_ref": {
+        "artifact_id": "3ce999647a2442778db898c4384474d1",
+        "media_type": "text/x-python",
+        "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+        "size_bytes": 45,
+        "uri": "/api/v1/artifacts/3ce999647a2442778db898c4384474d1"
+      },
+      "commands": [
+        "python demo.py"
+      ],
+      "configuration": {
+        "mode": "demo"
+      },
+      "data_versions": [],
+      "dependency_lock": "Python 3.12.16 stdlib",
+      "elapsed_seconds": 0.0,
+      "exit_status": 0,
+      "provenance": "demo",
+      "resources": {
+        "model_calls": 0,
+        "real_training": false
+      },
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "seeds": [
+        0
+      ],
+      "spec_ref": {
+        "artifact_id": "06aff7a246c14a0398b73acdbafe5f24",
+        "media_type": "application/json",
+        "sha256": "0e15ac35fd3f391a167e518dee6f2d9b18c677621b38b56189144eaaa19a7c13",
+        "size_bytes": 571,
+        "uri": "/api/v1/artifacts/06aff7a246c14a0398b73acdbafe5f24"
+      },
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+      "trial_id": "74e7f8bf22514ed2b76f987379ec7e97-r1-demo"
+    },
+    "b40a497179d049bda96efe9a02f3f56f": {
+      "benchmark_scores": [],
+      "checks": [
+        {
+          "name": "demo_pipeline",
+          "passed": true
+        }
+      ],
+      "evaluator_version": "demo-1.0.0",
+      "manifest_ref": {
+        "artifact_id": "9d17d2bff2474d45b62e02b5a07696c6",
+        "media_type": "application/json",
+        "sha256": "962b1dc03d7a5cabf29a5e02a53c37a61da864e0c7499b05ffa5ff75ca0e6c57",
+        "size_bytes": 1130,
+        "uri": "/api/v1/artifacts/9d17d2bff2474d45b62e02b5a07696c6"
+      },
+      "metrics": [
+        {
+          "name": "demo_score",
+          "source": "synthetic fixture",
+          "unit": "demo",
+          "value": 1.0
+        }
+      ],
+      "provenance": "demo",
+      "reason_codes": [],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97",
+      "trial_id": "74e7f8bf22514ed2b76f987379ec7e97-r1-demo"
+    },
+    "769128eea0324534a71523b5f05e0ff2": "# 演示报告\n\n没有运行真实训练、模型调用或论文复现。\n\n合成指标 demo_score = 1.0，仅验证链路。",
+    "7b9f9a7dafa147259917c15d3610d1e6": {
+      "downloads": [
+        {
+          "artifact_id": "06aff7a246c14a0398b73acdbafe5f24",
+          "media_type": "application/json",
+          "sha256": "0e15ac35fd3f391a167e518dee6f2d9b18c677621b38b56189144eaaa19a7c13",
+          "size_bytes": 571,
+          "uri": "/api/v1/artifacts/06aff7a246c14a0398b73acdbafe5f24"
+        },
+        {
+          "artifact_id": "f6670083c4a448fda6d6db71c448e620",
+          "media_type": "text/markdown",
+          "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+          "size_bytes": 112,
+          "uri": "/api/v1/artifacts/f6670083c4a448fda6d6db71c448e620"
+        },
+        {
+          "artifact_id": "3ce999647a2442778db898c4384474d1",
+          "media_type": "text/x-python",
+          "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+          "size_bytes": 45,
+          "uri": "/api/v1/artifacts/3ce999647a2442778db898c4384474d1"
+        },
+        {
+          "artifact_id": "ae2e9a54494f49af91fdc5b70ac22e4a",
+          "media_type": "text/plain",
+          "sha256": "d68b1627654129679c22641922a8525a730cfa7516375e6e6ed752818769e3a7",
+          "size_bytes": 51,
+          "uri": "/api/v1/artifacts/ae2e9a54494f49af91fdc5b70ac22e4a"
+        },
+        {
+          "artifact_id": "9d17d2bff2474d45b62e02b5a07696c6",
+          "media_type": "application/json",
+          "sha256": "962b1dc03d7a5cabf29a5e02a53c37a61da864e0c7499b05ffa5ff75ca0e6c57",
+          "size_bytes": 1130,
+          "uri": "/api/v1/artifacts/9d17d2bff2474d45b62e02b5a07696c6"
+        },
+        {
+          "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+          "media_type": "application/json",
+          "sha256": "cd2db3da665d505ddc6409b5c357066b4fbb2c929930171009597ed7f7054649",
+          "size_bytes": 621,
+          "uri": "/api/v1/artifacts/b40a497179d049bda96efe9a02f3f56f"
+        },
+        {
+          "artifact_id": "769128eea0324534a71523b5f05e0ff2",
+          "media_type": "text/markdown",
+          "sha256": "77bb7645e7333f9b788dfe59369818c602860a02975c38621440d76f16c01145",
+          "size_bytes": 125,
+          "uri": "/api/v1/artifacts/769128eea0324534a71523b5f05e0ff2"
+        }
+      ],
+      "evaluation_ref": {
+        "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+        "media_type": "application/json",
+        "sha256": "cd2db3da665d505ddc6409b5c357066b4fbb2c929930171009597ed7f7054649",
+        "size_bytes": 621,
+        "uri": "/api/v1/artifacts/b40a497179d049bda96efe9a02f3f56f"
+      },
+      "evidence_index": [
+        {
+          "artifact_id": "b40a497179d049bda96efe9a02f3f56f",
+          "claim_id": "demo-1",
+          "judgement": "证据不足"
+        }
+      ],
+      "markdown_ref": {
+        "artifact_id": "769128eea0324534a71523b5f05e0ff2",
+        "media_type": "text/markdown",
+        "sha256": "77bb7645e7333f9b788dfe59369818c602860a02975c38621440d76f16c01145",
+        "size_bytes": 125,
+        "uri": "/api/v1/artifacts/769128eea0324534a71523b5f05e0ff2"
+      },
+      "provenance": "demo",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "74e7f8bf22514ed2b76f987379ec7e97"
+    },
+    "5a3668522ff54f529d298fa75000b14f": {
+      "acceptance": [
+        "演示三节点完成"
+      ],
+      "baselines": [
+        "演示基线"
+      ],
+      "budget": {
+        "max_attempts": 1,
+        "max_seconds": 300
+      },
+      "claims": [
+        {
+          "claim_id": "demo-1",
+          "page": null,
+          "source": "user_input",
+          "text": "仅用于链路测试，不证明论文结论"
+        }
+      ],
+      "data": [],
+      "entrypoints": {
+        "demo": "python demo.py"
+      },
+      "input_revision": 1,
+      "methods": [
+        "演示方法"
+      ],
+      "metrics": [
+        {
+          "direction": "higher",
+          "name": "demo_score",
+          "tolerance": 0
+        }
+      ],
+      "parameters": {
+        "seed": {
+          "source": "demo",
+          "value": 0
+        }
+      },
+      "provenance": "demo",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "44bc26d95eb246fbb82988bcc3aeda98",
+      "unresolved": []
+    },
+    "775dfe42c3d44fa4a305a4ba5c2a1621": "# 演示规格\n\n仅用于链路测试，不证明论文结论。\n\nseed: 0；demo_score: higher；tolerance: 0。",
+    "0d3264d3f4844d67bcd36cb85fd004d4": "# Demonstration only\nprint('demo_score=1.0')\n",
+    "b8d8a5efb2fb4617bb227c4fe1ad5823": "演示作业；未执行真实训练。模拟失败",
+    "a4fc30d92cbc495bbe51d3b61dde9300": {
+      "artifact_refs": [
+        {
+          "artifact_id": "b8d8a5efb2fb4617bb227c4fe1ad5823",
+          "media_type": "text/plain",
+          "sha256": "0f3af8311415e5d4e92ef8fa199371f03403907cf0380191a5a884d15b4ddd31",
+          "size_bytes": 51,
+          "uri": "/api/v1/artifacts/b8d8a5efb2fb4617bb227c4fe1ad5823"
+        }
+      ],
+      "attempts": 1,
+      "code_ref": {
+        "artifact_id": "0d3264d3f4844d67bcd36cb85fd004d4",
+        "media_type": "text/x-python",
+        "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+        "size_bytes": 45,
+        "uri": "/api/v1/artifacts/0d3264d3f4844d67bcd36cb85fd004d4"
+      },
+      "commands": [
+        "python demo.py"
+      ],
+      "configuration": {
+        "mode": "demo"
+      },
+      "data_versions": [],
+      "dependency_lock": "Python 3.12.16 stdlib",
+      "elapsed_seconds": 0.0,
+      "exit_status": 1,
+      "provenance": "demo",
+      "resources": {
+        "model_calls": 0,
+        "real_training": false
+      },
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "seeds": [
+        0
+      ],
+      "spec_ref": {
+        "artifact_id": "5a3668522ff54f529d298fa75000b14f",
+        "media_type": "application/json",
+        "sha256": "2699c5adf5ccd7d16910795aac2f1fc7ee8fe267b1dcac0e434185f580721190",
+        "size_bytes": 571,
+        "uri": "/api/v1/artifacts/5a3668522ff54f529d298fa75000b14f"
+      },
+      "task_id": "44bc26d95eb246fbb82988bcc3aeda98",
+      "trial_id": "44bc26d95eb246fbb82988bcc3aeda98-r1-demo"
+    },
+    "4b621894c95b48edaacca9de7a11b17a": {
+      "benchmark_scores": [],
+      "checks": [
+        {
+          "name": "demo_pipeline",
+          "passed": false
+        }
+      ],
+      "evaluator_version": "demo-1.0.0",
+      "manifest_ref": {
+        "artifact_id": "a4fc30d92cbc495bbe51d3b61dde9300",
+        "media_type": "application/json",
+        "sha256": "37fb3c0c6b8df77aa0240d8acd99a0b20063df241ee6bc2ec28419e6f4c98735",
+        "size_bytes": 1130,
+        "uri": "/api/v1/artifacts/a4fc30d92cbc495bbe51d3b61dde9300"
+      },
+      "metrics": [],
+      "provenance": "demo",
+      "reason_codes": [
+        "coding_failure"
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "44bc26d95eb246fbb82988bcc3aeda98",
+      "trial_id": "44bc26d95eb246fbb82988bcc3aeda98-r1-demo"
+    },
+    "5a7bfd5cfa1f481d819b0aa99cbc3aeb": "# 演示报告\n\n没有运行真实训练、模型调用或论文复现。\n\n模拟失败：coding_failure；已保留部分产物。",
+    "97825f37fea043d390c59b03aff680b0": {
+      "downloads": [
+        {
+          "artifact_id": "5a3668522ff54f529d298fa75000b14f",
+          "media_type": "application/json",
+          "sha256": "2699c5adf5ccd7d16910795aac2f1fc7ee8fe267b1dcac0e434185f580721190",
+          "size_bytes": 571,
+          "uri": "/api/v1/artifacts/5a3668522ff54f529d298fa75000b14f"
+        },
+        {
+          "artifact_id": "775dfe42c3d44fa4a305a4ba5c2a1621",
+          "media_type": "text/markdown",
+          "sha256": "558988d4bb8837befc23787f70513e382961edae9f2099378c916710596b62b1",
+          "size_bytes": 112,
+          "uri": "/api/v1/artifacts/775dfe42c3d44fa4a305a4ba5c2a1621"
+        },
+        {
+          "artifact_id": "0d3264d3f4844d67bcd36cb85fd004d4",
+          "media_type": "text/x-python",
+          "sha256": "c24c2e9dd55fab028515f6d8131920e74f5f1aa00e3912110c8e9c332ef5430f",
+          "size_bytes": 45,
+          "uri": "/api/v1/artifacts/0d3264d3f4844d67bcd36cb85fd004d4"
+        },
+        {
+          "artifact_id": "b8d8a5efb2fb4617bb227c4fe1ad5823",
+          "media_type": "text/plain",
+          "sha256": "0f3af8311415e5d4e92ef8fa199371f03403907cf0380191a5a884d15b4ddd31",
+          "size_bytes": 51,
+          "uri": "/api/v1/artifacts/b8d8a5efb2fb4617bb227c4fe1ad5823"
+        },
+        {
+          "artifact_id": "a4fc30d92cbc495bbe51d3b61dde9300",
+          "media_type": "application/json",
+          "sha256": "37fb3c0c6b8df77aa0240d8acd99a0b20063df241ee6bc2ec28419e6f4c98735",
+          "size_bytes": 1130,
+          "uri": "/api/v1/artifacts/a4fc30d92cbc495bbe51d3b61dde9300"
+        },
+        {
+          "artifact_id": "4b621894c95b48edaacca9de7a11b17a",
+          "media_type": "application/json",
+          "sha256": "ddafe197ec2236b29ad16dbbf81d3e39d529337363d2c99409f904fd3b7295e3",
+          "size_bytes": 562,
+          "uri": "/api/v1/artifacts/4b621894c95b48edaacca9de7a11b17a"
+        },
+        {
+          "artifact_id": "5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+          "media_type": "text/markdown",
+          "sha256": "b1cb984f50aa080d84be63df0a87e3479bb10153626f867eedbd51be5ba84c58",
+          "size_bytes": 131,
+          "uri": "/api/v1/artifacts/5a7bfd5cfa1f481d819b0aa99cbc3aeb"
+        }
+      ],
+      "evaluation_ref": {
+        "artifact_id": "4b621894c95b48edaacca9de7a11b17a",
+        "media_type": "application/json",
+        "sha256": "ddafe197ec2236b29ad16dbbf81d3e39d529337363d2c99409f904fd3b7295e3",
+        "size_bytes": 562,
+        "uri": "/api/v1/artifacts/4b621894c95b48edaacca9de7a11b17a"
+      },
+      "evidence_index": [
+        {
+          "artifact_id": "4b621894c95b48edaacca9de7a11b17a",
+          "claim_id": "demo-1",
+          "judgement": "证据不足"
+        }
+      ],
+      "markdown_ref": {
+        "artifact_id": "5a7bfd5cfa1f481d819b0aa99cbc3aeb",
+        "media_type": "text/markdown",
+        "sha256": "b1cb984f50aa080d84be63df0a87e3479bb10153626f867eedbd51be5ba84c58",
+        "size_bytes": 131,
+        "uri": "/api/v1/artifacts/5a7bfd5cfa1f481d819b0aa99cbc3aeb"
+      },
+      "provenance": "demo",
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "task_id": "44bc26d95eb246fbb82988bcc3aeda98"
+    }
+  }
+}

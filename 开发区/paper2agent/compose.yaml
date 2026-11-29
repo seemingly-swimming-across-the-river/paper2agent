@@ -1,0 +1,11 @@
+# D01 v1.0.0: Linux amd64 image pinned by manifest digest.
+services:
+  temporal:
+    image: docker.io/temporalio/temporal:1.10.1@sha256:d04592c0aa475996db03a27247c36497e4952e785278fd91cf30ddb8ddf3f623
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.sqlite", "--namespace", "${P2A_NAMESPACE:-p2a-d01}"]
+    ports:
+      - "127.0.0.1:${P2A_TEMPORAL_PORT:-7233}:7233"
+    volumes:
+      - temporal-data:/data
+volumes:
+  temporal-data:

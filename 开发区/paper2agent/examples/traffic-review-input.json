@@ -1,0 +1,7 @@
+{
+  "title": "Traffic 数据日期冲突补料演示",
+  "paper_text": "D08 审计指出论文实页13描述2015–2016，实际CSV日期为2016–2018，等价性未确认。",
+  "experiment_request": "先确认数据身份，再恢复演示链路；不得作为正式复现结果。",
+  "review_scenario": "traffic_date_conflict",
+  "requested_purpose": "formal_reproduction"
+}

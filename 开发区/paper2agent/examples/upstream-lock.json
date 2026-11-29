@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "source": "https://github.com/OpenHands/software-agent-sdk",
+  "source_sha": "4a2b9508e31c90e59145d1dd39368022465ceb6b",
+  "license": "MIT",
+  "installed_sdk": "1.64.1",
+  "installed_tools": "1.64.1",
+  "python": "3.12.16",
+  "temporal_sdk": "1.23.0",
+  "temporal_cli": "1.10.1",
+  "temporal_server": "1.32.2",
+  "real_model_example": "not_run",
+  "sdk_construction_example": "passed_without_provider_call"
+}
