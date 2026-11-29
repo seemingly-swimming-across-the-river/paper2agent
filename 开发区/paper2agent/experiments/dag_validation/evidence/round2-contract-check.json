@@ -1,0 +1,19 @@
+{
+  "schema_sha256": "f9ce8711b712670e963bf7f21d68b7326336d031fe699ea12858cf837534cbb0",
+  "valid_inputs": 1,
+  "valid_events": 28,
+  "artifact_refs_validated": true,
+  "negative_checks": [
+    "task_status_is_not_stage_status",
+    "extra_field_rejected"
+  ],
+  "run_manifest_provenance": {
+    "const": "demo",
+    "default": "demo",
+    "title": "Provenance",
+    "type": "string"
+  },
+  "live_api_tested": false,
+  "temporal_tested": false,
+  "remaining_mapping_blocker": "real diagnostic must not be relabeled demo; shared contract revision needed"
+}

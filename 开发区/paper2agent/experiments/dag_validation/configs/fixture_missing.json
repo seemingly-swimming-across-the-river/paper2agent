@@ -1,0 +1,11 @@
+{
+  "kind": "fixture",
+  "task_key": "fixture-missing",
+  "max_repairs": 1,
+  "missing_spec": [
+    "evaluation_definition"
+  ],
+  "gap": {
+    "question": "Supply metric definition and authorized split"
+  }
+}

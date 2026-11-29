@@ -1,0 +1,25 @@
+{
+  "kind": "preflight",
+  "task_key": "timevae-candidate",
+  "max_repairs": 1,
+  "blockers": [
+    "scaffold_whitelist_unassigned",
+    "independent_evaluation_environment_unassigned",
+    "model_and_prompt_unassigned",
+    "official_paper_split_not_frozen",
+    "metric_protocol_unconfirmed",
+    "held_out_test_not_defined",
+    "timevae_full_training_runtime_not_measured"
+  ],
+  "data_version": "sha256:c22a76a4c28f6cf3456ec3ecc1bef806149b723b0336fe3e27025cc769054538",
+  "protocol_frozen": false,
+  "planned_pair": {
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "seed": 7,
+    "budget_seconds": null,
+    "status": "awaiting_materials_and_protocol"
+  }
+}

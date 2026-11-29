@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-11-28T15:19:57.214195+00:00",
+  "kind": "engineering_diagnostic_not_paper_reproduction",
+  "task": "timevae-training-data-one-step-ridge",
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "seeds": [
+    7,
+    11
+  ],
+  "per_run_budget_seconds": 30,
+  "alpha_candidates": [
+    1e-06,
+    0.001,
+    0.1
+  ],
+  "split": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "split_rng": "numpy.default_rng(seed).permutation",
+  "selection": "min validation MSE; alpha list order breaks ties",
+  "evaluation": "MSE/MAE over last feature all diagnostic holdout time elements; original scale",
+  "max_repairs": 0,
+  "model_calls": 0,
+  "data": {
+    "shape": [
+      2000,
+      24,
+      5
+    ],
+    "dtype": "float64",
+    "finite": true,
+    "duplicate_sequences": 0,
+    "min": -0.9990716647184696,
+    "max": 1.99968727558168,
+    "data_sha256": "c22a76a4c28f6cf3456ec3ecc1bef806149b723b0336fe3e27025cc769054538"
+  },
+  "constraints": "A and B both lock candidates and score after selection; B adds spec/smoke gate; no formal test data or paper reference used",
+  "source_hashes": {
+    "diagnostic.py": "2180734557fb68a5c879822dd29a2952bf33a6409b515d38be4626084296010c",
+    "diagnostic_evaluator.py": "d5818f93266dd18f533e34c7c68dab6257063c3632829df3489b54db5108f72f",
+    "diagnostic_worker.py": "40d2cf153a7fad8353a600c98356bdc70705f76446102ee3b31a4a669b2aef94"
+  },
+  "dependency_lock_sha256": "37493876a3378e1c6081a022fc405b63d4724b11868a30333193766a58934931"
+}

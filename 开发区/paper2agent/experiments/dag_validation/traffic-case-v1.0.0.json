@@ -1,0 +1,244 @@
+{
+  "version": "1.0.0",
+  "task_id": "traffic-supplement-case",
+  "evidence_kind": "demo",
+  "source_kind": "real_material_conflict",
+  "initial_revision": 2,
+  "initial_status": "needs_input",
+  "formal_runs_started": 0,
+  "private_test_results_included": false,
+  "contract_status": "D08 domain fixture; adapter to D01 published contract required",
+  "gaps": [
+    {
+      "gap_id": "traffic_data_identity",
+      "revision": 2,
+      "question": "当前 CSV 日期与论文描述不同。补传可核验数据，还是确认当前数据仅用于替代实验？",
+      "evidence_refs": [
+        {
+          "kind": "public_paper",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/2ea18fdc667e0ef2ad82b2b4d65147ad-Paper-Conference.pdf",
+          "page": 13
+        },
+        {
+          "kind": "host_audit_summary",
+          "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+          "rows": 17544,
+          "channels": 862,
+          "first_timestamp": "2016-07-01T02:00:00",
+          "last_timestamp": "2018-07-02T01:00:00"
+        }
+      ],
+      "impact": "无法声称原论文同数据复现。替代实验必须标注，不能消除此差异。",
+      "options": [
+        {
+          "choice": "upload_verified_data",
+          "label": "补传可核验数据",
+          "requires": "授权材料引用及程序核验，不凭上传动作直接放行"
+        },
+        {
+          "choice": "confirm_substitute",
+          "label": "确认当前数据用于替代实验",
+          "requires": "记录确认人、时间、数据哈希和用途"
+        }
+      ]
+    },
+    {
+      "gap_id": "traffic_training_batch",
+      "revision": 2,
+      "question": "采用论文 batch=32，还是固定官方代码 batch=16？",
+      "evidence_refs": [
+        {
+          "kind": "public_paper",
+          "page": 14
+        },
+        {
+          "kind": "official_source",
+          "commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+          "path": "scripts/multivariate_forecasting/Traffic/iTransformer.sh"
+        }
+      ],
+      "impact": "batch 影响梯度、显存和更新次数，A/B 必须相同。",
+      "options": [
+        {
+          "choice": "paper_batch32",
+          "label": "论文设置 32"
+        },
+        {
+          "choice": "source_batch16",
+          "label": "固定源码设置 16，并注明差异"
+        }
+      ]
+    },
+    {
+      "gap_id": "traffic_checkpoint_policy",
+      "revision": 2,
+      "question": "固定完整训练 10 epoch 后选验证最优，还是最多 10 epoch、patience=3 提前停止后选验证最优？",
+      "evidence_refs": [
+        {
+          "kind": "public_paper",
+          "page": 14
+        },
+        {
+          "kind": "official_source",
+          "commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+          "path": "experiments/exp_long_term_forecasting.py"
+        }
+      ],
+      "impact": "影响计算量和候选权重。两种方案均禁止使用测试损失选优；不保留归档末次 checkpoint 作为默认。",
+      "options": [
+        {
+          "choice": "ten_epochs_best_val",
+          "label": "完整 10 epoch，验证最优"
+        },
+        {
+          "choice": "patience3_best_val",
+          "label": "最多 10 epoch，patience 3，验证最优"
+        }
+      ]
+    }
+  ],
+  "deterministic_facts": {
+    "raw_rows": [
+      12280,
+      1756,
+      3508
+    ],
+    "input_only_counts": [
+      12185,
+      1757,
+      3509
+    ],
+    "full_prediction_windows": [
+      12089,
+      1661,
+      3413
+    ],
+    "input_only_matches_paper_table4": true,
+    "counting_unit_requires_user_choice": false,
+    "proposed_scoring": "train-only standardized values; equal weight over all sample/horizon/channel cells; overlapping windows counted separately"
+  },
+  "scenarios": [
+    {
+      "id": "confirm_substitute",
+      "steps": [
+        "mock_model_reports_conflict",
+        "owner_submits_revision2_choice",
+        "persist_decision",
+        "restart_worker",
+        "resume_same_task"
+      ],
+      "expected": {
+        "task_id_unchanged": true,
+        "revision": 3,
+        "purpose": "substitute_experiment",
+        "data_gap_resolved": true,
+        "formal_training_started": false,
+        "remaining_gaps": [
+          "traffic_training_batch",
+          "traffic_checkpoint_policy",
+          "evaluation_protocol",
+          "runtime_budget"
+        ]
+      }
+    },
+    {
+      "id": "upload_verified_data",
+      "steps": [
+        "owner_submits_revision2_upload_ref",
+        "audit_uploaded_data",
+        "recompute_identity_and_split"
+      ],
+      "expected": {
+        "upload_alone_resolves_gap": false,
+        "invalid_downstream_artifacts_reused": false,
+        "formal_training_started": false
+      }
+    },
+    {
+      "id": "no_response",
+      "steps": [
+        "wait",
+        "restart_worker",
+        "wait"
+      ],
+      "expected": {
+        "status": "needs_input",
+        "revision": 2,
+        "training_calls": 0,
+        "model_calls_while_waiting": 0
+      }
+    },
+    {
+      "id": "idempotent_retry",
+      "steps": [
+        "submit_expected_revision2_key_k",
+        "retry_same_key_same_payload"
+      ],
+      "expected": {
+        "decision_records": 1,
+        "revision": 3,
+        "same_response": true
+      }
+    },
+    {
+      "id": "stale_revision",
+      "steps": [
+        "commit_decision_revision3",
+        "submit_new_key_expected_revision2"
+      ],
+      "expected": {
+        "http_status": 409,
+        "revision": 3,
+        "no_mutation": true
+      }
+    },
+    {
+      "id": "cross_account",
+      "steps": [
+        "other_account_reads",
+        "other_account_submits"
+      ],
+      "expected": {
+        "access_denied": true,
+        "private_evidence_leaked": false,
+        "no_mutation": true
+      }
+    },
+    {
+      "id": "worker_restart",
+      "steps": [
+        "persist_needs_input",
+        "restart_worker",
+        "owner_confirms",
+        "resume_checkpoint"
+      ],
+      "expected": {
+        "same_task": true,
+        "prior_decision_retained": true,
+        "invalidated_downstream_regenerated": true
+      }
+    },
+    {
+      "id": "tool_timeout",
+      "steps": [
+        "inject_audit_tool_timeout"
+      ],
+      "expected": {
+        "failure_category": "tool",
+        "retry_within_budget_only": true,
+        "fabricated_result": false
+      }
+    },
+    {
+      "id": "environment_missing",
+      "steps": [
+        "inject_cuda_unavailable"
+      ],
+      "expected": {
+        "failure_category": "environment",
+        "formal_training_started": false,
+        "fabricated_result": false
+      }
+    }
+  ]
+}

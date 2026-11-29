@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "purpose": "workflow_test_substitute_experiment",
+  "authorization": "用户允许测试者选择一种方案继续；生产系统仍由任务用户确认",
+  "decision_source": "developer_selected_under_user_authorization",
+  "data_choice": "confirm_substitute",
+  "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+  "batch_size": 16,
+  "max_epochs": 10,
+  "patience": 3,
+  "checkpoint": "minimum_validation_loss",
+  "test_loss_during_training": false,
+  "paper_equivalence_confirmed": false,
+  "production_user_decision_simulated": true,
+  "formal_runs_started": 0,
+  "remaining": [
+    "freeze actual scaler and sample manifest",
+    "method implementation and whitelist",
+    "aggregate budget and production executor admission"
+  ]
+}

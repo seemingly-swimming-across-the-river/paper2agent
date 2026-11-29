@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.1.0",
+  "inventory": {
+    "archive": "/home/heli/文档/ChatGPT/科研论文智能体二次开发/开发区/reproducebench.tar.gz",
+    "archive_bytes": 36706389952,
+    "counts": {
+      "humanmac": 10,
+      "WBDM": 1009,
+      "dkd": 14,
+      "dat": 7132,
+      "nbfnet": 9,
+      "tdgnn": 49,
+      "simvp": 6,
+      "itransformer": 6,
+      "iebins": 74410,
+      "lsm": 7,
+      "timevae": 5,
+      "bspm": 12,
+      "sfnet": 15950,
+      "swinunet": 2236
+    },
+    "rejected_links_or_paths": [],
+    "selected_metadata_files": 6,
+    "complete": true
+  },
+  "source_metadata": [
+    {
+      "path": "reproducebench/itransformer/run_itransformer.py",
+      "sha256": "6f2b8c13b0b5a0b11290c593ba7ad5cb46755bfc8c20bebec7c25753873c707d"
+    },
+    {
+      "path": "reproducebench/itransformer/dataloader.py",
+      "sha256": "625a337bf0196eb2cfc5c5209b224e36eb1a201abb244e7e9d3d471d2348725d"
+    },
+    {
+      "path": "reproducebench/timevae/run_timevae.py",
+      "sha256": "83496bb3c6ed9c7e701a498836e550ab564d6ae2939f6de80222b4fb2af9e4a8"
+    },
+    {
+      "path": "reproducebench/timevae/dataloader.py",
+      "sha256": "0f0ac0288649c3bde451888aa5971fd541e02b84424980534a49e044c847a8eb"
+    },
+    {
+      "path": "reproducebench/bspm/dataloader.py",
+      "sha256": "e2072f7f46c41464470a4e202e9e380c7de34f2ce49bbad76a3d89839806f9b5"
+    },
+    {
+      "path": "reproducebench/bspm/run_bspm.py",
+      "sha256": "b3c19b63c51bf122416c7e9809ec89c76e60b341946b3acd628e30941d869352"
+    }
+  ],
+  "note": "Member names and sizes verified. TimeVAE training NPZ content audited in round 2; other data hashes and paper identities remain unverified.",
+  "timevae_training_data_audit": {
+    "shape": [
+      2000,
+      24,
+      5
+    ],
+    "dtype": "float64",
+    "finite": true,
+    "duplicate_sequences": 0,
+    "min": -0.9990716647184696,
+    "max": 1.99968727558168,
+    "data_sha256": "c22a76a4c28f6cf3456ec3ecc1bef806149b723b0336fe3e27025cc769054538"
+  }
+}

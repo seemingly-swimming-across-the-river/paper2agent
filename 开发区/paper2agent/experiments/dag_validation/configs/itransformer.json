@@ -1,0 +1,25 @@
+{
+  "kind": "preflight",
+  "task_key": "itransformer-candidate",
+  "max_repairs": 1,
+  "blockers": [
+    "data_identity_date_range_unresolved",
+    "split_and_evaluator_not_frozen",
+    "batch_and_checkpoint_policy_unresolved",
+    "training_reads_test_loss",
+    "scaffold_whitelist_unassigned",
+    "framework_gpu_isolation_not_verified",
+    "paired_budget_model_prompt_unassigned"
+  ],
+  "data_version": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+  "protocol_frozen": false,
+  "planned_pair": {
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "seed": 7,
+    "budget_seconds": null,
+    "status": "awaiting_materials_and_protocol"
+  }
+}

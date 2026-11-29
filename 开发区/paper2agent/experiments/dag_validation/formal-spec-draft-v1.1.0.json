@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "d08-itransformer-traffic-96-admission",
+  "revision": 3,
+  "document_version": "1.1.0",
+  "frozen": false,
+  "paper": {
+    "title": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting",
+    "version": "ICLR 2024 final proceedings PDF",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/2ea18fdc667e0ef2ad82b2b4d65147ad-Paper-Conference.pdf",
+    "ref": {
+      "artifact_id": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+      "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-iclr2024.pdf",
+      "sha256": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+      "size_bytes": 6180839,
+      "media_type": "application/pdf"
+    },
+    "target": {
+      "table": 10,
+      "pdf_page": 23,
+      "dataset": "Traffic",
+      "lookback": 96,
+      "horizon": 96,
+      "channels": 862
+    },
+    "appendix_pages": [
+      13,
+      14
+    ]
+  },
+  "official_source_commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+  "data": {
+    "ref": {
+      "artifact_id": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+      "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/traffic.csv",
+      "sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+      "size_bytes": 136478119,
+      "media_type": "text/csv"
+    },
+    "audit": {
+      "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+      "bytes": 136478119,
+      "rows": 17544,
+      "variates": 862,
+      "finite": true,
+      "hourly_gap_count": 0,
+      "first_timestamp": "2016-07-01T02:00:00",
+      "last_timestamp": "2018-07-02T01:00:00",
+      "raw_partition_rows": {
+        "train": 12280,
+        "validation": 1756,
+        "test": 3508
+      },
+      "lookback": 96,
+      "horizon": 96,
+      "source_slice_ranges_half_open": {
+        "train": [
+          0,
+          12280
+        ],
+        "validation": [
+          12184,
+          14036
+        ],
+        "test": [
+          13940,
+          17544
+        ]
+      },
+      "prediction_window_counts": {
+        "train": 12089,
+        "validation": 1661,
+        "test": 3413
+      },
+      "lookback_only_window_counts": {
+        "train": 12185,
+        "validation": 1757,
+        "test": 3509
+      },
+      "paper_table4_equals_lookback_only_windows": true,
+      "target_ranges_half_open": {
+        "train": [
+          96,
+          12280
+        ],
+        "validation": [
+          12280,
+          14036
+        ],
+        "test": [
+          14036,
+          17544
+        ]
+      },
+      "paper_table4_counts": {
+        "train": 12185,
+        "validation": 1757,
+        "test": 3509
+      },
+      "paper_table4_equals_raw_partition": false,
+      "paper_table4_equals_prediction_windows": false,
+      "protocol_status": "draft_pending_resolution; no predictions or scores computed"
+    },
+    "upstream_version": null
+  },
+  "method_draft": {
+    "inverted_encoder_blocks": 4,
+    "d_model": 512,
+    "d_ff": 512,
+    "heads": 8,
+    "dropout": 0.1,
+    "activation": "gelu",
+    "use_norm": true,
+    "features": "M",
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "MSE",
+    "epochs_max": 10,
+    "batch_size": null,
+    "checkpoint_rule": null,
+    "evidence": "pinned official Traffic script and run.py; unresolved fields remain null"
+  },
+  "preprocessing_draft": {
+    "scaler": "StandardScaler fitted only on raw train rows",
+    "inverse_output": false,
+    "input_channels": "all 862 non-date columns; OT moved last",
+    "time_covariates": "hourly timeF from pinned source",
+    "selection": "validation only; test data never in train loop"
+  },
+  "pair_draft": {
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "seed_proposal": 2023,
+    "budget_seconds": null,
+    "max_repairs": null,
+    "model_provider": null,
+    "prompt_version": null,
+    "difference": "B spec/smoke gates only; shared isolation/candidate lock/independent final scoring"
+  },
+  "checks": {
+    "paper_target": {
+      "status": "passed",
+      "reason": "ICLR 2024 final PDF target Table 10 Traffic horizon 96, verified rendered page 23",
+      "release_condition": "none",
+      "evidence_refs": [
+        {
+          "artifact_id": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-iclr2024.pdf",
+          "sha256": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+          "size_bytes": 6180839,
+          "media_type": "application/pdf"
+        }
+      ]
+    },
+    "data_identity": {
+      "status": "needs_input",
+      "reason": "Archive CSV timestamps 2016-07 to 2018-07 differ from paper dataset description 2015-01 to 2016-12; content hash verified, identity equivalence not established",
+      "release_condition": "Provide authorized canonical dataset/version mapping or explicitly version accepted dataset substitution",
+      "evidence_refs": [
+        {
+          "artifact_id": "92a7385233ed359b9b0ba24fe8d74f225836fe15103b95714e5b2c2861a0dc43",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/traffic-audit.json",
+          "sha256": "92a7385233ed359b9b0ba24fe8d74f225836fe15103b95714e5b2c2861a0dc43",
+          "size_bytes": 1288,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "1ef5ea9fd95fa05dd7c80b618bc37345a75386d747e498c1218cb3b48a777cf2",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/traffic-source.json",
+          "sha256": "1ef5ea9fd95fa05dd7c80b618bc37345a75386d747e498c1218cb3b48a777cf2",
+          "size_bytes": 402,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "split_protocol": {
+      "status": "needs_input",
+      "reason": "Paper Table 4 matches lookback-only window counts exactly, not raw rows or full 96/96 forecast windows. Operational sample manifest still requires explicit versioned confirmation.",
+      "release_condition": "Confirm pinned-loader operational split or resolve paper count semantics; freeze exact sample IDs/ranges",
+      "evidence_refs": [
+        {
+          "artifact_id": "92a7385233ed359b9b0ba24fe8d74f225836fe15103b95714e5b2c2861a0dc43",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/traffic-audit.json",
+          "sha256": "92a7385233ed359b9b0ba24fe8d74f225836fe15103b95714e5b2c2861a0dc43",
+          "size_bytes": 1288,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "8e68d2d9ed29f74a7645a96cebe6aee20d53722f4ca993a8f1e6d4b5a997193c",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-data_provider__data_loader.py",
+          "sha256": "8e68d2d9ed29f74a7645a96cebe6aee20d53722f4ca993a8f1e6d4b5a997193c",
+          "size_bytes": 19443,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "training_protocol": {
+      "status": "needs_input",
+      "reason": "Paper batch=32 vs official Traffic script batch=16; paper 10 epochs vs official patience=3 early stop; both archive and official loop expose test loss",
+      "release_condition": "Design owner chooses versioned protocol; train adapter must remove test loading/scoring for both A/B and lock validation-selected checkpoint",
+      "evidence_refs": [
+        {
+          "artifact_id": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-iclr2024.pdf",
+          "sha256": "bbc5ac19cd29b081ffeee43fec0444716258856d6017e1eb7bf5ea033bfb2000",
+          "size_bytes": 6180839,
+          "media_type": "application/pdf"
+        },
+        {
+          "artifact_id": "a99bb693993918480eecb3e04a9bcee127cf4188d814a6ae6c8238267cb4ab97",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-scripts__multivariate_forecasting__Traffic__iTransformer.sh",
+          "sha256": "a99bb693993918480eecb3e04a9bcee127cf4188d814a6ae6c8238267cb4ab97",
+          "size_bytes": 1649,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "53fe88ddeb4bb0c438928a560dbd7870c7c7c9f74ae9dd8075f971efc51e4103",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/itransformer-experiments__exp_long_term_forecasting.py",
+          "sha256": "53fe88ddeb4bb0c438928a560dbd7870c7c7c9f74ae9dd8075f971efc51e4103",
+          "size_bytes": 14423,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "evaluator_protocol": {
+      "status": "pending",
+      "reason": "Independent hash-locked MSE/MAE scorer and known-answer checks passed; actual Traffic scaler/sample manifest and final protocol not frozen",
+      "release_condition": "Confirm and freeze actual Traffic scaler, sample IDs and scoring protocol; run independent score on locked candidate",
+      "evidence_refs": [
+        {
+          "artifact_id": "19f9177da60f53c982d3c42a87f2b8d9659d5e02a65f987336edf5db91ff25ff",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/known-answer/independent-recalculation.json",
+          "sha256": "19f9177da60f53c982d3c42a87f2b8d9659d5e02a65f987336edf5db91ff25ff",
+          "size_bytes": 187,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "aac0d9fc8efc531a8f953723b40efbd481c985cb868b4be87aafa87caaffc16c",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/known-answer/result.json",
+          "sha256": "aac0d9fc8efc531a8f953723b40efbd481c985cb868b4be87aafa87caaffc16c",
+          "size_bytes": 630,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "scaffold_scope": {
+      "status": "needs_input",
+      "reason": "Reference sources only audited; no scaffold whitelist or implementation provenance assigned",
+      "release_condition": "Publish explicit whitelist or confirm clean implementation with empty code inputs; reference code remains evaluator/host-only",
+      "evidence_refs": [
+        {
+          "artifact_id": "3ce59cd9bf825477c8a30612ff4d852243fd976f9a4453f58d70aee0e7829ee5",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/sources/official-code-index.json",
+          "sha256": "3ce59cd9bf825477c8a30612ff4d852243fd976f9a4453f58d70aee0e7829ee5",
+          "size_bytes": 3248,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "framework_runtime": {
+      "status": "passed",
+      "reason": "Pinned torch 2.7.1+cu128 completed isolated CUDA forward/backward/Adam on synthetic [2,96,862] data; not iTransformer training",
+      "release_condition": "Pin framework/CUDA packages and test an applicable GPU train/predict step in the actual isolated runtime",
+      "evidence_refs": [
+        {
+          "artifact_id": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/gpu-r2/result.json",
+          "sha256": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "size_bytes": 10530,
+          "media_type": "application/json"
+        },
+        {
+          "artifact_id": "09263de355ab1f199a27a1bb319d4506b437b79206876187e9aa9c8d0a3f554c",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/environment-lock.txt",
+          "sha256": "09263de355ab1f199a27a1bb319d4506b437b79206876187e9aa9c8d0a3f554c",
+          "size_bytes": 726,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "production_isolation": {
+      "status": "pending",
+      "reason": "PyTorch/GPU synthetic input read-only and evaluator exclusion passed, timeout stopped observed descendants; actual Traffic split bundles and aggregate limits still pending",
+      "release_condition": "Repeat separation probes with actual runtime and split bundles; deny access to full CSV and reference source",
+      "evidence_refs": [
+        {
+          "artifact_id": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-scoring-gpu-20261129/gpu-r2/result.json",
+          "sha256": "5641cabc504c7600b287dbb95438ff60211cf9bbfb8540b085cf156b7b982fcd",
+          "size_bytes": 10530,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "resource_budget": {
+      "status": "pending",
+      "reason": "CPU/memory/file/wall canary limits passed; actual training wall/memory/GPU budget unassigned and no production aggregate enforcement",
+      "release_condition": "Freeze per-condition total budget, GPU allocation and memory/resource controls after protocol choice",
+      "evidence_refs": [
+        {
+          "artifact_id": "b7ccbda3b04266da1eb4777c2af5cac950109e0e98e89ba31f816ef8f4f04b38",
+          "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/isolation/result.json",
+          "sha256": "b7ccbda3b04266da1eb4777c2af5cac950109e0e98e89ba31f816ef8f4f04b38",
+          "size_bytes": 11212,
+          "media_type": "application/json"
+        }
+      ]
+    },
+    "paired_freeze": {
+      "status": "pending",
+      "reason": "No formal A/B has started; model and prompt provenance/seed/budget frozen only for previous diagnostics",
+      "release_condition": "Freeze immutable A/B configs with common inputs and evaluation, differing only in B gates",
+      "evidence_refs": []
+    }
+  },
+  "unresolved": [
+    "data_identity",
+    "batch_size_32_vs_16",
+    "fixed_epochs_vs_early_stop",
+    "scaffold_and_implementation_scope"
+  ],
+  "official_results": null,
+  "test_selection": {
+    "version": "1.0.0",
+    "purpose": "workflow_test_substitute_experiment",
+    "authorization": "用户允许测试者选择一种方案继续；生产系统仍由任务用户确认",
+    "decision_source": "developer_selected_under_user_authorization",
+    "data_choice": "confirm_substitute",
+    "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 3,
+    "checkpoint": "minimum_validation_loss",
+    "test_loss_during_training": false,
+    "paper_equivalence_confirmed": false,
+    "production_user_decision_simulated": true,
+    "formal_runs_started": 0,
+    "remaining": [
+      "freeze actual scaler and sample manifest",
+      "method implementation and whitelist",
+      "aggregate budget and production executor admission"
+    ]
+  }
+}

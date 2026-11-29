@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "task": "D08 v1.4.0",
+  "design": "09 v1.0.0",
+  "baseline": "72d8b2d79999f908b86ef71f863721ac1275532a",
+  "tests": 26,
+  "gpu_checks": {
+    "run-A": true,
+    "run-B": true,
+    "timeout_after_gpu_step": true,
+    "source_unchanged": true
+  },
+  "gpu_runtime": {
+    "kind": "synthetic_pytorch_gpu_probe",
+    "checks": {
+      "input_readable": true,
+      "input_readonly": true,
+      "truth_unmounted": true,
+      "host_truth_unreachable": true,
+      "symlink_escape_denied": true,
+      "other_output_unmounted": true,
+      "cuda_forward_backward_optimizer": true
+    },
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "peak_allocated_bytes": 19800064,
+    "formal_runs_started": 0
+  },
+  "gpu_first_failure": "gpu-r1: interpreter alias not mounted; repaired, gpu-r2 passes",
+  "known_answer": {
+    "mse": 25.5,
+    "mae": 4.5,
+    "independent_recalculation": true
+  },
+  "traffic_scenarios": 9,
+  "d01": {
+    "d01_base_commit": "c2e9f77576743974ee3b677a69015dbd4828d94f",
+    "d01_snapshot_status": "committed schema matches validated snapshot byte for byte",
+    "schema_sha256": "49ab6023046d8b04c44812f1e8b89e9d5c694fe26d48ea5a8b818fee064cf8f9",
+    "TaskInput": 1,
+    "DecisionInput": 1,
+    "ReviewState": 2,
+    "ReviewEvents": 1,
+    "passed": true,
+    "api_executed": false,
+    "d01_commit": "30d43e6185e48c69456ca88cbc1c66b544f36259"
+  },
+  "formal_runs_started": 0,
+  "paid_model_calls": 0,
+  "api_executed": false,
+  "temporal_executed": false,
+  "browser_executed": false
+}

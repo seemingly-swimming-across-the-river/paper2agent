@@ -1,0 +1,64 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "task_id": "d08-itransformer-traffic-96-admission",
+    "revision": 2,
+    "event_id": 1,
+    "stage": "intake",
+    "status": "failed",
+    "timestamp": "2026-11-28T16:15:50.299910+00:00",
+    "attempt_id": "admission-r2",
+    "message": "准入未通过，等待协议与运行条件",
+    "error_code": "ADMISSION_BLOCKED",
+    "artifact_refs": [
+      {
+        "artifact_id": "4ef020417f3b91abb2625e9ce9b99990524f38b026c080c86e1382e063acb3b3",
+        "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-workspaces/D08-dag-validation/%E5%BC%80%E5%8F%91%E5%8C%BA/paper2agent/experiments/dag_validation/formal-spec-draft-v1.0.0.json",
+        "sha256": "4ef020417f3b91abb2625e9ce9b99990524f38b026c080c86e1382e063acb3b3",
+        "size_bytes": 14404,
+        "media_type": "application/json"
+      },
+      {
+        "artifact_id": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+        "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/admission-r2/admission-result.json",
+        "sha256": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+        "size_bytes": 4194,
+        "media_type": "application/json"
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "d08-itransformer-traffic-96-admission",
+    "revision": 2,
+    "event_id": 2,
+    "stage": "coding",
+    "status": "skipped",
+    "timestamp": "2026-11-28T16:15:50.299927+00:00",
+    "attempt_id": "admission-r2",
+    "message": "未启动正式训练",
+    "error_code": null,
+    "artifact_refs": []
+  },
+  {
+    "schema_version": "1.0.0",
+    "task_id": "d08-itransformer-traffic-96-admission",
+    "revision": 2,
+    "event_id": 3,
+    "stage": "evaluation",
+    "status": "succeeded",
+    "timestamp": "2026-11-28T16:15:50.299930+00:00",
+    "attempt_id": "admission-r2",
+    "message": "仅生成准入阻塞摘要，无正式指标",
+    "error_code": null,
+    "artifact_refs": [
+      {
+        "artifact_id": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+        "uri": "file:///home/heli/%E6%96%87%E6%A1%A3/ChatGPT/paper2agent-data/evidence/D08-admission-20261129/admission-r2/admission-result.json",
+        "sha256": "4dc2154b8c386fe8bbe852cd0ee27948984f388628ea45d73c4a67aac5aef9a5",
+        "size_bytes": 4194,
+        "media_type": "application/json"
+      }
+    ]
+  }
+]
