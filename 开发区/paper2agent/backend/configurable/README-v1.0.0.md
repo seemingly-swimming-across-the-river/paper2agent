@@ -32,7 +32,7 @@ P2A_TEMPORAL_TEST=1 ../../.venv/bin/python -m pytest tests/test_configurable.py 
 
 basetemp选择专用新目录，pytest会清理该目录。测试启动独立Temporal开发服务、随机队列和空闲HTTP端口，全部使用替代传输，不读真实凭证。环境需要bwrap和用户命名空间权限；失败须登记环境原因，不能跳过后称通过。pytest临时输出若需保留，应转存持久证据。实际源码只读，任务不见/home、宿主凭据和其他任务数据。
 
-持久证据：/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-configurable-20261129。tests-r1.log为初轮6项，tests-r2.log为最终28项；pytest-r2/test_live_http_temporal_two0 下有逐次HTTP状态、Temporal历史、9份公开请求、4个任务终态与各run产物。validation-summary.json给出完整运行ID，evidence-manifest.json覆盖文件哈希。
+持久证据：/home/heli/文档/ChatGPT/paper2agent-data/evidence/D08-configurable-20261129。tests-r1.log为初轮6项，tests-r2.log为最终28项；pytest-r2/test_live_http_temporal_two_st0 下有逐次HTTP状态、Temporal历史、9份公开请求、4个任务终态与各run产物。validation-summary.json给出完整运行ID，evidence-manifest.json覆盖文件哈希。
 
 独立重算：在同一后端目录执行 `../../.venv/bin/python -m backend.configurable.recompute --run <持久证据中的run目录>`。该命令不调用Engine，以另一段标量归约代码检查产物哈希并复算MSE/MAE；本轮三个已执行任务均一致，详见 independent-recomputation.json。
 
