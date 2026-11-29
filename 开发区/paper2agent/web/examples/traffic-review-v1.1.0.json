@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.1.0",
+  "model_response": "simulated",
+  "purposes": {
+    "demo": {
+      "request": {
+        "title": "Traffic date conflict",
+        "paper_text": "demo paper",
+        "experiment_request": "Resolve Traffic data identity before dependent execution",
+        "review_scenario": "traffic_date_conflict",
+        "requested_purpose": "demo"
+      },
+      "waiting": {
+        "schema_version": "1.1.0",
+        "task_id": "ea48b74f1cef44018e6f4f45faae3c3d",
+        "revision": 1,
+        "task_status": "needs_input",
+        "current_stage": "intake",
+        "purpose": "demo",
+        "artifact_provenance": "demo",
+        "scientific_conclusion": "unavailable",
+        "formal_training_allowed": false,
+        "locked_revision": null,
+        "resume_from": "intake",
+        "spec_versions": [],
+        "gaps": [
+          {
+            "gap_id": "traffic-date-identity",
+            "revision": 1,
+            "stage": "intake",
+            "question": "Traffic 实际日期为 2016–2018，与论文 2015–2016 不一致，如何处理？",
+            "evidence_refs": [
+              {
+                "artifact_id": "e101710845d641569c1267e88465a016",
+                "uri": "/api/v1/artifacts/e101710845d641569c1267e88465a016",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "impact": "数据身份影响结论；确认前不运行依赖步骤，正式训练仍须独立准入。",
+            "options": [
+              "replace_data",
+              "use_alternative"
+            ],
+            "status": "open",
+            "source": "mock_driver"
+          }
+        ],
+        "decisions": [],
+        "failures": [
+          {
+            "failure_id": "052c88fc01ef476985895df16c1ac8f3",
+            "first_failed_step": "intake",
+            "category": "input",
+            "code": "traffic_date_conflict",
+            "evidence_refs": [
+              {
+                "artifact_id": "e101710845d641569c1267e88465a016",
+                "uri": "/api/v1/artifacts/e101710845d641569c1267e88465a016",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "action": "补齐条件后重新提交",
+            "recheck": "pending",
+            "cost": 0.0,
+            "cost_unit": "USD",
+            "timestamp": "2026-11-28T16:40:30.035620+00:00",
+            "summary": "请补传可校验的演示数据，或确认将现有数据用于替代实验。"
+          }
+        ],
+        "invalidated_artifact_refs": []
+      }
+    },
+    "diagnostic": {
+      "request": {
+        "title": "Traffic date conflict",
+        "paper_text": "demo paper",
+        "experiment_request": "Resolve Traffic data identity before dependent execution",
+        "review_scenario": "traffic_date_conflict",
+        "requested_purpose": "diagnostic"
+      },
+      "waiting": {
+        "schema_version": "1.1.0",
+        "task_id": "dbe4909deab8432dbf3d39d94afa36e4",
+        "revision": 1,
+        "task_status": "needs_input",
+        "current_stage": "intake",
+        "purpose": "diagnostic",
+        "artifact_provenance": "demo",
+        "scientific_conclusion": "unavailable",
+        "formal_training_allowed": false,
+        "locked_revision": null,
+        "resume_from": "intake",
+        "spec_versions": [],
+        "gaps": [
+          {
+            "gap_id": "traffic-date-identity",
+            "revision": 1,
+            "stage": "intake",
+            "question": "Traffic 实际日期为 2016–2018，与论文 2015–2016 不一致，如何处理？",
+            "evidence_refs": [
+              {
+                "artifact_id": "baa4c7dad8c04616a43be0e60b093fae",
+                "uri": "/api/v1/artifacts/baa4c7dad8c04616a43be0e60b093fae",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "impact": "数据身份影响结论；确认前不运行依赖步骤，正式训练仍须独立准入。",
+            "options": [
+              "replace_data",
+              "use_alternative"
+            ],
+            "status": "open",
+            "source": "mock_driver"
+          }
+        ],
+        "decisions": [],
+        "failures": [
+          {
+            "failure_id": "aff5b438fd2e4a779ac9f1ceaae8b196",
+            "first_failed_step": "intake",
+            "category": "input",
+            "code": "traffic_date_conflict",
+            "evidence_refs": [
+              {
+                "artifact_id": "baa4c7dad8c04616a43be0e60b093fae",
+                "uri": "/api/v1/artifacts/baa4c7dad8c04616a43be0e60b093fae",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "action": "补齐条件后重新提交",
+            "recheck": "pending",
+            "cost": 0.0,
+            "cost_unit": "USD",
+            "timestamp": "2026-11-28T16:40:30.041365+00:00",
+            "summary": "请补传可校验的演示数据，或确认将现有数据用于替代实验。"
+          }
+        ],
+        "invalidated_artifact_refs": []
+      }
+    },
+    "formal_reproduction": {
+      "request": {
+        "title": "Traffic date conflict",
+        "paper_text": "demo paper",
+        "experiment_request": "Resolve Traffic data identity before dependent execution",
+        "review_scenario": "traffic_date_conflict",
+        "requested_purpose": "formal_reproduction"
+      },
+      "waiting": {
+        "schema_version": "1.1.0",
+        "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+        "revision": 1,
+        "task_status": "needs_input",
+        "current_stage": "intake",
+        "purpose": "formal_reproduction",
+        "artifact_provenance": "demo",
+        "scientific_conclusion": "unavailable",
+        "formal_training_allowed": false,
+        "locked_revision": null,
+        "resume_from": "intake",
+        "spec_versions": [],
+        "gaps": [
+          {
+            "gap_id": "traffic-date-identity",
+            "revision": 1,
+            "stage": "intake",
+            "question": "Traffic 实际日期为 2016–2018，与论文 2015–2016 不一致，如何处理？",
+            "evidence_refs": [
+              {
+                "artifact_id": "050c14047fa64982a7390688bf5064bf",
+                "uri": "/api/v1/artifacts/050c14047fa64982a7390688bf5064bf",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "impact": "数据身份影响结论；确认前不运行依赖步骤，正式训练仍须独立准入。",
+            "options": [
+              "replace_data",
+              "use_alternative"
+            ],
+            "status": "open",
+            "source": "mock_driver"
+          }
+        ],
+        "decisions": [],
+        "failures": [
+          {
+            "failure_id": "13f0e240b4864cddb5a9ac5dee8e3da6",
+            "first_failed_step": "intake",
+            "category": "input",
+            "code": "traffic_date_conflict",
+            "evidence_refs": [
+              {
+                "artifact_id": "050c14047fa64982a7390688bf5064bf",
+                "uri": "/api/v1/artifacts/050c14047fa64982a7390688bf5064bf",
+                "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+                "size_bytes": 411,
+                "media_type": "application/json"
+              }
+            ],
+            "action": "补齐条件后重新提交",
+            "recheck": "pending",
+            "cost": 0.0,
+            "cost_unit": "USD",
+            "timestamp": "2026-11-28T16:40:30.046602+00:00",
+            "summary": "请补传可校验的演示数据，或确认将现有数据用于替代实验。"
+          }
+        ],
+        "invalidated_artifact_refs": []
+      }
+    }
+  },
+  "note": "formal_reproduction is requested intent only; all generated artifacts remain demo; formal_training_allowed=false",
+  "decision_request": {
+    "revision": 1,
+    "gap_id": "traffic-date-identity",
+    "choice": "use_alternative",
+    "note": "用户确认仅用于替代实验"
+  },
+  "decision_receipt": {
+    "schema_version": "1.1.0",
+    "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+    "decision_id": "588a8df0884f4d799f3b3f61d63c0d5a",
+    "revision": 2,
+    "status": "needs_input",
+    "resume_from": "intake"
+  },
+  "resumed": {
+    "schema_version": "1.1.0",
+    "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+    "revision": 2,
+    "task_status": "succeeded",
+    "current_stage": "evaluation",
+    "purpose": "diagnostic",
+    "artifact_provenance": "demo",
+    "scientific_conclusion": "unavailable",
+    "formal_training_allowed": false,
+    "locked_revision": 2,
+    "resume_from": "intake",
+    "spec_versions": [
+      {
+        "revision": 2,
+        "spec_ref": {
+          "artifact_id": "a0b20394dbf940d9ab3ecac44f9f09ec",
+          "uri": "/api/v1/artifacts/a0b20394dbf940d9ab3ecac44f9f09ec",
+          "sha256": "16a116d0a534f3d3d2a550a398f6b9cd7233a816f9b1c2e27033d840871d08e0",
+          "size_bytes": 701,
+          "media_type": "application/json"
+        },
+        "valid": true
+      }
+    ],
+    "gaps": [
+      {
+        "gap_id": "traffic-date-identity",
+        "revision": 1,
+        "stage": "intake",
+        "question": "Traffic 实际日期为 2016–2018，与论文 2015–2016 不一致，如何处理？",
+        "evidence_refs": [
+          {
+            "artifact_id": "050c14047fa64982a7390688bf5064bf",
+            "uri": "/api/v1/artifacts/050c14047fa64982a7390688bf5064bf",
+            "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+            "size_bytes": 411,
+            "media_type": "application/json"
+          }
+        ],
+        "impact": "数据身份影响结论；确认前不运行依赖步骤，正式训练仍须独立准入。",
+        "options": [
+          "replace_data",
+          "use_alternative"
+        ],
+        "status": "resolved",
+        "source": "mock_driver"
+      }
+    ],
+    "decisions": [
+      {
+        "decision_id": "588a8df0884f4d799f3b3f61d63c0d5a",
+        "gap_id": "traffic-date-identity",
+        "from_revision": 1,
+        "to_revision": 2,
+        "choice": "use_alternative",
+        "actor_user_id": "497a5ed6ec9046d1b486c16dbefe435b",
+        "source": "authenticated_user",
+        "timestamp": "2026-11-28T16:40:30.050227+00:00",
+        "artifact_refs": [],
+        "note": "用户确认仅用于替代实验",
+        "validation_scope": "user_confirmed_alternative_not_paper_equivalence"
+      }
+    ],
+    "failures": [
+      {
+        "failure_id": "13f0e240b4864cddb5a9ac5dee8e3da6",
+        "first_failed_step": "intake",
+        "category": "input",
+        "code": "traffic_date_conflict",
+        "evidence_refs": [
+          {
+            "artifact_id": "050c14047fa64982a7390688bf5064bf",
+            "uri": "/api/v1/artifacts/050c14047fa64982a7390688bf5064bf",
+            "sha256": "32d1b07ecb9c133be97fad44a7b3e794d6379e885142b02f4fb2db8a55a71dfe",
+            "size_bytes": 411,
+            "media_type": "application/json"
+          }
+        ],
+        "action": "补齐条件后重新提交",
+        "recheck": "用户决策已记录；演示输入已校验，正式准入仍未通过",
+        "cost": 0.0,
+        "cost_unit": "USD",
+        "timestamp": "2026-11-28T16:40:30.046602+00:00",
+        "summary": "请补传可校验的演示数据，或确认将现有数据用于替代实验。"
+      }
+    ],
+    "invalidated_artifact_refs": []
+  },
+  "events": {
+    "items": [
+      {
+        "schema_version": "1.1.0",
+        "event_id": 1,
+        "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+        "revision": 1,
+        "kind": "failure_recorded",
+        "timestamp": "2026-11-28T16:40:30.046640+00:00",
+        "summary": "请补传可校验的演示数据，或确认将现有数据用于替代实验。"
+      },
+      {
+        "schema_version": "1.1.0",
+        "event_id": 2,
+        "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+        "revision": 1,
+        "kind": "gap_opened",
+        "timestamp": "2026-11-28T16:40:30.046658+00:00",
+        "summary": "Traffic 实际日期为 2016–2018，与论文 2015–2016 不一致，如何处理？"
+      },
+      {
+        "schema_version": "1.1.0",
+        "event_id": 3,
+        "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+        "revision": 2,
+        "kind": "decision_accepted",
+        "timestamp": "2026-11-28T16:40:30.050356+00:00",
+        "summary": "用户决策已保存，等待规格锁定"
+      },
+      {
+        "schema_version": "1.1.0",
+        "event_id": 4,
+        "task_id": "7dbb41d5d03848ddb9e300a8d651267d",
+        "revision": 2,
+        "kind": "spec_locked",
+        "timestamp": "2026-11-28T16:40:30.051871+00:00",
+        "summary": "当前规格已锁定；仅执行演示，不授权正式训练"
+      }
+    ],
+    "next_cursor": 4
+  }
+}
