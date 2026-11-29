@@ -49,7 +49,7 @@ def evaluate(prediction,truth,tolerance):
 
 class Engine:
     def __init__(self,root,transport,*,driver_source='local_substitute',model='offline-substitute',sandbox=run_fixture):
-        if driver_source!='local_substitute':raise ValueError('new paid authorization and reviewed adapter required')
+        if driver_source!='local_substitute' and not (driver_source=='deepseek' and getattr(transport,'authorized',False)):raise ValueError('new paid authorization and reviewed adapter required')
         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)
         self.transport=transport;self.driver_source=driver_source;self.model=model;self.sandbox=sandbox
     def path(self,run_id):
@@ -82,13 +82,17 @@ class Engine:
         started=time.time()
         response=self.transport(stage,payload)
         if not isinstance(response,dict) or len(encoded(response))>70000:raise ValueError('model response invalid')
-        _atomic(root/(stage+'-response.json'),{'driver_source':self.driver_source,'model':self.model,'started_at_unix':started,'finished_at_unix':time.time(),'response':response,'billed':False})
+        _atomic(root/(stage+'-response.json'),{'driver_source':self.driver_source,'model':self.model,'started_at_unix':started,'finished_at_unix':time.time(),'response':response,'billed':self.driver_source=='deepseek'})
+        state['provider_calls']=getattr(self.transport,'completed_calls',0)
+        if self.driver_source=='deepseek':state['actual_cost_yuan']=None
         return response
     def step(self,run_id,stage):
         root=self.path(run_id)
         with (root/'.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             state=self.read(run_id)
+            if state['status']=='running':
+                self.event(root,state,stage,'blocked',reason='prior_activity_outcome_unknown',retry_allowed=False);return state
             if state['status'] in ('needs_input','failed','completed','blocked'):return state
             task=json.loads((root/'input.json').read_text())
             if digest(task)!=state['input_sha256']:raise ValueError('input modified')
@@ -110,7 +114,7 @@ class Engine:
                     spec=json.loads((root/'spec.json').read_text())
                     if digest(spec)!=state['spec_sha256']:raise ValueError('spec lock changed')
                     failure_category='driver_model'
-                    response=self.request(root,state,stage,{'task':task,'spec':spec,'instruction':'Return JSON source: Python standard library code defining solve(data), returning JSON numeric nested structure. No top-level output. No host files or network required.'})
+                    response=self.request(root,state,stage,{'task':task,'spec':spec,'instruction':'Return exactly a JSON object with one key named source, for example {"source":"def solve(data): ..."}. The Python solve(data) function MUST return a native Python list or dict of numbers, NOT a JSON string. Do not call json.dumps inside solve. No top-level output. Standard library only. No host files or network.'})
                     source=response.get('source')
                     if set(response)!={'source'} or not isinstance(source,str) or len(source.encode())>60000:raise ValueError('invalid source')
                     failure_category='code'
@@ -119,18 +123,25 @@ class Engine:
                     state['code_sha256']=hashlib.sha256(source.encode()).hexdigest();(root/'source.py').write_text(source)
                     execution=self.sandbox(harness,root/'execution',timeout_seconds=5)
                     _atomic(root/'manifest.json',{'task_id':run_id,'run_id':run_id,'revision':task['revision'],'spec_sha256':state['spec_sha256'],'code_sha256':state['code_sha256'],'input_sha256':state['input_sha256'],'command':['/usr/bin/python3','-I','-B','/input/task.py'],'execution':execution})
+                    state['manifest_sha256']=digest(json.loads((root/'manifest.json').read_text()))
                     if execution['status']!='succeeded':
                         self.event(root,state,stage,'failed',category='environment' if execution['status']=='sandbox_unavailable' else 'code',reason=execution['status']);return state
                     prediction=json.loads(execution['stdout']);_atomic(root/'prediction.json',prediction);state['prediction_sha256']=digest(prediction)
                 elif stage=='evaluation':
                     failure_category='evaluation'
+                    for name,key in [('spec.json','spec_sha256'),('manifest.json','manifest_sha256')]:
+                        if digest(json.loads((root/name).read_text()))!=state[key]:raise ValueError('locked artifact changed')
+                    if hashlib.sha256((root/'source.py').read_bytes()).hexdigest()!=state['code_sha256']:raise ValueError('locked source changed')
+                    manifest=json.loads((root/'manifest.json').read_text())
+                    if any(manifest[k]!=state[k] for k in ('task_id','run_id','revision','spec_sha256','code_sha256','input_sha256')):raise ValueError('manifest association mismatch')
+                    if (root/'execution/source.py').exists() and hashlib.sha256((root/'execution/source.py').read_bytes()).hexdigest()!=manifest['execution']['source_sha256']:raise ValueError('executed source changed')
                     prediction=json.loads((root/'prediction.json').read_text());truth=json.loads((root/'truth-private.json').read_text())
                     if digest(prediction)!=state['prediction_sha256'] or digest(truth)!=state['truth_sha256']:raise ValueError('evaluation lock changed')
-                    result=evaluate(prediction,truth,task['tolerance']);result.update(task_id=run_id,run_id=run_id,revision=task['revision'],prediction_sha256=state['prediction_sha256'],truth_sha256=state['truth_sha256'],computed_at_unix=time.time())
+                    result=evaluate(prediction,truth,task['tolerance']);result.update(task_id=run_id,run_id=run_id,revision=task['revision'],prediction_sha256=state['prediction_sha256'],manifest_sha256=state['manifest_sha256'],computed_at_unix=time.time())
                     # Persist authoritative machine result BEFORE any report request.
                     _atomic(root/'evaluation.json',result);state['machine_passed']=result['passed'];self.save(root,state)
                     failure_category='driver_model'
-                    response=self.request(root,state,stage,{'metrics':{k:result[k] for k in ('passed','mse','mae','reason')},'instruction':'Explain these already-computed metrics. Return JSON summary only. Do not change pass status. No reference labels or private values are provided.'})
+                    response=self.request(root,state,stage,{'evaluation_sha256':digest(result),'metrics':{k:result[k] for k in ('passed','mse','mae','reason')},'instruction':'Explain these already-computed metrics. Return JSON summary only. Do not change pass status. No reference labels or private values are provided.'})
                     if set(response)!={'summary'} or not isinstance(response['summary'],str):raise ValueError('invalid report')
                     report={'task_id':run_id,'run_id':run_id,'revision':task['revision'],'machine_passed':result['passed'],'conclusion':'checks_passed' if result['passed'] else 'checks_failed','model_commentary_untrusted':response['summary'],'evaluation_sha256':digest(result),'formal_reproduction':False}
                     _atomic(root/'report.json',report)

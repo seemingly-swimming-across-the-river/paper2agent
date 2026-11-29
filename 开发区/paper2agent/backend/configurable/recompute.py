@@ -23,7 +23,8 @@ def recompute(root):
     for name, key in [('prediction.json', 'prediction_sha256'), ('truth-private.json', 'truth_sha256')]:
         obj = json.loads((root / name).read_text())
         raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
-        if hashlib.sha256(raw).hexdigest() != result[key]:
+        expected=result.get(key) if key!='truth_sha256' else json.loads((root/'state.json').read_text())['truth_sha256']
+        if hashlib.sha256(raw).hexdigest() != expected:
             raise ValueError('artifact hash changed')
         values.append(flatten(obj))
     prediction, truth = values
