@@ -41,6 +41,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS review_events(task TEXT, seq INTEGER, key TEXT, body TEXT, PRIMARY KEY(task,seq), UNIQUE(task,key));
             CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, account TEXT UNIQUE, email TEXT UNIQUE, password TEXT);
             CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user TEXT, expires REAL);
+            CREATE TABLE IF NOT EXISTS d10_runs(owner TEXT NOT NULL, run_id TEXT PRIMARY KEY, idem TEXT NOT NULL, submitted INTEGER NOT NULL DEFAULT 0, UNIQUE(owner, idem));
             CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY, owner TEXT, input TEXT, view TEXT, updated TEXT, idem TEXT, digest TEXT, submitted INTEGER DEFAULT 0, cancel_requested INTEGER DEFAULT 0, UNIQUE(owner,idem));
             CREATE TABLE IF NOT EXISTS events(task TEXT, seq INTEGER, key TEXT, body TEXT, PRIMARY KEY(task,seq), UNIQUE(task,key));
             CREATE TABLE IF NOT EXISTS artifacts(id TEXT PRIMARY KEY, owner TEXT, task TEXT, key TEXT, ref TEXT, data BLOB, UNIQUE(task,key));

@@ -17,6 +17,8 @@ import { GapPanel, type GapDecision } from "./gaps/GapPanel";
 import { gapView } from "./gaps/adapter";
 import { useReview } from "./gaps/useReview";
 import { ReviewSummary } from "./gaps/ReviewSummary";
+import { D10Workbench } from "./d10/D10Workbench";
+import { storageKey as d10StorageKey } from "./d10/client";
 const names = {
   intake: "论文理解",
   coding: "代码编写与实验运行",
@@ -70,6 +72,7 @@ function App() {
     createKey = useRef({ body: "", key: "" }),
     serial = useRef(0);
   const reset = () => {
+    if (userRef.current) sessionStorage.removeItem(d10StorageKey(userRef.current.user_id));
     if (userRef.current)
       for (const key of Object.keys(sessionStorage))
         if (key.startsWith("gap-draft:" + userRef.current.user_id + ":"))
@@ -521,6 +524,7 @@ function App() {
               <h1>今天，复现什么？</h1>
               <p>提交研究材料，沿三个阶段查看执行过程与证据。</p>
             </section>
+            {!mockMode && <D10Workbench key={user.user_id} userId={user.user_id} />}
             {!mockMode && (
               <button
                 className="quiet"

@@ -2,6 +2,11 @@ import asyncio
 import base64
 import hashlib
 import json
+import os
+import re
+import tempfile
+from pathlib import Path
+from typing import Literal
 import secrets
 import sqlite3
 import time
@@ -9,6 +14,7 @@ from contextlib import asynccontextmanager, suppress
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import FastAPI, Request, Response, Header, Query
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.exceptions import HTTPException
@@ -39,6 +45,57 @@ DUMMY = hasher.hash("dummy-password-never-valid")
 TERMINAL = {"succeeded", "failed", "cancelled"}
 
 
+class D10Create(BaseModel):
+    # A web client may select only the built-in synthetic exercise.
+    model_config = ConfigDict(extra="forbid")
+
+
+class D10Feedback(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: Literal["succeeded", "failed", "timed_out", "sandbox_unavailable", "blocked", "setup_failed"]
+    exit_code: int | None
+    stdout: str
+    stderr: str
+    elapsed_seconds: float = Field(ge=0)
+    source_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    stdout_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    stderr_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    sandbox_started: bool
+    round: int = Field(ge=1, le=2)
+    recorded_at_unix: float = Field(ge=0)
+
+
+class D10FixtureCheck(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    version: Literal["1.0.0"]
+    kind: Literal["synthetic_fixture_evaluator"]
+    candidate_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    structure_ok: bool
+    passed: bool
+    limitation: str
+    reason: str | None = None
+    job_status: Literal["succeeded", "failed", "timed_out", "sandbox_unavailable"] | None = None
+    exit_code: int | None = None
+    observed_stdout: str | None = None
+    expected_stdout: str | None = None
+
+
+class D10State(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["1.0.0"]
+    run_id: str = Field(pattern=r"^[0-9a-f]{32}$")
+    revision: int = Field(ge=1)
+    round: int = Field(ge=1, le=2)
+    status: Literal["initializing", "waiting_response", "running", "failed_awaiting_repair", "completed", "blocked"]
+    driver_source: Literal["codex_dialogue_simulation"]
+    model_calls: Literal[0]
+    api_cost: float = Field(ge=0, le=0)
+    request_id: str = Field(pattern=r"^[0-9a-f]{32}$")
+    feedback: D10Feedback | None = None
+    independent_fixture_check: D10FixtureCheck | None = None
+    error_type: str | None = None
+
+
 class ApiError(Exception):
     def __init__(self, status, code, message, fields=None):
         self.status = status
@@ -50,6 +107,36 @@ class ApiError(Exception):
 def create_app(settings=None):
     s = settings or Settings()
     store = Store(s.database)
+
+    async def dispatch_d10_once(client):
+        from temporalio.common import WorkflowIDReusePolicy
+        from temporalio.exceptions import WorkflowAlreadyStartedError
+        from backend.d10.temporal_flow import D10Workflow
+        import logging
+
+        with store.tx() as c:
+            pending = [dict(row) for row in c.execute(
+                "SELECT owner, run_id FROM d10_runs WHERE submitted=0"
+            )]
+        for row in pending:
+            try:
+                try:
+                    await client.start_workflow(
+                        D10Workflow.run,
+                        {"account_id": row["owner"], "run_id": row["run_id"]},
+                        id=f"p2a-d10-{row['run_id']}",
+                        task_queue=s.queue,
+                        id_reuse_policy=WorkflowIDReusePolicy.REJECT_DUPLICATE,
+                    )
+                except WorkflowAlreadyStartedError:
+                    pass
+                with store.tx() as c:
+                    c.execute("UPDATE d10_runs SET submitted=1 WHERE owner=? AND run_id=?",
+                              (row["owner"], row["run_id"]))
+            except Exception as e:
+                logging.getLogger(__name__).warning(
+                    "D10 dispatch unavailable: %s", type(e).__name__
+                )
 
     async def dispatch():
         from temporalio.client import Client
@@ -79,6 +166,7 @@ def create_app(settings=None):
                         pass
                     with store.tx() as c:
                         c.execute("UPDATE tasks SET submitted=1 WHERE id=?", (tid,))
+                await dispatch_d10_once(client)
             except Exception as e:
                 logging.getLogger(__name__).warning(
                     "Temporal dispatch unavailable: %s", type(e).__name__
@@ -96,13 +184,14 @@ def create_app(settings=None):
 
     app = FastAPI(
         title="Paper2Agent D01",
-        version="1.1.0",
+        version="1.2.0",
         lifespan=lifespan,
         responses={
             status: {"model": Error} for status in (401, 403, 404, 409, 413, 422, 500)
         },
     )
     app.state.store = store
+    app.state.dispatch_d10_once = dispatch_d10_once
 
     @app.middleware("http")
     async def guard(request, call_next):
@@ -188,6 +277,101 @@ def create_app(settings=None):
     @app.get("/health")
     def health():
         return {"status": "ok", "mode": "demo", "schema_version": "1.0.0"}
+
+    def d10_owner_dir(request):
+        account_id = identity(request).account_id
+        if not re.fullmatch(r"[0-9a-f]{32}", account_id):
+            raise ApiError(500, "d10_storage_error", "运行目录不可用")
+        base = Path(s.database).absolute().parent / "d10-runs"
+        account = base / account_id
+        # Do not follow pre-existing links in the managed run tree.
+        for path in (base, account):
+            if path.is_symlink():
+                raise ApiError(500, "d10_storage_error", "运行目录不可用")
+            path.mkdir(mode=0o700, exist_ok=True)
+            if not path.is_dir():
+                raise ApiError(500, "d10_storage_error", "运行目录不可用")
+        return account
+
+    def d10_view(state, expected_id):
+        fields = (
+            "schema_version", "run_id", "revision", "round", "status",
+            "driver_source", "model_calls", "api_cost", "request_id",
+            "feedback", "independent_fixture_check", "error_type",
+        )
+        if (not isinstance(state, dict) or state.get("run_id") != expected_id
+                or state.get("driver_source") != "codex_dialogue_simulation"
+                or type(state.get("model_calls")) is not int or state["model_calls"] != 0
+                or type(state.get("api_cost")) not in (int, float) or state["api_cost"] != 0):
+            raise ApiError(500, "d10_state_error", "运行状态不可用")
+        try:
+            return D10State.model_validate({key: state[key] for key in fields if key in state}).model_dump(exclude_unset=True)
+        except ValidationError:
+            raise ApiError(500, "d10_state_error", "运行状态不可用")
+
+    def read_d10_state(account, run_id):
+        run = account / run_id
+        state_file = run / "state.json"
+        if run.is_symlink() or state_file.is_symlink() or not run.is_dir():
+            raise Missing()
+        with state_file.open("r", encoding="utf-8") as f:
+            return d10_view(json.load(f), run_id)
+
+    @app.post("/api/v1/d10/runs", status_code=201, response_model=D10State, response_model_exclude_unset=True)
+    def create_d10_run(request: Request, body: D10Create,
+                       idempotency_key: str = Header(min_length=1, max_length=200)):
+        from backend.d10.dialogue_bridge import init_run
+        try:
+            account = d10_owner_dir(request)
+            owner = account.name
+            # BEGIN IMMEDIATE serializes same-key creators across API processes.
+            with store.tx() as c:
+                existing = c.execute(
+                    "SELECT run_id FROM d10_runs WHERE owner=? AND idem=?",
+                    (owner, idempotency_key),
+                ).fetchone()
+                if existing:
+                    return read_d10_state(account, existing["run_id"])
+                with tempfile.TemporaryDirectory(prefix=".init-", dir=account) as scratch:
+                    temporary_run = Path(scratch) / "run"
+                    state = init_run(temporary_run)
+                    run_id = state.get("run_id", "")
+                    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
+                        raise ApiError(500, "d10_state_error", "运行状态不可用")
+                    result = d10_view(state, run_id)
+                    target = account / run_id
+                    if target.exists() or target.is_symlink():
+                        raise ApiError(409, "d10_conflict", "运行编号冲突，请重试")
+                    os.rename(temporary_run, target)
+                    # The outbox row is committed with its owner and idempotency key.
+                    c.execute("INSERT INTO d10_runs(owner,run_id,idem) VALUES(?,?,?)",
+                              (owner, run_id, idempotency_key))
+                return result
+        except ApiError:
+            raise
+        except Missing:
+            raise ApiError(500, "d10_state_error", "运行状态不可用")
+        except (OSError, ValueError, TypeError, sqlite3.Error):
+            raise ApiError(500, "d10_storage_error", "运行创建失败")
+
+    @app.get("/api/v1/d10/runs/{run_id}", response_model=D10State, response_model_exclude_unset=True)
+    def get_d10_run(run_id: str, request: Request):
+        try:
+            account = d10_owner_dir(request)
+            if not re.fullmatch(r"[0-9a-f]{32}", run_id):
+                raise Missing()
+            with store.tx() as c:
+                row = c.execute("SELECT 1 FROM d10_runs WHERE owner=? AND run_id=?",
+                                (account.name, run_id)).fetchone()
+            if row is None:
+                raise Missing()
+            return read_d10_state(account, run_id)
+        except (ApiError, Missing):
+            raise
+        except FileNotFoundError:
+            raise Missing()
+        except (OSError, ValueError, TypeError, sqlite3.Error):
+            raise ApiError(500, "d10_state_error", "运行状态不可用")
 
     @app.post("/api/v1/auth/register", status_code=201, response_model=Identity)
     def register(body: Credentials):

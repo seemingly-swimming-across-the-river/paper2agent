@@ -1,4 +1,5 @@
 import json
+import copy
 from pathlib import Path
 import jsonschema
 from backend.api.app import create_app
@@ -19,7 +20,15 @@ ROOT = Path(__file__).resolve().parents[1] / "contracts"
 
 def test_frozen_contracts(tmp_path):
     app = create_app(Settings(database=str(tmp_path / "db.sqlite"), dispatch=False))
-    assert json.loads((ROOT / "openapi-v1.1.0.json").read_text()) == app.openapi()
+    # Verify the complete 1.1 contract after removing only explicitly added
+    # 1.2 endpoints and schemas; the published historical snapshot stays intact.
+    legacy_view = copy.deepcopy(app.openapi())
+    legacy_view["info"]["version"] = "1.1.0"
+    for path in ("/api/v1/d10/runs", "/api/v1/d10/runs/{run_id}"):
+        del legacy_view["paths"][path]
+    for schema in ("D10Create", "D10Feedback", "D10FixtureCheck", "D10State"):
+        del legacy_view["components"]["schemas"][schema]
+    assert json.loads((ROOT / "openapi-v1.1.0.json").read_text()) == legacy_view
     fixture = json.loads((ROOT / "fixtures-v1.0.0.json").read_text())
     schemas = json.loads((ROOT / "schemas-v1.0.0.json").read_text())
     for name in ("running", "needs_input", "success", "failure"):
@@ -65,3 +74,8 @@ def test_review_contracts():
     assert fixtures["resumed"]["purpose"] == "diagnostic"
     assert fixtures["resumed"]["artifact_provenance"] == "demo"
     assert not fixtures["resumed"]["formal_training_allowed"]
+
+
+def test_v12_openapi_snapshot(tmp_path):
+    app = create_app(Settings(database=str(tmp_path / "db.sqlite"), dispatch=False))
+    assert json.loads((ROOT / "openapi-v1.2.0.json").read_text()) == app.openapi()
