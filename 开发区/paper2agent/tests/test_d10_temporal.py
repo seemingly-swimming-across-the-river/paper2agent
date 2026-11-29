@@ -85,13 +85,45 @@ async def test_wait_worker_restart_and_complete(run):
             handle = await env.client.start_workflow(D10Workflow.run, ids, id='d10-' + ids['run_id'], task_queue=queue)
             await asyncio.sleep(2)
             assert bridge.read_json(root / 'state.json')['status'] == 'waiting_response'
-        # Same history survives Worker replacement; complete state is observed
-        # without launching any code in this test.
-        state = bridge.read_json(root / 'state.json')
-        state['status'] = 'completed'
-        bridge.atomic_json(root / 'state.json', state)
+        # Queue twice while the Worker is stopped, so the duplicate is real and
+        # cannot race a consuming activity.
+        first = bridge.read_request(root)
+        reply1 = {k: first[k] for k in ('schema_version', 'run_id', 'request_id', 'revision')} | {'action': 'run'}
+        assert bridge.queue_response(root, reply1)['status'] == 'queued'
+        assert bridge.queue_response(root, reply1)['status'] == 'already_queued'
         async with worker():
-            assert (await asyncio.wait_for(handle.result(), 20))['status'] == 'completed'
+            for _ in range(150):
+                state = bridge.read_json(root / 'state.json')
+                if state['status'] in ('failed_awaiting_repair', 'blocked'):
+                    break
+                await asyncio.sleep(0.1)
+            assert state['status'] == 'failed_awaiting_repair', state
+            assert state['feedback']['sandbox_started'] is True
+            assert state['feedback']['exit_code'] != 0
+            assert 'NameError' in state['feedback']['stderr']
+        # The second response is authored from the real first failure; the
+        # executor and the separate fixed synthetic evaluator both run for real.
+        second = bridge.read_request(root)
+        assert second['previous_feedback']['stderr'] == state['feedback']['stderr']
+        reply2 = {k: second[k] for k in ('schema_version', 'run_id', 'request_id', 'revision')} | {
+            'action': 'replace_and_run',
+            'content': 'def add(a, b):\n    return a + b\n\nprint(add(1, 1))\n',
+        }
+        assert bridge.queue_response(root, reply2)['status'] == 'queued'
+        assert bridge.queue_response(root, reply2)['status'] == 'already_queued'
+        async with worker():
+            assert (await asyncio.wait_for(handle.result(), 30))['status'] == 'completed'
+        final = bridge.read_json(root / 'state.json')
+        assert final['run_id'] == ids['run_id']
+        assert final['status'] == 'completed'
+        assert final['feedback']['sandbox_started'] is True
+        assert final['feedback']['exit_code'] == 0
+        assert final['independent_fixture_check']['passed'] is True
+        assert bridge.read_json(root / 'evaluation.json')['passed'] is True
+        assert set(final['processed']) == {first['request_id'], second['request_id']}
+        assert sorted(p.name for p in root.glob('job-*')) == ['job-1', 'job-2']
+        assert (root / 'patch-2.diff').is_file()
+        assert final['model_calls'] == 0 and final['api_cost'] == 0
 
 
 @pytest.mark.skipif(os.getenv('P2A_TEMPORAL_TEST') != '1', reason='explicit local Temporal integration test')
