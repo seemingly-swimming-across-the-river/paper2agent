@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "d08-configurable-1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "material": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "title": "Material",
+      "type": "string"
+    },
+    "inputs": {
+      "anyOf": [
+        {
+          "items": {},
+          "type": "array"
+        },
+        {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      ],
+      "title": "Inputs"
+    },
+    "output_contract": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Output Contract",
+      "type": "string"
+    },
+    "tolerance": {
+      "default": 1e-09,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Tolerance",
+      "type": "number"
+    },
+    "purpose": {
+      "default": "synthetic",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "title",
+    "material",
+    "inputs",
+    "output_contract"
+  ],
+  "title": "Task",
+  "type": "object"
+}

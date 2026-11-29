@@ -1,6 +1,8 @@
 # D08 开发与验证入口
 
-版本 v1.3.0 · 2026-11-29 · D08 开发者 3 号；替代 v1.2.0，历史由 Git 保留。
+当前任务为配置化三节点后端验收（总表v2.6.0），见 [后端交接](../../backend/configurable/README-v1.0.0.md)。下文保留前轮Traffic/评分/GPU证据，不代表本轮真实DeepSeek已通过。
+
+版本 v1.4.0 · 2026-11-29 · D08 开发者 3 号；替代 v1.3.0，历史由 Git 保留。
 
 依据：当前开发任务 v1.9.0、D08 任务 v1.4.0；新增设计 09 v1.0.0；设计 00/05/08 及并行开发规范 07 v1.1.1。分支 `codex/D08-dag-validation`，工作区 `/home/heli/文档/ChatGPT/paper2agent-workspaces/D08-dag-validation`。本轮选择 iTransformer Traffic 96→96，交付任务允许的“正式准入阻塞与解除条件”，没有启动正式 A/B。
 

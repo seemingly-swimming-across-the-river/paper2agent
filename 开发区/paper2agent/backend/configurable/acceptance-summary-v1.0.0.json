@@ -1,0 +1,54 @@
+{
+  "task": "D08 DeepSeek three-node backend v1.0.0",
+  "baseline": "b26b52b95b1762461cddb967ad3b4e15f02e71a5",
+  "tests": 28,
+  "skipped": 0,
+  "real_http": true,
+  "real_temporal_worker": true,
+  "real_bwrap": true,
+  "driver": "local_substitute",
+  "paid_calls": 0,
+  "provider_reported_model": null,
+  "cases": [
+    {
+      "task_id": "20e0850566924093a32b23868d653532",
+      "run_id": "20e0850566924093a32b23868d653532",
+      "revision": 1,
+      "status": "completed",
+      "machine_passed": true
+    },
+    {
+      "task_id": "168aa9f69cde40feb92ed01739f5a402",
+      "run_id": "168aa9f69cde40feb92ed01739f5a402",
+      "revision": 1,
+      "status": "completed",
+      "machine_passed": true
+    },
+    {
+      "task_id": "a48d9ca592514bf6812a5b3d827b7314",
+      "run_id": "a48d9ca592514bf6812a5b3d827b7314",
+      "revision": 1,
+      "status": "failed",
+      "machine_passed": false
+    },
+    {
+      "task_id": "efd9d243952b408494db5aecba605ebc",
+      "run_id": "efd9d243952b408494db5aecba605ebc",
+      "revision": 1,
+      "status": "needs_input",
+      "machine_passed": null
+    }
+  ],
+  "payload_count": 9,
+  "BE-D08-01": "passed in authorized host environment",
+  "BE-D08-02": "pending new paid authorization and reviewed configurable provider adapter",
+  "BE-D08-03": "passed for two bounded standard-library Python cases",
+  "BE-D08-04": "passed missing input and false success report cases",
+  "limits": [
+    "dedicated configurable local API, not existing frontend or original task API integration",
+    "small synthetic JSON numeric experiments only",
+    "no scientific reproduction",
+    "no paid runtime implemented/enabled in this candidate",
+    "no repair/cancel/restart recovery acceptance claimed"
+  ]
+}
